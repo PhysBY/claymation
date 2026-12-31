@@ -38,7 +38,8 @@ export async function mountStage({ scene, canvas, params = new URLSearchParams()
   renderer.setSize(...size(), false);
 
   const overrides = { ...extra };
-  if (params.has('fps')) overrides.fps = Number(params.get('fps'));
+  const fps = params.has('fps') ? Number(params.get('fps')) : NaN;
+  if (Number.isFinite(fps) && fps > 0) overrides.fps = fps;
   if (params.has('light')) overrides.light = params.get('light');
   if (params.has('nolens')) overrides.lens = false;
   if (params.has('demo')) overrides.demo = true;
@@ -66,7 +67,9 @@ export async function mountStage({ scene, canvas, params = new URLSearchParams()
   }
 
   // Motion: hold one frame for ?t= or for people who ask their system for reduced motion.
-  const still = params.has('t') ? Number(params.get('t')) : null;
+  const rawT = params.get('t');
+  const parsedT = rawT !== null && rawT.trim() !== '' ? Number(rawT) : NaN;
+  const still = Number.isFinite(parsedT) ? parsedT : null;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let playing = still == null && !calm.matches;
   stage.shoot(still ?? stage.meta.still ?? stage.meta.seconds * 0.4);
