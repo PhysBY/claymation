@@ -207,6 +207,28 @@ test('the transport tooltips name their keys, and the play tooltip follows its s
   assert.deepEqual(label(false), ['Play', 'Play (Space)']);
 });
 
+test('the full screen button is a toggle whose state and name follow fullscreenchange', () => {
+  const html = read('site/playground/index.html'), js = read('site/playground/playground.js');
+  assert.match(html, /<button[^>]*id="full"[^>]*aria-pressed="false"[^>]*aria-label="Full screen"/, 'it starts out not pressed');
+  assert.match(js, /document\.addEventListener\('fullscreenchange', fullLabel\)/, 'the document, not the click, drives the state');
+  const body = js.match(/function fullLabel\(\) \{\n([\s\S]*?)\n\}/)[1];
+  const label = (fullscreenElement) => {
+    const full = { setAttribute(name, value) { this[name] = value; } };
+    new Function('document', '$', body)({ fullscreenElement }, () => full);
+    return [full['aria-pressed'], full['aria-label'], full.title];
+  };
+  assert.deepEqual(label({}), ['true', 'Exit full screen', 'Exit full screen']);
+  assert.deepEqual(label(null), ['false', 'Full screen', 'Full screen']);
+});
+
+test('on phones and touch screens the transport buttons reach 44px', () => {
+  const html = read('site/playground/index.html');
+  const rule = html.match(/@media \(max-width: 820px\), \(pointer: coarse\) \{([\s\S]*?)\n    \}/);
+  assert.ok(rule, 'one media block covers both narrow and coarse-pointer viewports');
+  assert.match(rule[1], /#controls \.icon, #controls #back, #controls #next \{[^}]*width: 44px;[^}]*height: 44px;/);
+  assert.match(rule[1], /#glb \{[^}]*height: 44px;/);
+});
+
 test('Space toggles playback and comma and period step only when no control has focus', () => {
   const js = read('site/playground/playground.js');
   const body = js.match(/function playbackKey\(e\) \{([\s\S]*?)\n\}/)[1];
