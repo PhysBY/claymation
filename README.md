@@ -57,7 +57,7 @@ It works in Claude Code, Codex, Cursor and [many others](https://github.com/verc
 
 > A clay cat asleep on a windowsill while rain runs down the glass, as a 6 second loop.
 
-Or copy one of [eight prompts](docs/prompts.md) for a card, a README, a vertical clip, a web page, a sticker or a post.
+Or copy one of [six prompts](docs/prompts.md) for a card, a README, a vertical clip, a web page, a sticker or a post.
 
 The agent looks at stills of its own work and fixes what's off. On an M1 Max each one takes about half a second. Installed the skill a while ago? `npx skills update` makes it that quick.
 
