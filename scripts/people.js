@@ -5,7 +5,7 @@
 // To add somebody: a line in PEOPLE, before `you`, with something from what they did. `did` and `pr` are
 // for the list under the photo.
 // Helped, and would rather not be a clay creature. They are among the pictures, not in the photo.
-export const SHY = { imanhaikal: { did: 'Pad Hop runs with storage blocked', pr: [65] } };
+export const SHY = { imanhaikal: { did: 'Pad Hop runs with storage blocked', pr: [65] }, 'qwist1233-cpu': { did: 'Playground buttons big enough for a thumb', pr: [328] } };
 export const PEOPLE = {
   fournarin: { color: 0xdf3b2c, ears: 'cat', does: 'wave', did: 'Started it' },
   flaviomartil: { color: 0x55a63a, ears: 'frog', does: 'umbrella', thing: 0xe2452f, did: 'Pad Hop sounds, rainy light, nodding creatures, Indonesian gift page, a lesson for ages 12+', pr: [13, 14, 91, 100, 131] },
@@ -17,7 +17,7 @@ export const PEOPLE = {
   devkappiushon: { color: 0xf0709c, ears: 'long', does: 'list', thing: 0xfff6e8, did: 'Wrote down everything a creature can do', pr: [73] },
   AbdulJAbbarMahar: { color: 0xa9cc3b, ears: 'cat', does: 'page', thing: 0xfff6e8, did: 'How to put the island on a Vue page', pr: [76] },
   'VSK-18': { color: 0x9b6a48, ears: 'none', does: 'mute', thing: 0xf0709c, did: 'Mute stays muted, and a double click puts the playground divider back', pr: [78, 83] },
-  'hansliu-dev': { color: 0x7fc9ee, ears: 'round', does: 'frames', thing: 0x3a3d4d, did: 'One frame back or forward in the playground', pr: [80] },
+  'hansliu-dev': { color: 0x7fc9ee, ears: 'round', does: 'frames', thing: 0x3a3d4d, did: 'One frame back or forward in the playground, and a test for the links in our docs', pr: [80, 362] },
   samccone: { color: 0x5a62d6, ears: 'cat', does: 'rocket', thing: 0xe2452f, did: 'Clay is made many times faster', pr: [84] },
   webdevsamran: { color: 0xffb08f, ears: 'none', does: 'paint', thing: 0xb9804f, did: 'Keys 1 to 8 pick the clay colour on the front page', pr: [92] },
   judelahage: { color: 0xa92f5f, ears: 'none', does: 'teach', thing: 0x2c6653, did: 'A clay film in one lesson, for a classroom', pr: [95] },
@@ -28,7 +28,7 @@ export const PEOPLE = {
   CabbageCannon: { color: 0x9bd07c, ears: 'none', does: 'cabbage', thing: 0xf0563c, did: 'Space plays the playground, comma and full stop step a frame', pr: [119] },
   ruchipotamsetti: { color: 0x2f7355, ears: 'round', does: 'candle', thing: 0xffc23d, did: 'A candle light, low and warm with long shadows, and @ % = clay letters', pr: [121, 236] },
   arry043: { color: 0xf6efe2, ears: 'round', does: 'sweep', thing: 0xf0b63c, did: 'A Clear button for the playground console, and a turtle to draw', pr: [127, 230] },
-  AyushX1602: { color: 0xa39a35, ears: 'cat', does: 'balloon', thing: 0xff5a2b, did: 'How to put the island on a Svelte page, and Greek gift cards', pr: [132, 278, 321] },
+  AyushX1602: { color: 0xa39a35, ears: 'cat', does: 'balloon', thing: 0xff5a2b, did: 'How to put the island on a Svelte page, and Greek, Arabic and Bengali gift cards', pr: [132, 278, 321, 364] },
   wooruang: { color: 0x2463b8, ears: 'none', does: 'penguin', thing: 0xf6a12c, did: 'A shared film says hello in Korean', pr: [138] },
   rohith200589: { color: 0x4b4957, ears: 'round', does: 'coin', thing: 0xf5b72e, did: 'Clay letters can spell $ € £ ¥, Pad Hop pauses when the tab is hidden, creatures can cheer, and a campfire and jellyfish scene for the playground', pr: [139, 166, 232, 275, 283] },
   'rickyjohndeluna-sys': { color: 0x17b4cf, ears: 'frog', does: 'ball', thing: 0xf2503b, did: 'The bouncing ball and the little rocket, two scenes to try in the playground', pr: [156, 177] },
@@ -53,6 +53,9 @@ export const PEOPLE = {
   hdphuc201: { color: 0x3c7fbf, ears: 'none', does: 'save', thing: 0x3657a8, did: '"Keep it" doodles posed in the vertex shader', pr: [306] },
   'Hritik-Kumar-dev': { color: 0x6aa84f, ears: 'long', does: 'list', thing: 0xfff6e8, did: 'The package test reads what npm 12 prints', pr: [309, 322, 324, 333] },
   Saksham576: { color: 0xb06ad0, ears: 'round', does: 'frames', thing: 0x343a55, did: 'A 9:16 preview frame checklist for reel clips', pr: [325] },
+  'Sinchu-xD': { color: 0xe8657a, ears: 'cat', does: 'search', thing: 0x2f8fdc, did: 'The stage viewer plays on when ?t= or ?fps= is a typo', pr: [360] },
+  'suresh-3x': { color: 0x3fb0a0, ears: 'long', does: 'page', thing: 0xfff6e8, did: 'A missing picture on another site no longer fails our tests', pr: [363] },
+  yadaklinus: { color: 0xf3a04a, ears: 'frog', does: 'paint', thing: 0x58b2cc, did: 'Two more prompts to copy: pearly bubbles and a paper boat', pr: [341] },
   you: { color: 0xcfc3b4, ears: 'none', does: 'peek' },                                    // the lump that is still waiting for somebody
 };
 

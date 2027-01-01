@@ -1,6 +1,6 @@
 <h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <b>Deutsch</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <b>Deutsch</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
 
 <p align="center"><b>Ein Knet-Set für three.js und deinen Coding-Agenten.</b><br>Zeichne etwas und es wird lebendig. Beschreibe eine Szene und sie wird zum Film.</p>
 

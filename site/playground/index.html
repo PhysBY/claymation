@@ -101,7 +101,8 @@
       #controls .icon, #controls #back, #controls #next { width: 44px; height: 44px; font-size: 15px; }
       #controls #back, #controls #next { font-size: 24px; }
       #glb { height: 44px; }
-      #scrub { flex: 1 1 100%; order: 1; }
+      #light, #controls .toggle, #snap, #glb { order: 1; }      /* so full screen stays beside the clock */
+      #scrub { flex: 1 1 100%; order: 2; }
       #clock { margin-left: auto; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

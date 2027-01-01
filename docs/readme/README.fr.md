@@ -1,6 +1,6 @@
 <h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <b>Français</b> · <a href="README.pt-BR.md">Português</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <b>Français</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
 
 <p align="center"><b>Un kit de pâte à modeler pour three.js et ton agent de codage.</b><br>Dessine quelque chose et ça prend vie. Décris une scène et elle devient un film.</p>
 

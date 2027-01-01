@@ -11,11 +11,11 @@ Install the skill (see [the README](../README.md#what-it-is)), copy a prompt int
 | A sticker with nothing behind it | [Waving cactus](#a-sticker-with-nothing-behind-it) | `--clear --webp --size square --width 512` | 4 s | 0.3 MB |
 | A picture for a post | [Cabin at night](#a-picture-for-a-post) | `--still 0.6 --size post` | 10 s | 3 MB |
 | A transparent web hero with bubbles | [Pearly bubbles](#a-transparent-web-hero-with-bubbles) | `--clear --webp --width 640` | 9.8 s | 1.17 MB |
-| An animated 4:5 post | [Paper boat](#an-animated-45-post) | `--webp --size post --width 640` | 21.4 s | 0.27 MB |
+| An animated 4:5 post | [Paper boat](#an-animated-45-post) | `--webp --size post --width 640` | 45 s | 0.47 MB |
 
 The render times are the last step only, start to finish, on a Windows PC with an RTX 2060 Super. Without a graphics card it takes longer. Most of your wait is the agent sculpting the scene and looking at its own stills: 3 to 21 minutes in our [test runs](../evals/README.md).
 
-The two new render times are wall-clock measurements of the full render and encode on this Windows machine; times vary by hardware. The 4:5 post rendered at 640 × 800.
+The bubbles were timed on another Windows PC, and the paper boat on a four core machine with no graphics card.
 
 The pictures below come from scenes that Claude Code wrote for these prompts, over two or three rounds of fixing. Yours will look different.
 
@@ -109,7 +109,7 @@ Light: `morning`. `--clear` leaves the background transparent, so the bubbles ca
 
 ## An animated 4:5 post
 
-<img src="images/prompt-paper-boat.webp" width="260" alt="A folded cream paper boat bobbing over gentle blue-green ripples">
+<img src="images/prompt-paper-boat.webp" width="260" alt="A folded cream paper boat with a pointed sail on a blue clay pond, three pale rings spreading round it">
 
 > A small folded paper boat bobs on a blue pond; its creases catch the morning light and gentle rings spread from its hull. Make a seamless 4 second loop as an animated WebP for a 4:5 post, 640 × 800.
 

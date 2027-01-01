@@ -3,31 +3,21 @@
 ## 1.9.0 (2027-01-01)
 
 ### Added
-- **Keep it** now makes a vertical 9:16 film and picture (1080 x 1920) as well as a square one. The square picture sits inside the safe area of TikTok, Reels and Shorts, and the set goes on around it to the edges (#345).
-- A **Face** button in the drawing page lets people choose which part of a creature has the face. A hat drawn on a head stays a hat, and the kit has the same rule as `isHat()` (#344).
-- `mountStage()` rests while its canvas is off screen and carries on when it is back. `dispose()` gives back shapes, materials, pictures, shadows and the lens, and the WebGL context of a canvas that has left the page; `createStage()` has a `dispose()` too (#342).
-- `kit.fitting()`, `kit.spelling()` and `kit.STICKERS` work inside a scene, as the docs show them (#342).
-- The npm package gets its own test in CI, so the packed tarball is installed and tried the way somebody new would use it (#350). Pull requests that only touch the README or the credits run just the README tests, and keep the `test (22)` and `test (24)` names so a branch rule can ask for them (#351).
-- The README now says how long a change to a scene takes, with a picture of one number changed, and `docs/classroom.md` has notes for trying the page on an iPad (#349).
-- Sticker bounds travel with a sticker that is moved, resized or arranged, and a finger mark updates the mesh in place (#340).
-
-### Changed
-- **Soft shadows by default.** `claySet()` and `meta.set` use `lampSize: 0.09`, so a shadow is crisp where the clay touches the table and softer further off. `lampSize: 0` opts a scene back into sharp, even shadows, which is also quicker to draw; `fastClay: true` keeps them (Pad Hop asks for `lampSize: 0`). From three.js 0.182 the kit falls back to three's own softness (#352).
-- **Clay casts its shadow from the side that faces the lamp**, so pieces touch their shadows and the thin bright line under them is gone (#348).
-- A sheet with no thickness still needs both sides to cast a shadow: make it with `clay(color, { side: THREE.DoubleSide })`. Pieces made with `piece()`, `text()` and `logo()` are solid and need nothing (#348).
-- The clay shader does its surface work with less repeated noise, for the same pixels in less time (#347).
-- The birds, the basket and the dragonfly no longer fly through other clay in `balloon-hill` and `lily-pond` (#343).
-- The README in other languages moved to `docs/readme/`, because npm showed the Chinese one on the package's page. The README's `--watch` line is current too (#342).
+- A shared film opens in Bengali, by AyushX1602 (#364), and in Ukrainian (#365).
+- Two more prompts to copy in `docs/prompts.md`: pearly bubbles with nothing behind them, and a paper boat for a 4:5 post. By yadaklinus (#341), with a new boat (#365).
+- The README in Thai (#365).
 
 ### Fixed
-- A hat no longer takes the face when a creature is drawn; the face goes to the head, can be moved with the Face button, and travels in links and undo (#344).
-- The Svelte example in `docs/library.md` had a sentence in the middle of its code (#342).
-- The `--version` and `-h` output, the docs and the package stay in step with the release number.
+- `SKILL.md` names every scene that ships, so an agent hears about the giraffe and seven others too (#365).
+- The stage viewer leaves out a `?t=` or `?fps=` that makes no sense, such as `?fps=abc` or `?fps=0`, and plays the scene the way it was written. It used to stop without a word. `?t=0` still holds the first frame. By Sinchu-xD (#360).
 
 ### On the site
-- The drawing page draws clay with soft shadows where it touches the table, and every gallery and showcase picture was made again with the new light.
-- **Keep it** offers Square and Vertical 9:16, and the card says what is in a vertical film after it is saved (#345).
-- The drawing page picks the face itself, and a hat stays a hat (#344).
+- The playground buttons are big enough for a thumb on a phone, and the full screen button says when it is on. By qwist1233-cpu (#328), with the full screen button kept beside the clock (#365).
+- Every gallery and showcase picture was made again with the softer shadows from 1.8.1 (#361).
+
+### Tests
+- A picture missing from somebody else's site no longer fails ours. By suresh-3x (#363).
+- The links between our Markdown files are checked, headings included. By hansliu-dev (#362).
 
 ## 1.8.1 (2027-01-01)
 

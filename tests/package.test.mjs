@@ -76,3 +76,10 @@ test('a release has one number everywhere, and its own heading in the changelog'
   assert.ok(heads[0].startsWith(`${pkg.version} (`), `the newest heading is ${heads[0]}`);
   for (const part of read('CHANGELOG.md').split(/^## /m).slice(1)) { const subs = part.match(/^### .+$/gm) ?? []; assert.equal(new Set(subs).size, subs.length, `two releases run together under ${part.split('\n')[0]}`); }
 });
+
+test('SKILL.md names every scene that ships, and none that does not', () => {
+  const row = fs.readFileSync(path.join(root, 'skills/claymation/SKILL.md'), 'utf8').split('\n').find((l) => l.startsWith('| `assets/scenes/` |'));
+  assert.ok(row, 'SKILL.md has a row for assets/scenes/');
+  const named = [...row.matchAll(/`([\w-]+\.js)`/g)].map((m) => m[1]).sort();
+  assert.deepEqual(named, fs.readdirSync(path.join(root, 'skills/claymation/assets/scenes')).filter((f) => f.endsWith('.js')).sort());
+});
