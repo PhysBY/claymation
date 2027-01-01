@@ -24,6 +24,9 @@
 ### Added
 - `doodle().add()` and the drawings in `claymation/doodle` take `paint`: a sheet of up to 8 clays laid over a shape. `packPaint()` makes one short enough for a link.
 
+### Fixed
+- `--at` and `--scale` stop on a value that isn't a number, instead of writing a broken file, and `--gif-width` is named when it is the one that is wrong. By Krrishkumar125 (#401).
+
 ### Tests
 - The photo reader is checked against light from one side, a dim room, a hand's shadow, ruled paper, a table round the sheet, sheets with nothing on them, a table's corner behind a hand, and white left inside what was coloured in.
 

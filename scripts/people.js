@@ -56,6 +56,7 @@ export const PEOPLE = {
   'Sinchu-xD': { color: 0xe8657a, ears: 'cat', does: 'search', thing: 0x2f8fdc, did: 'The stage viewer plays on when ?t= or ?fps= is a typo', pr: [360] },
   'suresh-3x': { color: 0x3fb0a0, ears: 'long', does: 'page', thing: 0xfff6e8, did: 'A missing picture on another site no longer fails our tests', pr: [363] },
   yadaklinus: { color: 0xf3a04a, ears: 'frog', does: 'paint', thing: 0x58b2cc, did: 'Two more prompts to copy: pearly bubbles and a paper boat', pr: [341] },
+  Krrishkumar125: { color: 0x2e9d6a, ears: 'round', does: 'list', thing: 0xfff6e8, did: 'A wrong --at or --scale stops the render instead of writing a broken file', pr: [401] },
   you: { color: 0xcfc3b4, ears: 'none', does: 'peek' },                                    // the lump that is still waiting for somebody
 };
 
