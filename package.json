@@ -32,6 +32,7 @@
     "types/*.d.ts"
   ],
   "sideEffects": false,
+  "funding": "https://github.com/sponsors/fournarin",
   "scripts": {
     "setup": "npm install --prefix skills/claymation",
     "test": "node --test --test-concurrency=2 tests/*.test.mjs",

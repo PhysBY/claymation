@@ -1,28 +1,48 @@
-<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/title.webp" width="640" alt="claymation"></a></h1>
+<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/title.webp" width="520" alt="claymation"></a></h1>
 
-<p align="center"><a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt-BR.md">Português</a> · <a href="docs/readme/README.th.md">ไทย</a></p>
-
-<p align="center"><b>A clay kit for three.js and your coding agent.</b><br>Draw something and it comes alive, on the screen or on paper. Describe a scene and it becomes a film.</p>
-
-<p align="center">Building <a href="https://github.com/fournarin/claymation/discussions/305"><b>v2.0</b> (9:16 vertical claymation clips)</a>: see <a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">good first issues</a> to jump in.</p>
-
-<p align="center"><a href="https://news.ycombinator.com/item?id=51090336"><picture><source media="(prefers-color-scheme: dark)" srcset="gallery/number-one-dark.webp"><img src="gallery/number-one-light.webp" width="440" alt="Number one on Hacker News, 28 December 2026"></picture></a><br>Shared by <a href="https://x.com/threejs/status/2137535652090810645">Three.js</a>, on the <a href="https://tympanus.net/codrops/discover/claymation/">Codrops</a> Discover page, and built by <a href="#come-and-help">51 people</a>.</p>
-
-<p align="center"><a href="https://www.npmjs.com/package/claymation"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/npm-dark.svg"><img src="https://fournarin.github.io/claymation/proof/npm-light.svg" height="24" alt="On npm"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/fournarin/claymation/actions/workflows/test.yml?query=branch%3Amain"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/tests-dark.svg"><img src="https://fournarin.github.io/claymation/proof/tests-light.svg" height="24" alt="Tests on the main branch"></picture></a></p>
-
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/draw.webp" width="960" alt="A red clay cat stands on paper. A finger draws a blue circle beside it, which swells into clay and opens its eyes, then gets two legs and two arms pulled out of it. The pair turn up in a clay pond, on a floating island and beside HAPPY NEW YEAR in clay letters"></a></p>
-
-<p align="center"><a href="https://fournarin.github.io/claymation/"><b>Draw your own in the browser</b></a><br>Nothing to install, nothing uploaded, and it works on a phone, so hand it to a child. Stick on clay eyes, a hat or a moustache, put your creature in a clay pond, on a floating island or beside your own words, and keep the film or send it as a link. Then <a href="https://github.com/fournarin/claymation/discussions/32">show us what came out</a>, the ugly ones too. With a class or children at home, there is a <a href="docs/classroom.md">one page activity</a>. On an iPad the page fits both ways round, but a real one is <a href="docs/classroom.md#on-an-ipad">still to be tried</a>.</p>
-
-## Bring a paper drawing to life
+<p align="center"><b>Clay for three.js and your coding agent.</b><br>Photograph a drawing and it stands up in clay. Describe a scene and it becomes a film.</p>
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/paper.webp" width="960" alt="Four real drawings on paper, one after another, each beside what it became in clay: a blue monster with big teeth on a floating island, a brown cat hopping across a pond, a green creature waving in front of the word hello, and a girl beside a scribbled tree as one thick slab of clay"></a></p>
 
-Take a photo of a drawing, or choose one you have, and it gets up as clay in its own colours, with its own lines pressed in. A creature drawn alone is cut out and comes alive. A page with a house, a sun and the family on it gets up as one thick slab. A button switches between the two, and a round arrow turns a photo taken from the side. **Make a film** saves a film that starts with the drawing and pulls the paper away.
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/button-draw.webp" height="56" alt="Bring a drawing to life"></a>&nbsp; <a href="#give-it-to-your-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="gallery/button-agent-dark.webp"><img src="gallery/button-agent-light.webp" height="56" alt="Give it to your agent"></picture></a></p>
 
-[Try it with one from your fridge](https://fournarin.github.io/claymation/), or with one of the four on the page. The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a couple of hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes.
+<p align="center">The page runs in your browser: no account, nothing uploaded, no video AI.</p>
 
-We tried it on hundreds of real drawings and fixed what broke most. Of the last 100, which it had never seen, about 80 came out well. Very pale crayon on ruled paper in shadow, grey filling and many small things on one page still go wrong, so good light and a photo from right above help. The four drawings here are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
+<p align="center"><a href="https://news.ycombinator.com/item?id=51090336"><picture><source media="(prefers-color-scheme: dark)" srcset="gallery/number-one-dark.webp"><img src="gallery/number-one-light.webp" width="300" alt="Number one on Hacker News, 28 December 2026"></picture></a><br>Shared by <a href="https://x.com/threejs/status/2137535652090810645">Three.js</a>, on the <a href="https://tympanus.net/codrops/discover/claymation/">Codrops</a> Discover page, and built by <a href="#come-and-help">51 people</a>.</p>
+
+<p align="center"><a href="https://www.npmjs.com/package/claymation"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/npm-dark.svg"><img src="https://fournarin.github.io/claymation/proof/npm-light.svg" height="24" alt="On npm"></picture></a>&nbsp;&nbsp;&nbsp; <a href="https://www.npmjs.com/package/claymation"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/downloads-dark.svg"><img src="https://fournarin.github.io/claymation/proof/downloads-light.svg" height="24" alt="Downloads from npm"></picture></a>&nbsp;&nbsp;&nbsp; <a href="https://github.com/fournarin/claymation/actions/workflows/test.yml?query=branch%3Amain"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/tests-dark.svg"><img src="https://fournarin.github.io/claymation/proof/tests-light.svg" height="24" alt="Tests on the main branch"></picture></a>&nbsp;&nbsp;&nbsp; <a href="types/index.d.ts"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/types-dark.svg"><img src="https://fournarin.github.io/claymation/proof/types-light.svg" height="24" alt="TypeScript types included"></picture></a>&nbsp;&nbsp;&nbsp; <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://fournarin.github.io/claymation/proof/licence-dark.svg"><img src="https://fournarin.github.io/claymation/proof/licence-light.svg" height="24" alt="MIT licence"></picture></a></p>
+
+<p align="center"><a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt-BR.md">Português</a> · <a href="docs/readme/README.th.md">ไทย</a></p>
+
+## Draw it
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/draw.webp" width="960" alt="A red clay cat stands on paper. A finger draws a blue circle beside it, which swells into clay and opens its eyes, then gets two legs and two arms pulled out of it. The pair turn up in a clay pond, on a floating island and beside HAPPY NEW YEAR in clay letters"></a></p>
+
+**[Open the page](https://fournarin.github.io/claymation/) and draw**, or take a photo of a drawing on paper. Nothing to install, and it works on a phone, so hand it to a child. Your creature opens its eyes, and you can poke it, pull out arms and legs, and stick a hat or a moustache on it. Then put it in a clay pond, on a floating island or beside your own words, and keep the film or send it as a link.
+
+A drawing on paper keeps its own colours and lines. The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a few hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes. Of the last 100 drawings we tried, which it had never seen, about 80 came out well. Very pale crayon, grey filling and many small things on one page still go wrong, so good light and a photo from right above help. The four drawings at the top are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
+
+[Show us what came out](https://github.com/fournarin/claymation/discussions/32), the ugly ones too. With a class or children at home, there is a [one page activity](docs/classroom.md).
+
+## Give it to your agent
+
+```bash
+npx skills add fournarin/claymation
+```
+
+Then ask for something:
+
+> A clay cat asleep on a windowsill while rain runs down the glass, as a 6 second loop.
+
+<p align="center"><a href="https://fournarin.github.io/claymation/showcase/"><img src="gallery/reel.webp" width="960" alt="Clay films, each with the sentence that asked for it: a frog hopping between lily pads, a breakfast with a steaming mug, a balloon beside a floating island at night, a game where a frog crosses a pond"></a></p>
+
+Your agent sculpts it, lights it, animates it twelve poses a second, looks at stills of its own work, fixes what's off and renders the video. Every shape is made in code, with no downloaded models. We polished the films above by hand over many rounds. The [films page](https://fournarin.github.io/claymation/showcase/) also has the ones made from a single sentence, labelled with how long each took. And [play the frog's game](https://fournarin.github.io/claymation/games/pad-hop/).
+
+It works in Claude Code, Codex, Cursor and [many others](https://github.com/vercel-labs/skills). You need Node 22.20 or newer, and ffmpeg for video. In our [test runs](evals/README.md) a new scene took an agent 3 to 21 minutes. Those runs are all published, misses included. Need an idea? Copy one of [six prompts](docs/prompts.md). Installed the skill a while ago? `npx skills update` brings the newest.
+
+**Changing one thing changes only that.** The scene is code, so the piece you name changes and the rest stays as it was.
+
+<p align="center"><img src="gallery/one-number.webp" width="100%" alt="The same clay breakfast twice. The mug is terracotta on the left and blue on the right, and nothing else has changed"><br><sub>One number changed: the colour of the mug</sub></p>
 
 ## Look what people made
 
@@ -53,52 +73,6 @@ And two to watch: a runner, a sunny cemetery and two goofy zombies in [**Just ou
 
 Made something with claymation? We love showing it off, so it may turn up on Made by you with your name and a link back. Rather not? [Tell us](https://github.com/fournarin/claymation/issues/new) and we'll take it down.
 
-## What it is
-
-claymation is a clay kit for three.js, with a skill that teaches your coding agent to use it. Describe a scene, and the agent sculpts it, lights it, animates it twelve poses a second and renders the video. Every shape is made in code, with no downloaded models and no video AI.
-
-Good for launch loops, page heroes, greetings, title letters and small games.
-
-```bash
-npx skills add fournarin/claymation
-```
-
-It works in Claude Code, Codex, Cursor and [many others](https://github.com/vercel-labs/skills). You need Node 22.20 or newer, and ffmpeg for video. Then ask for something:
-
-> A clay cat asleep on a windowsill while rain runs down the glass, as a 6 second loop.
-
-Or copy one of [six prompts](docs/prompts.md) for a card, a README, a vertical clip, a web page, a sticker or a post.
-
-The agent looks at stills of its own work and fixes what's off. On an M1 Max each one takes about half a second. Installed the skill a while ago? `npx skills update` makes it that quick.
-
-In our [test runs](evals/README.md) a new scene took an agent 3 to 21 minutes. Those runs are all published, misses included.
-
-That is for the first version. The scene is code, so a change after that is a small edit: the piece you name changes and the rest stays as it was.
-
-<p align="center"><img src="gallery/one-number.webp" width="100%" alt="The same clay breakfast twice. The mug is terracotta on the left and blue on the right, and nothing else has changed"><br><sub>One number changed: the colour of the mug</sub></p>
-
-| The clay breakfast, 1280x720 | On a 4-core cloud machine with no graphics card |
-| --- | --- |
-| Draw a still after the change | 3.7 seconds |
-| Render the whole film again, 3 seconds of MP4 | 70 seconds |
-
-Everything was drawn on the processor there. A computer with a graphics card should be faster, and an older laptop without one can be slower. The time an agent takes to make the edit is not counted.
-
-## Four scenes that ship with it
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="gallery/breakfast.webp" width="100%" alt="A clay breakfast: fried egg on toast, strawberries, a steaming mug, jam and daisies"><br><i>"A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies."</i></td>
-<td width="50%" valign="top"><img src="gallery/balloon-hill.webp" width="100%" alt="A red and cream hot-air balloon beside a floating island with a cottage"><br><i>"A hot-air balloon bobbing beside a little floating clay island with a cottage and a tree, birds and clouds drifting by. Loops."</i></td>
-</tr>
-<tr>
-<td valign="top"><img src="gallery/pad-hop.webp" width="100%" alt="A clay frog hopping across drifting lily pads"><br><a href="https://fournarin.github.io/claymation/games/pad-hop/">Play it</a>: <i>"A frog crosses an endless pond by hopping onto drifting lily pads."</i></td>
-<td valign="top"><img src="gallery/clay-letters.webp" width="100%" alt="Clay letters spelling HELLO hop one after another beside a beating clay heart"><br><i>"Rolled clay letters spelling HELLO hop one after another on a craft table, then the clay heart cut from a sheet beside them beats twice. Loops."</i></td>
-</tr>
-</table>
-
-We polished these by hand over many rounds. The [films page](https://fournarin.github.io/claymation/showcase/) also has the ones made from a single sentence, labelled with how long each took.
-
 ## Without an agent
 
 Edit a scene in the [playground](https://fournarin.github.io/claymation/playground/) and step through it frame by frame, or use the kit from npm:
@@ -106,6 +80,8 @@ Edit a scene in the [playground](https://fournarin.github.io/claymation/playgrou
 ```bash
 npm install claymation three@0.162.0
 ```
+
+This is a whole scene, and the bunny it makes:
 
 <p align="center"><img src="gallery/bunny.webp" width="300" alt="A pink clay bunny with a red nose hops on the spot"></p>
 
@@ -142,22 +118,20 @@ export function build({ kit, scene, camera, aspect }) {
 
 ```bash
 npx claymation bunny.js --mp4      # or --webp, --gif, --still 0.5 --size 4k, --glb for Blender
+npx claymation bunny.js --still 0.5 --watch      # draws the still again every time you save
 ```
 
-The command line needs three.js 0.162. In a page of your own, newer releases work too.
+<details>
+<summary>It stops with "Could not locate the bindings file"?</summary>
 
-While you work on a scene, `--watch` draws the still again every time you save:
-
-```bash
-npx claymation bunny.js --still 0.5 --watch
-```
-
-npm 12 skips the install scripts of packages you haven't approved, so `gl` is left unbuilt and the render stops with "Could not locate the bindings file". Approve it once and build it:
+npm 12 skips the install scripts of packages you haven't approved, so `gl` is left unbuilt. Approve it once and build it:
 
 ```bash
 npm install-scripts approve gl
 npm rebuild gl
 ```
+
+</details>
 
 ### On a web page
 
@@ -178,7 +152,10 @@ The same files play live. This puts the balloon island into a page ([see one](ht
 
 It downloads about 240 KB, three.js included, and sculpts the island in the browser. `clear` leaves the paper out, so the island floats on any colour of yours. The canvas keeps its size, plays while it is on screen, and holds still for people who ask for less motion.
 
-With a bundler, `npm install claymation three` and import it. In React:
+<details>
+<summary>With a bundler, in React</summary>
+
+Run `npm install claymation three`, then:
 
 ```jsx
 import { useEffect, useRef } from 'react';
@@ -196,6 +173,8 @@ export function Clay({ scene = island }) {
   return <div ref={box} style={{ aspectRatio: '16 / 9' }} />;
 }
 ```
+
+</details>
 
 [Using the kit in your own code](docs/library.md) covers Vue and Svelte, clay letters and logos, drawings and stickers, and exporting.
 
@@ -217,7 +196,7 @@ A video model is still the better choice for a crowd, a real face or a camera fl
 
 ## Limits
 
-Your agent makes its films without a browser or a screen, and three.js 0.162 is the last release that can do that on any machine. In a page of your own, newer releases work too, up to 0.188 when we last looked. The clay is sculpted on the spot, so a detailed scene can take a few seconds before its first frame. Hands and human faces are hard to do well.
+Your agent makes its films without a browser or a screen, and three.js 0.162 is the last release that can do that on any machine. In a page of your own, newer releases work too, up to 0.188 when we last looked. The clay is sculpted on the spot, so a detailed scene can take a few seconds before its first frame. Hands and human faces are hard to do well. The command line needs three.js 0.162.
 
 ## Come and help
 
@@ -339,8 +318,12 @@ Your agent makes its films without a browser or a screen, and three.js 0.162 is 
 
 **Got an idea, or something you'd love to make? Go for it.** A scene, a game, a new trick for the kit, something we'd never think of. It doesn't have to be on a list and you don't have to ask first, just send a pull request.
 
-Once it's merged you're in the photo too, as a clay creature with something from what you did. The grey lump is keeping your place. No idea yet? [Pick something small](https://github.com/fournarin/claymation/labels/good%20first%20issue).
+Once it's merged you're in the photo too, as a clay creature with something from what you did. The grey lump is keeping your place. No idea yet? [Pick something small](https://github.com/fournarin/claymation/labels/good%20first%20issue), or help with [v2.0, vertical clips in 9:16](https://github.com/fournarin/claymation/discussions/305).
 
 Some of it needs no setup at all, like [a translation](CONTRIBUTING.md#something-small). The rest is in [CONTRIBUTING.md](CONTRIBUTING.md). Not sure about something, or want to talk an idea over? [Ask here](https://github.com/fournarin/claymation/discussions).
+
+## Support it
+
+claymation is free and open source. If it made you smile, a star helps other people find it. If it is useful to you, you can [sponsor the work](https://github.com/sponsors/fournarin) every month, or [once, from $1](https://github.com/sponsors/fournarin?frequency=one-time).
 
 Every change is in the [changelog](CHANGELOG.md), and finished versions are under [releases](https://github.com/fournarin/claymation/releases). [MIT licence](LICENSE).

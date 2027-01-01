@@ -1,16 +1,16 @@
-<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
-
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <b>Français</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="520" alt="claymation"></a></h1>
 
 <p align="center"><b>Un kit de pâte à modeler pour three.js et ton agent de codage.</b><br>Dessine quelque chose et ça prend vie. Décris une scène et elle devient un film.</p>
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="Un chat en pâte à modeler rouge sur du papier. Un doigt dessine un cercle bleu à côté, qui gonfle, ouvre les yeux et se retrouve avec des jambes et des bras"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Quatre vrais dessins sur papier, chacun à côté de ce qu’il est devenu en pâte à modeler"></a></p>
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Dessine le tien dans le navigateur</b></a><br>Rien à installer, rien n'est envoyé, et ça marche sur téléphone : tu peux le mettre entre les mains d'un enfant. Ajoute des yeux, un chapeau ou une moustache en pâte à modeler, place ta créature dans une mare de pâte, sur une île flottante ou à côté de tes propres mots, puis garde le film ou envoie-le sous forme de lien. Ensuite <a href="https://github.com/fournarin/claymation/discussions/32">montre-nous ce que tu as obtenu</a>, même les ratés.</p>
 
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <b>Français</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+
 ## Donner vie à un dessin sur papier
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Quatre vrais dessins sur papier, chacun à côté de ce qu’il est devenu en pâte à modeler"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="Un chat en pâte à modeler rouge sur du papier. Un doigt dessine un cercle bleu à côté, qui gonfle, ouvre les yeux et se retrouve avec des jambes et des bras"></a></p>
 
 Prenez en photo un dessin sur papier et il se lève en pâte à modeler, avec ses propres couleurs et ses propres traits. La photo est lue dans votre navigateur, elle n’est envoyée nulle part et aucune IA ne la regarde. Vous pouvez ensuite enregistrer un film qui commence par le dessin. <a href="https://fournarin.github.io/claymation/">Essayez avec un dessin de votre frigo</a> ou avec l’un des quatre de la page.
 
@@ -61,5 +61,9 @@ Ton agent réalise ses films sans navigateur ni écran, et three.js 0.162 est la
 Une scène, un jeu, une nouvelle astuce pour le kit : lance-toi, pas besoin de demander avant, envoie simplement une pull request. Une fois fusionnée, tu apparaîtras aussi sur la photo en créature de pâte à modeler. Pour commencer petit, regarde les <a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">good first issues</a> et lis <a href="../../CONTRIBUTING.md">CONTRIBUTING.md</a> (en anglais). Pour une question, <a href="https://github.com/fournarin/claymation/discussions">demande ici</a>.
 
 <p align="center"><img src="../../gallery/people/everyone.webp" width="830" alt=""></p>
+
+## Soutenir le projet
+
+claymation est gratuit et open source. Si le projet vous plaît, une étoile aide d'autres personnes à le trouver. S'il vous est utile, vous pouvez le soutenir sur <a href="https://github.com/sponsors/fournarin">GitHub Sponsors</a>, chaque mois ou une seule fois, à partir de 1 dollar.
 
 La <a href="../../README.md">version anglaise</a> fait référence. Si quelque chose sonne bizarre, corrige-le. <a href="../../LICENSE">Licence MIT</a>.

@@ -1,16 +1,16 @@
-<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
-
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <b>ไทย</b></p>
+<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="520" alt="claymation"></a></h1>
 
 <p align="center"><b>ชุดดินปั้นสำหรับ three.js และ coding agent ของคุณ</b><br>วาดอะไรสักอย่าง แล้วมันจะมีชีวิต เล่าฉากที่คิดไว้ แล้วมันจะกลายเป็นหนัง</p>
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="แมวดินปั้นสีแดงยืนอยู่บนกระดาษ นิ้ววาดวงกลมสีฟ้าข้างๆ แล้ววงกลมก็พองเป็นดินปั้น ลืมตา และมีแขนขางอกออกมา"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="ภาพวาดจริงสี่ภาพบนกระดาษ แต่ละภาพอยู่ข้างดินปั้นที่มันกลายเป็น"></a></p>
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>วาดของคุณเองในเบราว์เซอร์</b></a><br>ไม่ต้องติดตั้ง ไม่มีอะไรถูกอัปโหลด และเล่นบนมือถือได้ ส่งให้เด็กๆ ลองเล่นได้เลย ติดตา หมวก หรือหนวดดินปั้น พาตัวละครไปอยู่ในบึง บนเกาะลอยฟ้า หรือข้างคำที่คุณเขียน แล้วเก็บเป็นหนังหรือส่งเป็นลิงก์ ได้อะไรออกมาก็<a href="https://github.com/fournarin/claymation/discussions/32">เอามาอวดกัน</a> ตัวที่เบี้ยวๆ ก็อยากเห็น</p>
 
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <b>ไทย</b></p>
+
 ## ปลุกภาพวาดบนกระดาษให้มีชีวิต
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="ภาพวาดจริงสี่ภาพบนกระดาษ แต่ละภาพอยู่ข้างดินปั้นที่มันกลายเป็น"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="แมวดินปั้นสีแดงยืนอยู่บนกระดาษ นิ้ววาดวงกลมสีฟ้าข้างๆ แล้ววงกลมก็พองเป็นดินปั้น ลืมตา และมีแขนขางอกออกมา"></a></p>
 
 ถ่ายรูปภาพวาดบนกระดาษ แล้วมันจะลุกขึ้นมาเป็นดินปั้น ด้วยสีและลายเส้นของมันเอง รูปถูกอ่านในเบราว์เซอร์ของคุณและไม่ถูกส่งไปไหน ไม่มี AI ดูรูป จากนั้นบันทึกเป็นหนังที่เริ่มจากภาพวาดได้ <a href="https://fournarin.github.io/claymation/">ลองกับภาพที่ติดตู้เย็นของคุณ</a> หรือกับภาพตัวอย่างสี่ภาพในหน้าเว็บ
 
@@ -61,5 +61,9 @@ agent ทำหนังได้โดยไม่ต้องมีเบร�
 จะเป็นฉาก เกม หรือลูกเล่นใหม่ก็ได้ ไม่ต้องถามก่อน ส่ง pull request มาได้เลย เมื่อ merge แล้ว คุณจะได้เป็นตัวละครดินปั้นในรูปหมู่ด้วย ถ้าอยากเริ่มจากเรื่องเล็กๆ ดูที่ <a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">good first issue</a> วิธีทำอยู่ใน <a href="../../CONTRIBUTING.md">CONTRIBUTING.md</a> (ภาษาอังกฤษ) มีคำถามก็<a href="https://github.com/fournarin/claymation/discussions">ถามได้ที่นี่</a>
 
 <p align="center"><img src="../../gallery/people/everyone.webp" width="830" alt=""></p>
+
+## สนับสนุน
+
+claymation ใช้ฟรีและเปิดโค้ดทั้งหมด ถ้าชอบ กดดาวให้สักดวง คนอื่นจะได้หาเจอง่ายขึ้น ถ้ามันมีประโยชน์กับคุณ สนับสนุนได้ที่ <a href="https://github.com/sponsors/fournarin">GitHub Sponsors</a> แบบรายเดือนหรือครั้งเดียว เริ่มต้น 1 ดอลลาร์
 
 ข้อมูลล่าสุดอยู่ใน <a href="../../README.md">README ภาษาอังกฤษ</a> เจอคำแปลที่อ่านแล้วแปลกๆ ช่วยแก้ได้เลย ใช้<a href="../../LICENSE">สัญญาอนุญาต MIT</a>

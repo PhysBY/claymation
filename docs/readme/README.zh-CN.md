@@ -1,16 +1,16 @@
-<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
-
-<p align="center"><a href="../../README.md">English</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="520" alt="claymation"></a></h1>
 
 <p align="center"><b>给 three.js 和你的编程助手用的黏土工具包。</b><br>画个东西，它就活过来。描述一个场景，它就变成一部短片。</p>
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="纸上的红色黏土猫，手指画出的蓝色圆圈鼓成黏土，睁开眼睛，长出手脚"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="四幅真实的纸上画，每一幅旁边是它变成的黏土"></a></p>
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>在浏览器里自己画一个</b></a><br>不用安装，不上传任何东西，手机上也能玩，可以直接递给孩子。给它贴上黏土眼睛、帽子或胡子，放进黏土池塘、浮空小岛或你写的字旁边，然后把影片存下来，或者用链接发给别人。做出来的东西欢迎<a href="https://github.com/fournarin/claymation/discussions/32">发给我们看看</a>，丑的也欢迎。</p>
 
+<p align="center"><a href="../../README.md">English</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+
 ## 让纸上的画活过来
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="四幅真实的纸上画，每一幅旁边是它变成的黏土"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="纸上的红色黏土猫，手指画出的蓝色圆圈鼓成黏土，睁开眼睛，长出手脚"></a></p>
 
 给纸上的画拍张照片，它就会带着自己的颜色和线条，变成黏土站起来。照片只在你的浏览器里读取，不会发送到任何地方，也没有 AI 看它。之后可以保存一段从这幅画开始的影片。<a href="https://fournarin.github.io/claymation/">拿冰箱上的那张画试试</a>，或者用页面上的四张示例。
 
@@ -61,5 +61,9 @@ npx claymation bunny.js --mp4      # --webp, --gif, --still 0.5 --size 4k, --glb
 场景、游戏、工具包的新花样，想做什么都可以，不用先问，直接提 pull request。合并后，你也会以黏土小人的形象出现在合照里。想从小处开始，可以看 <a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">good first issue</a>，做法见 <a href="../../CONTRIBUTING.md">CONTRIBUTING.md</a>（英文）。有问题<a href="https://github.com/fournarin/claymation/discussions">在这里问</a>。
 
 <p align="center"><img src="../../gallery/people/everyone.webp" width="830" alt=""></p>
+
+## 支持这个项目
+
+claymation 免费且开源。喜欢的话，点一颗星能让更多人看到它；如果它对你有用，可以在 <a href="https://github.com/sponsors/fournarin">GitHub Sponsors</a> 上按月或一次性赞助，1 美元起。
 
 内容以<a href="../../README.md">英文版 README</a> 为准，发现翻译不自然的地方欢迎修改。<a href="../../LICENSE">MIT 许可证</a>。

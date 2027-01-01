@@ -1,16 +1,16 @@
-<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
-
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <b>Português</b> · <a href="README.th.md">ไทย</a></p>
+<h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="520" alt="claymation"></a></h1>
 
 <p align="center"><b>Um kit de massinha para three.js e seu agente de programação.</b><br>Desenhe algo e ele ganha vida. Descreva uma cena e ela vira um filme.</p>
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="Um gato de massinha vermelho sobre papel. Um dedo desenha um círculo azul ao lado, que cresce, abre os olhos e ganha duas pernas e dois braços"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Quatro desenhos reais no papel, cada um ao lado do que virou em massinha"></a></p>
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Desenhe o seu no navegador</b></a><br>Nada para instalar, nada é enviado, e funciona no celular — dá para entregar para uma criança. Coloque olhos, um chapéu ou um bigode de massinha, ponha sua criatura numa lagoa de massinha, numa ilha flutuante ou ao lado das suas próprias palavras, e guarde o filme ou envie como link. Depois <a href="https://github.com/fournarin/claymation/discussions/32">mostre para a gente o que saiu</a>, inclusive os feios.</p>
 
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <b>Português</b> · <a href="README.th.md">ไทย</a></p>
+
 ## Dê vida a um desenho no papel
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Quatro desenhos reais no papel, cada um ao lado do que virou em massinha"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/draw.webp" width="960" alt="Um gato de massinha vermelho sobre papel. Um dedo desenha um círculo azul ao lado, que cresce, abre os olhos e ganha duas pernas e dois braços"></a></p>
 
 Tire uma foto de um desenho no papel e ele se levanta em massinha, com as próprias cores e os próprios traços. A foto é lida no seu navegador e não é enviada para lugar nenhum, e nenhuma IA olha para ela. Depois dá para salvar um filme que começa com o desenho. <a href="https://fournarin.github.io/claymation/">Experimente com um da sua geladeira</a> ou com um dos quatro da página.
 
@@ -61,5 +61,9 @@ Seu agente faz os filmes sem navegador e sem tela, e o three.js 0.162 é a últi
 Uma cena, um jogo, um truque novo para o kit: pode ir em frente, não precisa perguntar antes, é só mandar um pull request. Quando ele for integrado, você também entra na foto como uma criatura de massinha. Se quiser começar por algo pequeno, veja as <a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">good first issues</a> e leia o <a href="../../CONTRIBUTING.md">CONTRIBUTING.md</a> (em inglês). Se tiver dúvida, <a href="https://github.com/fournarin/claymation/discussions">pergunte aqui</a>.
 
 <p align="center"><img src="../../gallery/people/everyone.webp" width="830" alt=""></p>
+
+## Apoie
+
+claymation é gratuito e de código aberto. Se você gostou, uma estrela ajuda outras pessoas a encontrar o projeto. Se ele é útil para você, dá para apoiar no <a href="https://github.com/sponsors/fournarin">GitHub Sponsors</a>, todo mês ou uma vez só, a partir de 1 dólar.
 
 A <a href="../../README.md">versão em inglês</a> é a referência. Se algo soar estranho, corrija. <a href="../../LICENSE">Licença MIT</a>.
