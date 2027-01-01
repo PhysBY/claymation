@@ -45,7 +45,8 @@
     <div class="say">
       <h1>Draw something. It comes alive <br>in clay.</h1>
       <p class="what" id="what">No video, no AI. Your browser sculpts it from code.</p>
-      <button type="button" class="paper" data-photo><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 17h10l4-6h12l4 6h10v27H7z"/><circle cx="27" cy="29" r="8"/></svg><span>Bring a paper drawing to life</span></button>
+      <button type="button" class="paper" data-photo><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 9h5l2-3h6l2 3h5v13H4z"/><circle cx="14" cy="15" r="4"/></svg><span>Bring a paper drawing to life</span></button>
+      <div class="samples" role="group" aria-label="Drawings to try it with"><span>Or try one of these</span><button type="button" data-sample="monster" aria-label="A blue monster with big teeth"><img src="draw/samples/monster.jpg" alt=""></button><button type="button" data-sample="cat" aria-label="A brown cat"><img src="draw/samples/cat.jpg" alt=""></button><button type="button" data-sample="girl" aria-label="A girl beside a tree"><img src="draw/samples/girl.jpg" alt=""></button><button type="button" data-sample="sprout" aria-label="A green creature with a leaf on its head"><img src="draw/samples/sprout.jpg" alt=""></button></div>
     </div>
     <input type="file" id="photoFile" accept="image/*" hidden>
     <script>
@@ -69,7 +70,7 @@
       }
     </script>
     <p class="hint" id="hint"></p>
-    <button type="button" class="swap" id="swap" title="Make the other kind of clay from the same photo" hidden></button>
+    <figure class="proof" id="proof" hidden><div class="print"><canvas role="img" aria-label="Your drawing"></canvas></div><figcaption><button type="button" id="swap" title="Make the other kind of clay from the same photo" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 11h16l-5-5M23 17H7l5 5"/></svg><span></span></button><button type="button" data-photo><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 9h5l2-3h6l2 3h5v13H4z"/><circle cx="14" cy="15" r="4"/></svg><span>Another one</span></button></figcaption></figure>
     <button type="button" class="boxer" id="box" aria-expanded="false" aria-controls="tray"><i aria-hidden="true"></i><span>Stickers</span></button>
     <div class="tray" id="tray" role="group" aria-label="Clay stickers" hidden></div>
     <div class="grip" id="grip" role="toolbar" aria-label="This sticker" hidden></div>
@@ -79,11 +80,11 @@
     <div class="bench">
       <div class="lumps" id="lumps" role="radiogroup" aria-label="Clay colour"></div>
       <div class="acts">
-        <button type="button" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
-        <button type="button" id="clear">Clear</button>
-        <button type="button" id="one">Draw one<span class="wide"> for me</span></button>
-        <button type="button" id="photo" data-photo title="Bring a drawing on paper to life. The photo stays on this device.">Photo</button>
-        <button type="button" id="keep" disabled>Keep it</button>
+        <button type="button" id="undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
+        <button type="button" id="clear"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4h12l4 4v16H6z"/><path d="M18 4v5h4"/></svg><span>Clear</span></button>
+        <button type="button" id="one" title="Watch one being drawn"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23l2-7L19 4l5 5L12 21z"/><path d="M16 7l5 5"/></svg><span>Draw one</span></button>
+        <button type="button" id="photo" data-photo title="Bring a drawing on paper to life. The photo stays on this device."><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 9h5l2-3h6l2 3h5v13H4z"/><circle cx="14" cy="15" r="4"/></svg><span>Photo</span></button>
+        <button type="button" id="keep" disabled>Make a film</button>
       </div>
     </div>
     <p class="sr" id="say" role="status"></p>    <script>if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('undo').title = 'Undo (Cmd+Z)';</script>
@@ -162,8 +163,7 @@
       </fieldset>
       <label class="before" id="before" hidden><input type="checkbox" checked><span>Begin with the photo</span></label>
       <button type="button" class="go" id="saveFilm">Save the film</button>
-      <button type="button" id="savePicture">Save a picture</button>
-      <button type="button" id="copyLink">Copy the link</button>
+      <div class="ways"><button type="button" id="savePicture">Save a picture</button><button type="button" id="copyLink">Copy the link</button></div>
       <button type="button" id="showOthers">Show it to others</button>
       <p class="note" id="note" role="status"></p>
       <p class="star"><a href="https://github.com/fournarin/claymation">Star it on GitHub</a><br>Free, open source, and nothing is uploaded.</p>

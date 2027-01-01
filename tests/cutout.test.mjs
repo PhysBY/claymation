@@ -61,3 +61,15 @@ test('a limb as thin as a pencil line stays one piece and does not fill its box'
   const y = [...Array.from({ length: 40 }, (_, i) => [-0.02 + i * 0.001, 2 - i * 0.05]), ...Array.from({ length: 40 }, (_, i) => [0.05 - 0 * i, 0.02 + i * 0.05])], d = doodle([], { seed: 2, eyes: false }), w = 4, h = 8;
   const p = d.add({ points: [...y, y[0]], color: COLORS.sky, paint: { size: [w, h], rect: [-0.1, 0, 0.1, 2], colors: [COLORS.sky], sheet: packPaint(new Uint8Array(w * h), w), eyes: [] } }); const [x0, , , x1] = p.bounds; assert.ok(p.surface(0, 1) > 0); assert.ok(!(p.surface(x0 + 0.001, 1) > 0) && !(p.surface(x1 - 0.001, 1) > 0)); d.dispose();
 });
+
+test('a photo taken so close that a hand and the table reach its edge still has the whole figure', () => {
+  const pen = { color: [40, 90, 190], r: 6 }, p = photo([{ line: ring(180, 210, 105), ...pen }, { line: ring(140, 180, 9), ...pen }, { line: ring(220, 180, 9), ...pen }, { line: ring(180, 220, 55, 45, 0.15, 0.85), ...pen }, { line: [[284, 220], [359, 170]], ...pen }, { line: [[76, 220], [6, 190]], ...pen }, { line: [[150, 312], [145, 440]], ...pen }, { line: [[210, 312], [215, 440]], ...pen }, { line: [[0, 200], [22, 479], [0, 479], [0, 200]], fill: true, color: [150, 84, 60], r: 1 }]);
+  const { who: [g] } = read(p, 'figure'), [x0, y0, x1, y1] = g.box; assert.ok(x0 < 80 && x1 > 280 && y0 < 112 && y1 > 430, `all of it, ${g.box}`);
+});
+
+test('a pale crayon run to and fro colours the shape, and a strong line drawn all over a body does not', () => {
+  const heart = ring(180, 240, 110, 100), zigzag = Array.from({ length: 27 }, (_, i) => { const x = 78 + i * 8, half = Math.sqrt(Math.max(0, 1 - ((x - 180) / 110) ** 2)) * 96; return [x, 240 + (i % 2 ? half : -half)]; });
+  const drawn = (color, r) => read(photo([{ line: heart, color, r }, { line: zigzag, color, r }]), 'figure').who[0], of = (g) => new Set(Array.from(g.mask, (v, q) => (v ? g.palette[g.labels[q]] : null)).filter((c) => c != null));
+  const pale = drawn([238, 150, 168], 1.8); assert.ok(pale.painted); assert.equal(of(pale).size, 1, 'one clay, the colour of the crayon');
+  const strong = drawn([40, 80, 170], 1.8); assert.ok(of(strong).size > 1, 'the lines are still to be seen');
+});

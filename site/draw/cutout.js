@@ -3,7 +3,7 @@
 import { distance, spread, edge } from './mend.js';
 
 const { min, max, abs, hypot, round, floor, ceil, sqrt, PI } = Math;
-const PATCH = { bare: 0xf3ead9 };     // the clay of what was left empty
+const PATCH = { bare: 0xfcf6ea };     // the clay of what was left empty
 
 const not = (s) => s.map((v) => (v ? 0 : 1));
 const grow = (s, r, w, h) => Uint8Array.from(distance(s, w, h), (v) => (v <= r ? 1 : 0)), shrink = (s, r, w, h) => Uint8Array.from(distance(not(s), w, h), (v) => (v > r ? 1 : 0));
@@ -66,7 +66,11 @@ export function cutout({ data, width: w, height: h }, { most = 4 } = {}) {
     fillInk[q] = (chroma[q] > t2 || grey[q] < 0.5 || (grey[q] < 0.72 && local(x, y, 3) < 0.72)) && !(jump > 0.5 || (jump > 0.22 && chroma[q] < t2 * 1.8)) ? 1 : 0; }   // where the light itself jumps, only a real colour counts
   // Whatever is broad and runs off the picture is the table, a shadow or a thumb.
   const ink = Uint8Array.from(lineInk, (v, q) => v | fillInk[q]), away = new Uint8Array(n), rim = (q, k) => q % w < k || q % w > w - 1 - k || q < w * k || q >= n - w * k;
-  const broad = shrink(ink, 3.5, w, h); for (const p of parts(broad, w)) if (p.some((q) => rim(q, 6)) ) { const [a, b, c, d] = boxOf(p, w), rims = p.filter((q) => rim(q, 6)).length; if (rims > size * 0.06 && (rims > p.length * 0.035 || rims > size * 0.5)) for (const q of p) away[q] = 1; }
+  // A photo taken close: a hand or a foot touches its edge, but the outline goes round a good part of the picture.
+  const goesRound = (p) => { const [a, b, c, d] = boxOf(p, w); if (c - a < w * 0.35 || d - b < h * 0.35) return false; const all = filled(grow(sheet(p, n), size * 0.01, w, h), w, h); let held = 0; for (let q = 0; q < n; q++) held += all[q]; return held > n * 0.16; };
+  const broad = shrink(ink, 3.5, w, h); for (const p of parts(broad, w)) if (p.some((q) => rim(q, 6)) ) { const [a, b, c, d] = boxOf(p, w), rims = p.filter((q) => rim(q, 6)).length; if (rims > size * 0.06 && (rims > p.length * 0.035 || rims > size * 0.5)) {
+      // A hand that reaches the table at the picture's edge is not the table: only what is thicker than any line goes.
+      const wide = max(8, size * 0.02), only = goesRound(p) ? grow(shrink(sheet(p, n), wide, w, h), wide + 2, w, h) : null; for (const q of p) if (!only || only[q]) away[q] = 1; } }
   const off = new Set(); for (let q = 0; q < n; q++) if (away[q] && chroma[q] > t2 * 1.3) off.add(q);
   if (away.includes(1)) { const a = grow(away, 7, w, h); for (let q = 0; q < n; q++) if (a[q]) ink[q] = lineInk[q] = 0; }
   const rules = ruled(lined, t0, w, h); if (rules) { const full = distance(shrink(fillInk, 3.5, w, h), w, h); for (let q = 0; q < n; q++) if (rules[q] && full[q] > 4) ink[q] = 0; else rules[q] = 0; }
@@ -77,7 +81,7 @@ export function cutout({ data, width: w, height: h }, { most = 4 } = {}) {
   // Specks are grain. What touches the edge of the picture is another page or the table's edge, unless it is most of the drawing.
   const least = max(8, size * 0.02); let bits = parts(grow(ink, 1.1, w, h), w).map((p) => ({ p: p.filter((q) => ink[q]), box: boxOf(p, w) })).filter(({ p, box: [a, b, c, d] }) => p.length > least && max(c - a, d - b) > size * 0.012);
   const strong = (p) => p.reduce((s, q) => s + max(lined[q], chroma[q], 1 - grey[q]), 0) / p.length, total = bits.reduce((s, b) => s + b.p.length, 0);
-  bits = bits.filter(({ p }) => { const e = p.filter((q) => rim(q, 3)).length; return !e || p.length > total * 0.45 || e < size * 0.05; }); if (!bits.length) return { who: [], empty: ink.reduce((c, v) => c + v, 0) < n * 0.006 };
+  bits = bits.filter(({ p }) => { const e = p.filter((q) => rim(q, 3)).length; return !e || p.length > total * 0.45 || e < size * 0.05 || (e < max(size * 0.3, p.length * 0.02) && goesRound(p)); }); if (!bits.length) return { who: [], empty: ink.reduce((c, v) => c + v, 0) < n * 0.006 };
   const best = max(...bits.map(({ p }) => strong(p) * sqrt(p.length))); bits = bits.filter(({ p }) => strong(p) * sqrt(p.length) > best * 0.07);
   // Figures: bits that nearly touch, or lie inside one another.
   const clean = new Uint8Array(n); for (const { p } of bits) for (const q of p) clean[q] = 1;
@@ -121,7 +125,9 @@ export function picture({ data, width: w, height: h }, { across = 300 } = {}) {
   const [x0, y0, x1, y1] = box, k = max(1, max(x1 - x0, y1 - y0) / across), W = max(8, floor((x1 - x0) / k)), H = max(8, floor((y1 - y0) / k)), N = W * H, tone = new Float32Array(N * 3);
   // A thin line stays when the picture gets smaller: of each little square the strongest place counts most.
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let all = 0; const q = (x + W * y) * 3; for (let v = floor(y0 + y * k); v <= min(h - 1, y0 + (y + 1) * k); v++) for (let u = floor(x0 + x * k); u <= min(w - 1, x0 + (x + 1) * k); u++) { const p = (u + w * v) * 3, lo = min(px[p], px[p + 1], px[p + 2]), m = 0.04 + max(0, 1 - lo) ** 2; for (let c = 0; c < 3; c++) tone[q + c] += px[p + c] * m; all += m; } for (let c = 0; c < 3; c++) tone[q + c] /= all; }
+  if (plain) { const bare = new Uint8Array(N); for (let q = 0; q < N; q++) { const [a, b, c] = [tone[q * 3], tone[q * 3 + 1], tone[q * 3 + 2]]; bare[q] = min(a, b, c) > 0.84 && max(a, b, c) - min(a, b, c) < 0.1 ? 1 : 0; } crayon(tone, bare, new Uint8Array(N).fill(1), W, H, max(W, H) * 0.8); }
   const { labels, palette } = clays(tone, W, H, plain);
+  if (plain) { const empty = palette.map((c) => max(c >> 16, (c >> 8) & 255, c & 255) - min(c >> 16, (c >> 8) & 255, c & 255) < 14 && lightOf(c) > 0.8); for (let q = 0; q < N; q++) if (empty[labels[q]]) labels[q] = 0; }        // the grain of paper is not worth a clay
   // The corners are round, as of a slab rolled out by hand.
   const r = min(W, H) * 0.09, outline = []; for (const [cx, cy, a] of [[W - r, r, -PI / 2], [W - r, H - r, 0], [r, H - r, PI / 2], [r, r, PI]]) for (let i = 0; i <= 6; i++) outline.push([cx + Math.cos(a + i / 12 * PI) * r, cy + Math.sin(a + i / 12 * PI) * r]);
   const line = []; outline.forEach((p, i) => { const q = outline[(i + 1) % outline.length], m = max(1, ceil(hypot(q[0] - p[0], q[1] - p[1]) / 6)); for (let j = 0; j < m; j++) line.push([p[0] + (q[0] - p[0]) * j / m, p[1] + (q[1] - p[1]) * j / m]); }); line.push(line[0]);
@@ -179,15 +185,31 @@ function figure(g, { px, grey, chroma, lined, fillInk, w }) {
   }
   const mask = filled(whole, W, H);
   // Which clay is where: what was inked, and the white between the strokes of a crayon, which was meant to be coloured.
-  const between = close(ink, 1.6, W, H), tone = new Float32Array(N * 3).fill(1), bare = new Uint8Array(N).fill(1); let inside = 0, inked = 0, coloured = 0;
-  for (let q = 0; q < N; q++) { if (from[q] >= 0) for (let k = 0; k < 3; k++) tone[q * 3 + k] = px[from[q] * 3 + k]; if (mask[q]) { inside++; if (between[q] && from[q] >= 0) { bare[q] = 0; inked++; } } }
+  const between = close(ink, 1.6, W, H), tone = new Float32Array(N * 3).fill(1), bare = new Uint8Array(N).fill(1); let inside = 0, inked = 0, coloured = 0, hue = 0, glow = 0;
+  for (let q = 0; q < N; q++) { if (from[q] >= 0) for (let k = 0; k < 3; k++) tone[q * 3 + k] = px[from[q] * 3 + k]; if (mask[q]) { inside++; if (between[q] && from[q] >= 0) { bare[q] = 0; inked++; glow += (tone[q * 3] + tone[q * 3 + 1] + tone[q * 3 + 2]) / 3; hue += max(tone[q * 3], tone[q * 3 + 1], tone[q * 3 + 2]) - min(tone[q * 3], tone[q * 3 + 1], tone[q * 3 + 2]); } } }
+  const pen0 = not(bare); crayon(tone, bare, mask, W, H, big);
   const { labels, palette } = clays(tone, W, H, true, bare), deep = distance(bare, W, H); for (let q = 0; q < N; q++) if (mask[q] && deep[q] > 3.2) coloured++;
   // Lines thinner than clay can be are laid a little thicker.
   const thin = max(0.9, big * 0.0045), pens = distance(not(bare), W, H), laid = Uint8Array.from(labels); for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const q = x + W * y; if (labels[q] || !mask[q] || pens[q] > thin) continue; let b = 0, d = Infinity; for (let v = -2; v <= 2; v++) for (let u = -2; u <= 2; u++) { const l = labels[q + u + W * v]; if (l && hypot(u, v) < d) { d = hypot(u, v); b = l; } } laid[q] = b; }
-  let broad = 0, dense = 0; const meat = shrink(mask, limb * 1.3, W, H); for (let q = 0; q < N; q++) if (meat[q]) { broad++; if (!bare[q]) dense++; }
-  const painted = coloured > inside * 0.035 || (broad > inside * 0.2 && dense > broad * 0.55), ties = new Float32Array(8); for (const l of labels) ties[l]++; ties[0] = 0; const pen = palette[ties.indexOf(max(...ties))];
-  const line = outline(mask, W), eyes = eyesIn({ ink: not(bare), dots: Uint8Array.from(laid, (l) => (l && lightOf(palette[l]) < 0.34 ? 1 : 0)), mask, W, H, big });
+  // The clay reaches a little past the last line, and that rim has the line's colour all the way out, or there would be a white hem round it.
+  const side = distance(not(mask), W, H), hem = ceil(limb * 1.2) + 2; for (let y = hem; y < H - hem; y++) for (let x = hem; x < W - hem; x++) { const q = x + W * y; if (laid[q] || side[q] > hem || pens[q] > hem) continue; let b = 0, d = Infinity; for (let v = -hem; v <= hem; v++) for (let u = -hem; u <= hem; u++) { const l = labels[q + u + W * v]; if (l && hypot(u, v) < d) { d = hypot(u, v); b = l; } } laid[q] = b; }
+  let broad = 0, dense = 0, near = 0; const meat = shrink(mask, limb * 1.3, W, H); for (let q = 0; q < N; q++) if (meat[q]) { broad++; if (!bare[q]) dense++; if (pens[q] < big * 0.035) near++; }
+  // One pale crayon run to and fro all over a shape leaves much white between its strokes, and was meant to colour it all the same.
+  const ties = new Float32Array(8); for (const l of labels) ties[l]++; ties[0] = 0; const pen = palette[ties.indexOf(max(...ties))];
+  const scribbled = glow > inked * 0.84 && broad > inside * 0.55 && near > broad * 0.85 && hue > inked * 0.05;
+  const painted = coloured > inside * 0.035 || (broad > inside * 0.2 && dense > broad * 0.55) || scribbled;
+  if (scribbled) { const way = (c) => { const v = rgb(c), l = (v[0] + v[1] + v[2]) / 3; return v.map((u) => u - l); }, a = way(pen), same = palette.reduce((n, c, l) => { const b = way(c); return n + (l && a[0] * b[0] + a[1] * b[1] + a[2] * b[2] > 0 ? ties[l] : 0); }, 0); if (same > 0.85 * ties.reduce((n, v) => n + v, 0) && dense < broad * 0.6) { const strong = palette.reduce((m, c, l) => (l && ties[l] > ties[palette.indexOf(pen)] * 0.1 && vivid(c) > vivid(m) ? c : m), pen); palette.fill(strong); } }
+  const line = outline(mask, W), eyes = eyesIn({ ink: pen0, dots: Uint8Array.from(laid, (l) => (l && lightOf(palette[l]) < 0.34 ? 1 : 0)), mask, W, H, big });
   return { box: [bx, by, cx, cy], x: bx - pad, y: by - pad, w: W, h: H, labels: laid, palette, painted, pen, outline: line, eyes, mask, share: inked / inside };
+}
+// A crayon leaves specks of paper and presses harder here than there. Clay does neither: what was coloured in becomes one
+// even patch of its own mean colour, and only the lines drawn over it stay as they are.
+function crayon(tone, bare, mask, W, H, big) {
+  const N = W * H, R = max(2, round(big * 0.014)), sat = new Float32Array(N), on = new Float32Array(N), light = new Float32Array(N); for (let q = 0; q < N; q++) { const [r, g, b] = [tone[q * 3], tone[q * 3 + 1], tone[q * 3 + 2]]; sat[q] = max(r, g, b) - min(r, g, b); on[q] = bare[q] ? 0 : 1; light[q] = (r + g + b) / 3; }
+  const hue = sums(sat, W, H), cover = sums(on, W, H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = x + W * y; if (mask[q] && bare[q] && cover(x, y, R) > 0.36 && cover(x, y, R * 3) > 0.5 && hue(x, y, R) > 0.085) bare[q] = 0; }
+  const broad = grow(shrink(not(bare), R * 0.9, W, H), R * 0.9 + 0.5, W, H), part = Float32Array.from(broad, (v, q) => (v && !bare[q] ? 1 : 0)), share = sums(part, W, H), mean = sums(light.map((v, q) => v * part[q]), W, H), flat = new Float32Array(N);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = x + W * y; if (!part[q]) continue; const m = mean(x, y, R * 2) / share(x, y, R * 2); if (light[q] > m - 0.15 && light[q] > m * 0.74) flat[q] = 0.12 + max(0, 1 - light[q]); }
+  const much = sums(flat, W, H), sum = [0, 1, 2].map((k) => sums(Float32Array.from(flat, (v, q) => v * tone[q * 3 + k]), W, H)); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = x + W * y; if (!flat[q]) continue; const m = much(x, y, R * 2); for (let k = 0; k < 3; k++) tone[q * 3 + k] = sum[k](x, y, R * 2) / m; }
 }
 function outline(mask, w) { let line = edge(mask, w).map((q) => [q % w, floor(q / w)]); for (let n = 0; n < 4; n++) line = line.map((p, i) => [0, 1].map((k) => p[k] / 2 + (line.at(i - 1)[k] + line[(i + 1) % line.length][k]) / 4)); line = line.filter((_, i) => i % 2 === 0); line.push(line[0]); return line; }
 
@@ -203,19 +225,23 @@ function eyesIn({ ink, dots, mask, W, H, big }) {
   let best = null; for (let i = 0; i < all.length; i++) for (let k = i + 1; k < all.length; k++) {
     const [p, q] = all[i].x < all[k].x ? [all[i], all[k]] : [all[k], all[i]], r = (p.r + q.r) / 2, gap = q.x - p.x, lean = abs(p.y - q.y), y = (p.y + q.y) / 2, x = (p.x + q.x) / 2, up = (y - ys) / (ye - ys);
     if (gap < r * 1.7 || gap > max(r * 9, big * 0.1) || gap > big * 0.38 || lean > gap * 0.35 || max(p.r, q.r) > min(p.r, q.r) * 1.9 || up > 0.46) continue;
-    const walls = (s) => { let d = 0; while (d < W && mask[round(x + s * d) + W * round(y)]) d++; return d; }, l = walls(-1), m = walls(1), off = abs(l - m) / (l + m);
+    const walls = (s) => { let d = 0; while (d < W && mask[round(x + s * d) + W * round(y)]) d++; return d; }, l = walls(-1), m = walls(1), off = abs(l - m) / (l + m); if (l + m < (xe - xs) * 0.3 && abs(x - (xs + xe) / 2) > (xe - xs) * 0.3) continue;       // two holes in a hand
     const others = all.filter((o) => o !== p && o !== q && abs(o.y - y) < r * 1.2 && o.r < r * 1.8 && o.r > r * 0.5 && abs(o.x - x) > gap * 0.3 && abs(o.x - x) < gap * 2.5).length;
     const score = 1.2 - off * 1.1 - up * 1.1 - abs(Math.log(p.r / q.r)) * 0.5 - lean / gap * 0.8 - others * 0.3 + min(0.35, r / big * 7) - (gap / (l + m) > 0.75 ? 0.4 : 0) + (p.ring && q.ring ? 0.12 : 0) + (p.ring !== q.ring ? -0.3 : 0);
     if (score > 0.42 && (!best || score > best.score)) best = { score, pair: [p, q] };
   }
-  return best ? best.pair.map(({ x, y, r }) => ({ x, y, r })) : [];
+  if (!best) return []; const found = best.pair.map(({ x, y, r }) => ({ x, y, r }));
+  // What was found may be the white or the pupil of a bigger eye: then the whole eye is the eye, if that goes for both.
+  const rings = parts(dots, W).map((p) => boxOf(p, W)).filter(([a, b, c, d]) => max(c - a, d - b) < big * 0.26 && c - a < (d - b) * 2 && d - b < (c - a) * 2.2);
+  const wider = found.map((e) => { const o = rings.filter(([a, b, c, d]) => e.x > a && e.x < c && e.y > b - 1 && e.y < d + 1 && max(c - a, d - b) / 2 > e.r * 1.15).sort((p, q) => q[2] - q[0] - p[2] + p[0])[0]; return o && { x: (o[0] + o[2]) / 2, y: (o[1] + o[3]) / 2, r: max(o[2] - o[0], o[3] - o[1]) / 2 }; });
+  return wider[0] && wider[1] && max(wider[0].r, wider[1].r) < min(wider[0].r, wider[1].r) * 1.5 && wider[1].x - wider[0].x > (wider[0].r + wider[1].r) * 0.8 ? wider : found;
 }
 
 // Figures as creatures that stand on the table, as they lay on the paper: { who: [{ seed, ops: [{ stroke, color, paint }] }],
 // box, rect }. box is the part of the photo they were on, [x, y, w, h], and rect where that lies on the table, [x0, y0, x1, y1].
 // pack is the kit's packPaint, line makes an outline simpler, colors are the page's clays: the nearest is the creature's
 // own. A drawing nobody coloured in gets one of them, so that it is not all white.
-const COATS = ['tomato', 'sky', 'mustard', 'leaf', 'pink', 'plum'], rgb = (c) => [c >> 16, (c >> 8) & 255, c & 255], lively = (c) => max(...rgb(c)) - min(...rgb(c)) > 38;
+const COATS = ['tomato', 'sky', 'mustard', 'leaf', 'pink', 'plum'], rgb = (c) => [c >> 16, (c >> 8) & 255, c & 255], vivid = (c) => max(...rgb(c)) - min(...rgb(c)), lively = (c) => vivid(c) > 38;
 export function toOps({ who }, { pack, colors, line = (p) => p, half = 1.3, first = 0 }) {
   if (!who.length) return { who: [] }; const x0 = min(...who.map((g) => g.box[0])), y0 = min(...who.map((g) => g.box[1])), x1 = max(...who.map((g) => g.box[2])), y1 = max(...who.map((g) => g.box[3]));
   const k = min((who.length > 1 ? 2.3 : 1.95) / (y1 - y0 || 1), half * 1.85 / (x1 - x0 || 1)), at = (x, y) => [(x - (x0 + x1) / 2) * k, (y1 - y) * k + 0.02];
@@ -234,5 +260,5 @@ const tint = (c, k) => rgb(c).reduce((s, v) => (s << 8) | round(v * (1 - k) + 25
 export function read(photo, how = 'auto') {
   if (how === 'whole') return picture(photo); const found = cutout(photo); if (how === 'figure' && found.who.length) return found; if (!found.who.length) return found.empty ? found : picture(photo);
   const f = found.facts, page = f.wide > 0.75 && f.high > 0.65 && f.ink > 0.2 && (f.wide * photo.width > f.high * photo.height * 0.95 || f.rim > 0.3);
-  return page || f.rim > 0.5 || f.share < 0.4 || (f.kept4 < 0.5 && f.ink > 0.15) || f.other > 0.5 || (f.off > 0.04 && f.mine < f.off * 0.25) || (f.groups > 4 && f.ink > 0.12) ? Object.assign(picture(photo), { facts: f }) : found;
+  return page || f.rim > 0.5 || f.share < 0.4 || (f.kept4 < 0.5 && f.ink > 0.07) || f.other > 0.5 || (f.off > 0.04 && f.mine < f.off * 0.25) || (f.groups > 4 && f.ink > 0.12) ? Object.assign(picture(photo), { facts: f, solo: f.kept4 > 0.6 }) : found;
 }

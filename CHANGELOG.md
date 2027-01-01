@@ -3,7 +3,12 @@
 ## Unreleased
 
 ### On the site
-- A drawing on paper gets up as clay. **Bring a paper drawing to life** takes a photo or opens one, and so does pasting a picture or dropping one on the page. It keeps its own colours and lines: a creature drawn alone is cut out whole, and a page full of things gets up as one slab, with a button to switch. It is read in the browser and never sent anywhere. A link holds the clay, not the photo. **Keep it** can begin the film with the photo.
+- A drawing on paper gets up as clay. **Bring a paper drawing to life** takes a photo or opens one, and so does pasting a picture or dropping one on the page. It keeps its own colours and lines: a creature drawn alone is cut out whole, and a page full of things gets up as one slab, with a button to switch. It is read in the browser and never sent anywhere. A link holds the clay, not the photo. The film can begin with the photo.
+- Four drawings to try it with, for whoever has none at hand. The creature jumps out of the paper, and the paper stays beside it.
+- What a crayon filled in becomes one even patch of clay, and a pair of big drawn eyes becomes a pair of big clay eyes.
+- The buttons under the paper have pictures, **Keep it** is now **Make a film**, and Undo after the first drawing brings the first page back.
+- The film window goes on answering while its film plays, on a slow machine too: it used to draw pictures faster than such a machine could make them.
+- On small phones the red button is no longer half hidden, and the four drawings to try are there as well.
 
 ### Added
 - `doodle().add()` and the drawings in `claymation/doodle` take `paint`: a sheet of up to 8 clays laid over a shape. `packPaint()` makes one short enough for a link.

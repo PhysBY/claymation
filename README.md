@@ -16,13 +16,13 @@
 
 ## Bring a paper drawing to life
 
-<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/paper.webp" width="960" alt="Four real drawings on paper, one after another, each beside what it became in clay: a brown cat hopping across a pond, a heart with arms and legs on a floating island, a girl beside a scribbled tree as one thick slab of clay, and a yellow cat in rainbow clothes in front of the word hello"></a></p>
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/paper.webp" width="960" alt="Four real drawings on paper, one after another, each beside what it became in clay: a blue monster with big teeth on a floating island, a brown cat hopping across a pond, a green creature waving in front of the word hello, and a girl beside a scribbled tree as one thick slab of clay"></a></p>
 
-Take a photo of a drawing, or choose one you have, and it gets up as clay in its own colours, with its own lines pressed in. A creature drawn alone is cut out and comes alive. A page with a house, a sun and the family on it gets up as one thick slab. A button switches between the two. **Keep it** saves a film that starts with the drawing and pulls the paper away.
+Take a photo of a drawing, or choose one you have, and it gets up as clay in its own colours, with its own lines pressed in. A creature drawn alone is cut out and comes alive. A page with a house, a sun and the family on it gets up as one thick slab. A button switches between the two. **Make a film** saves a film that starts with the drawing and pulls the paper away.
 
-[Try it with one from your fridge](https://fournarin.github.io/claymation/). The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a couple of hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes.
+[Try it with one from your fridge](https://fournarin.github.io/claymation/), or with one of the four on the page. The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a couple of hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes.
 
-We tried it on hundreds of real drawings and fixed what broke most. Of the last 50, which it had never seen, about 45 came out well. Pale grey pencil filling, drawings cut off by the edge of the photo and dark ruled lines still go wrong, so good light and a photo from right above help. The four drawings here are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
+We tried it on hundreds of real drawings and fixed what broke most. Of the last 50, which it had never seen, about 41 came out well. Pale grey pencil filling, drawings cut off by the edge of the photo and dark ruled lines still go wrong, so good light and a photo from right above help. The four drawings here are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
 
 ## Look what people made
 

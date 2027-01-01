@@ -29,6 +29,7 @@ const note = `document.querySelector('.hint').textContent`, colors = `draw.being
 test('a photo of a drawing gets up as clay, its film begins with the photo, and the link has only the clay', { skip, timeout: 180000 }, async () => {
   const t = await page(); await t.js(pick(true));
   assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0, 'it says it is done'); assert.equal(await t.js('draw.beings.length'), 1, 'one creature, and the guest has left'); assert.ok(await t.js(`draw.beings[0].ops[0].paint.sheet.length > 100 && draw.beings[0].d.eyes.length === 2`), 'painted as it was drawn, with its eyes');
+  assert.ok((await t.until(`document.querySelector('#proof').dataset.state === 'kept' && !document.querySelector('.reading')`, 20000)) >= 0, 'the paper stays beside it');
   await t.click('#swap'); assert.ok((await t.until(`document.querySelector('#swap').dataset.how === 'figure' && !document.querySelector('#swap').hidden`, 60000)) >= 0, 'the whole picture can be had instead'); await t.click('#swap'); assert.ok((await t.until(`document.querySelector('#swap').dataset.how === 'whole' && !document.querySelector('#swap').hidden`, 60000)) >= 0);
   const files = srv.hits.length; await t.click('#keep'); assert.ok((await t.until(`document.querySelector('#shelf').dataset.state === 'ready'`, 120000)) >= 0);
   assert.deepEqual(await t.js(`(({ checked, parentElement }) => [checked, parentElement.hidden])(document.querySelector('#before input, input#before'))`), [true, false], 'it is offered, and on'); assert.ok(files > 0);
@@ -44,8 +45,17 @@ test('a photo of a drawing gets up as clay, its film begins with the photo, and 
 
 test('on a phone a sheet with nothing on it says so and leaves the table as it was, and Undo brings back what a photo replaced', { skip, timeout: 180000 }, async () => {
   const t = await page(390, 760, { mobile: true }); await t.js(`document.querySelector('#clear').click()`); await t.touch(circle(150, 460, 70)); assert.ok((await t.until(`draw.beings.length === 1 && !draw.beings[0].script`, 60000)) >= 0);
-  const was = await t.js(colors); await t.js(pick(false)); assert.ok((await t.until(`/No drawing found/.test(${note})`, 60000)) >= 0); assert.equal(await t.js(colors), was);
+  const was = await t.js(colors); assert.ok(await t.js(`(() => { document.querySelector('#box').click(); const a = document.querySelector('#tray .swap').getBoundingClientRect(), b = document.querySelector('#tray').getBoundingClientRect(); document.querySelector('#box').click(); return a.left >= b.left && a.right <= b.right; })()`), 'the letter tile is all there');
+  await t.js(pick(false)); assert.ok((await t.until(`/No drawing found/.test(${note})`, 60000)) >= 0); assert.equal(await t.js(colors), was);
   await t.js(pick(true)); assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0); assert.notEqual(await t.js(colors), was);
   assert.ok(await t.js('document.documentElement.scrollWidth <= innerWidth'), 'nothing sticks out of the page');
   for (let i = 0; i < 9 && await t.js(colors) !== was; i++) await t.js(`document.querySelector('#undo').click()`); assert.equal(await t.js(colors), was); assert.deepEqual(t.logs, []); await t.close();
+});
+
+test('a visitor without a drawing tries one of ours, a tap while it is read does no harm, and Undo brings the first page back', { skip, timeout: 180000 }, async () => {
+  const t = await page(); assert.ok((await t.until(`draw.beings.length === 1`, 30000)) >= 0, 'the cat is there'); await t.click('[data-sample=monster]');
+  assert.ok((await t.until(`!!document.querySelector('.reading')`, 30000)) >= 0); await t.js(`(() => { const c = document.querySelector('#set'), at = { bubbles: true, clientX: 640, clientY: 400, pointerId: 1, button: 0, buttons: 1 }; c.dispatchEvent(new PointerEvent('pointerdown', at)); document.querySelector('#undo').click(); })()`);
+  assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0, 'it gets up all the same'); assert.ok(await t.js(`draw.beings.length === 1 && !!draw.beings[0].photo && !document.querySelector('#proof').hidden`));
+  await t.js(`document.querySelector('#undo').click()`); assert.ok(await t.js(`draw.beings.length === 1 && !!draw.beings[0].guest && document.querySelector('#proof').hidden && !document.documentElement.classList.contains('begun')`), 'the page is as it was');
+  assert.deepEqual(t.logs, []); await t.close();
 });

@@ -16,12 +16,12 @@ Open **<https://fournarin.github.io/claymation/>**. A red cat is there to start 
 1. **Draw a creature.** Tap a lump of colour at the bottom, then draw one big closed shape with a finger or the mouse. Lift and wait: the drawing fills in and stands up as clay. Let it land before touching it.
 2. **Give it arms and legs.** Put a finger on the clay and drag out past its edge. Or draw a line that starts on the empty paper and ends on the creature. If you like, press **Stickers** and drag eyes, hats or shoes onto it.
 3. **Draw it a friend.** Draw another closed shape on an empty part of the paper, well away from the first.
-4. **Pick a place.** Press **Keep it**, then choose **In a pond**, **On a hill**, **With words** (type a word) or **On paper**. Making the set can take half a minute on a phone.
+4. **Pick a place.** Press **Make a film**, then choose **In a pond**, **On a hill**, **With words** (type a word) or **On paper**. Making the set can take half a minute on a phone.
 5. **Save the film.** Press **Save the film**. Some phones and tablets then ask for one more tap and open their sharing menu, where the button reads **Send the film**. **Save a picture** works too.
 
 **Already have drawings on paper?** Press **Bring a paper drawing to life**, or **Photo** at the bottom, take the picture from right above in good light, and the drawing gets up as clay in its own colours. **The whole picture** and **Only the figure** switch between the page as one slab and the creature by itself. Felt pens and crayons come out best. The photo stays on the device, but the link and the film show the drawing. The saved film begins with it, unless you untick **Begin with the photo**, so leave names off the paper if the film will be shared.
 
-No idea what to draw? **Draw one for me** (on a phone, **Draw one**) shows how one is made.
+No idea what to draw? **Draw one** shows how one is made.
 
 ## What tends to go wrong
 
@@ -41,7 +41,7 @@ Save the film before closing the tab.
 
 ## On an iPad
 
-The page was tried at the screen sizes of two iPads, upright and sideways, in Chrome on a computer that acts like a tablet. Drawing by touch, **Keep it** and **Save a picture** all worked, and nothing ran off the side of the screen.
+The page was tried at the screen sizes of two iPads, upright and sideways, in Chrome on a computer that acts like a tablet. Drawing by touch, **Make a film** and **Save a picture** all worked, and nothing ran off the side of the screen.
 
 Nobody has checked these on a real iPad yet, so try them before the lesson:
 

@@ -91,7 +91,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, photo, sti
   }
 
   // The last one drawn has the lead until somebody says otherwise. A green one starts on the table: in the pond it would be one more leaf.
-  const startOf = (who) => (who[0].ops[0].color === 'leaf' ? 'hello' : 'pond');
+  const startOf = (who) => (who[0].ops[0].paint && !who[0].ops[0].paint.eyes?.length ? 'hill' : who[0].ops[0].color === 'leaf' ? 'hello' : 'pond');
   const lead = () => { $('#recast').hidden = who.length < 2 || place === 'paper'; $('#spell').hidden = place !== 'hello'; if (place !== 'hello') $('#lost').textContent = ''; };
   const stand = (p) => { place = p; document.querySelector(`[name=place][value=${p}]`).checked = true; };
   $('#recast').onclick = () => { who = [...who.slice(1), who[0]]; for (const k of Object.keys(films)) delete films[k]; $('#code').textContent = sceneCode(who); build(); };

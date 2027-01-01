@@ -20,7 +20,16 @@ export async function studio(scene, { width, height, label, safe }) {
   const pause = () => { clearInterval(timer); timer = 0; };
   return {
     canvas, stage, still, pause,
-    play() { pause(); let f = 0; const n = Math.round(stage.meta.seconds * stage.meta.fps); timer = setInterval(() => { if (!document.hidden) stage.shoot((f++ % n) / stage.meta.fps); }, 1000 / stage.meta.fps); },
+    // A picture that is still being made when the next is due is waited for, and rested after: on a slow machine the loop drops
+    // pictures, and the buttons beside it go on answering.
+    play() {
+      pause(); const gl = renderer.getContext(), n = Math.round(stage.meta.seconds * stage.meta.fps), step = 1000 / stage.meta.fps; let f = 0, busy = null, from = 0, rest = 0;
+      timer = setInterval(() => {
+        f++; const now = performance.now(); if (document.hidden) return;
+        if (busy) { const s = gl.clientWaitSync(busy, 0, 0); if (s === gl.TIMEOUT_EXPIRED) return; gl.deleteSync(busy); busy = null; if (now - from > step * 2.5) rest = now + (now - from); }
+        if (now < rest) return; from = now; stage.shoot((f % n) / stage.meta.fps); busy = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) ?? null; gl.flush();
+      }, step);
+    },
     picture: () => { still(); return new Promise((r, no) => canvas.toBlob((b) => (b ? r(b) : no(new Error('The picture did not come out. Try again.'))), 'image/png')); },
     film: (photo, onProgress) => film(canvas, stage, onProgress, safe, photo),
     done() { pause(); stage.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
