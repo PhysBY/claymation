@@ -13,6 +13,10 @@
 - The link to star the repo is a button in the film window, right where the film is saved.
 - On laptops the words on the first page no longer stand on the lumps of clay. On small phones the red button is no longer half hidden, and the four drawings to try are there as well.
 
+### README
+- It opens with a drawing getting up as clay, two buttons, and what to type to give the kit to an agent. Installing used to be three screens down. The translations open the same way.
+- Ways to support the work: a star, or a sponsorship. `npm fund` shows it too.
+
 ### Added
 - `doodle().add()` and the drawings in `claymation/doodle` take `paint`: a sheet of up to 8 clays laid over a shape. `packPaint()` makes one short enough for a link.
 

@@ -1,6 +1,6 @@
 # Eight prompts to copy
 
-Install the skill (see [the README](../README.md#what-it-is)), copy a prompt into your coding agent and change what you like. Each one says what you get, which settings the agent renders it with, and how long that took.
+Install the skill (see [the README](../README.md#give-it-to-your-agent)), copy a prompt into your coding agent and change what you like. Each one says what you get, which settings the agent renders it with, and how long that took.
 
 | You want | Prompt | Settings | Render | File |
 | --- | --- | --- | --- | --- |
