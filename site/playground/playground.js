@@ -365,6 +365,15 @@ $('glb').onclick = async () => {
 };
 if (!box.requestFullscreen) $('full').hidden = true;
 $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen());
+// The button is a toggle, so its pressed state and name follow the document, not the click: Esc and the
+// browser's own controls leave full screen without touching the button.
+function fullLabel() {
+  const on = Boolean(document.fullscreenElement), full = $('full');
+  full.setAttribute('aria-pressed', String(on));
+  full.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  full.title = on ? 'Exit full screen' : 'Full screen';
+}
+document.addEventListener('fullscreenchange', fullLabel);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Top bar.
