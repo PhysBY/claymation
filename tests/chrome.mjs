@@ -18,11 +18,14 @@ export function serve(dir, { delay = 0, fail = () => false } = {}) {
   return new Promise((ok) => server.once('listening', () => ok(server)));
 }
 export const findChrome = () => [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((f) => f && fs.existsSync(f));
-export function browserLogError({ level, text, url = '' }) {
+// picture: the browser asked for this address as an image. A tab knows that from the request itself; without it, the
+// ending of the address has to do.
+export function browserLogError({ level, text, url = '' }, picture = /\.(?:jpe?g|png|gif|webp|avif)(?:[?#]|$)/i.test(url)) {
   if (level !== 'error') return null;
-  // Showcase pictures live elsewhere; a failed image request does not mean the local page failed.
-  const remoteImage = /^https:\/\/(?:pbs\.twimg\.com\/|raw\.githubusercontent\.com\/[^?#]+\.(?:jpe?g|png|webp)(?:[?#]|$))/.test(url);
-  if (remoteImage && text.startsWith('Failed to load resource:')) return null;
+  // Showcase pictures live on other people's sites; one that is down or taken away does not mean our page failed.
+  // The tests serve our own files from this machine, so anything else is somebody else's.
+  const elsewhere = /^https?:\/\/(?!(?:127\.0\.0\.1|localhost|\[::1\])(?:[:/]|$))/.test(url);
+  if (elsewhere && picture && text.startsWith('Failed to load resource:')) return null;
   return ['log', `${text} ${url}`];
 }
 export async function launch({ chrome = findChrome(), extra = [] } = {}) {
@@ -52,7 +55,8 @@ async function openTab(port) {
   await Promise.all(['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable'].map((m) => send(m)));
   listen('Runtime.exceptionThrown', (p) => logs.push(['exception', p.exceptionDetails.exception?.description ?? p.exceptionDetails.text]));
   listen('Runtime.consoleAPICalled', (p) => { if (['error', 'warning', 'assert'].includes(p.type)) logs.push([p.type, p.args.map((a) => a.value ?? a.description ?? '').join(' ')]); });
-  listen('Log.entryAdded', (p) => { const error = browserLogError(p.entry); if (error) logs.push(error); });
+  const pictures = new Set(); listen('Network.requestWillBeSent', (p) => { if (p.type === 'Image') pictures.add(p.requestId); });
+  listen('Log.entryAdded', (p) => { const error = browserLogError(p.entry, pictures.has(p.entry.networkRequestId) || undefined); if (error) logs.push(error); });
   const tab = {
     send, listen, logs, ws, target: t,
     async go(url, { init } = {}) { if (init) await send('Page.addScriptToEvaluateOnNewDocument', { source: init }); const done = new Promise((r) => listen('Page.loadEventFired', r)); await send('Page.navigate', { url }); await Promise.race([done, wait(30000)]); },

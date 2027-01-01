@@ -1,4 +1,4 @@
-# Six prompts to copy
+# Eight prompts to copy
 
 Install the skill (see [the README](../README.md#what-it-is)), copy a prompt into your coding agent and change what you like. Each one says what you get, which settings the agent renders it with, and how long that took.
 
@@ -10,8 +10,12 @@ Install the skill (see [the README](../README.md#what-it-is)), copy a prompt int
 | A wide film for the top of a web page | [Sailing boat](#a-wide-film-for-the-top-of-a-web-page) | `--mp4 --size fullhd` | 7 s | 9 MB |
 | A sticker with nothing behind it | [Waving cactus](#a-sticker-with-nothing-behind-it) | `--clear --webp --size square --width 512` | 4 s | 0.3 MB |
 | A picture for a post | [Cabin at night](#a-picture-for-a-post) | `--still 0.6 --size post` | 10 s | 3 MB |
+| A transparent web hero with bubbles | [Pearly bubbles](#a-transparent-web-hero-with-bubbles) | `--clear --webp --width 640` | 9.8 s | 1.17 MB |
+| An animated 4:5 post | [Paper boat](#an-animated-45-post) | `--webp --size post --width 640` | 21.4 s | 0.27 MB |
 
 The render times are the last step only, start to finish, on a Windows PC with an RTX 2060 Super. Without a graphics card it takes longer. Most of your wait is the agent sculpting the scene and looking at its own stills: 3 to 21 minutes in our [test runs](../evals/README.md).
+
+The two new render times are wall-clock measurements of the full render and encode on this Windows machine; times vary by hardware. The 4:5 post rendered at 640 × 800.
 
 The pictures below come from scenes that Claude Code wrote for these prompts, over two or three rounds of fixing. Yours will look different.
 
@@ -90,6 +94,30 @@ node scripts/render.mjs cabin.js --still 0.6 --size post
 ```
 
 Light: `night`. The warm windows against the blue snow do the work here, so say which things should glow.
+
+## A transparent web hero with bubbles
+
+<img src="images/prompt-bubble-hero.webp" width="360" alt="Pearly teal, lilac and pale blue bubbles rising on a transparent background">
+
+> A loose cluster of pearly bubbles rises in three staggered streams, drifting side to side with teal, lilac and pale blue reflections. Make a seamless 4 second loop with a transparent background as a WebP 640 pixels wide for a web page hero.
+
+```bash
+node scripts/render.mjs bubbles.js --clear --webp --width 640
+```
+
+Light: `morning`. `--clear` leaves the background transparent, so the bubbles can sit over any page colour.
+
+## An animated 4:5 post
+
+<img src="images/prompt-paper-boat.webp" width="260" alt="A folded cream paper boat bobbing over gentle blue-green ripples">
+
+> A small folded paper boat bobs on a blue pond; its creases catch the morning light and gentle rings spread from its hull. Make a seamless 4 second loop as an animated WebP for a 4:5 post, 640 × 800.
+
+```bash
+node scripts/render.mjs paper-boat.js --webp --size post --width 640
+```
+
+Light: `morning`. `--size post --width 640` renders at 640 × 800.
 
 ## Change them
 
