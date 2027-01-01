@@ -1,8 +1,10 @@
-// The gold line under the README's laurel, which keeps itself up to date: npm and the tests. Each comes for light and for
-// dark pages, and the lettering is the laurel's own.
-//   node site/proof/draw.mjs out [facts.json]     without facts the pictures only say "On npm" and "Tests"
+// The gold line under the README's laurel, which keeps itself up to date: npm, its downloads, the tests, the types and
+// the licence. Each comes for light and for dark pages, and the lettering is the laurel's own.
+//   node site/proof/draw.mjs out [facts.json]     without facts the pictures only say "On npm", "Downloads" and "Tests"
 import fs from 'node:fs';
 import path from 'node:path';
+
+import { short } from '../stars.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), here = import.meta.dirname, LETTERS = read(path.join(here, 'letters.json'));
 const LOOK = {
@@ -33,12 +35,16 @@ function fact(c, say, mark, title) {
 }
 
 export function proof(out, facts) {
-  const f = facts && fs.existsSync(facts) ? read(facts) : { npm: null, tests: null };
+  const f = facts && fs.existsSync(facts) ? read(facts) : { npm: null, week: null, tests: null };
+  const { license } = read(path.join(here, '../../package.json'));
   fs.mkdirSync(out, { recursive: true });
   for (const [mode, c] of Object.entries(LOOK)) {
     const pictures = {
       npm: fact(c, f.npm ? `NPM ${f.npm}` : 'ON NPM', 'gem', f.npm ? `Version ${f.npm} on npm` : 'On npm'),
+      downloads: f.week ? fact(c, `${short(f.week).toUpperCase()} DOWNLOADS A WEEK`, 'gem', `${short(f.week)} downloads from npm in a week`) : fact(c, 'DOWNLOADS', 'gem', 'Downloads from npm'),
       tests: f.tests === null ? fact(c, 'TESTS', 'gem', 'Tests') : fact(c, f.tests ? 'TESTS PASSING' : 'TESTS FAILING', f.tests ? 'yes' : 'no', f.tests ? 'Tests are passing' : 'Tests are failing'),
+      types: fact(c, 'TYPES', 'yes', 'TypeScript types included'),
+      licence: fact(c, license, 'gem', `${license} licence`),
     };
     for (const [name, text] of Object.entries(pictures)) fs.writeFileSync(path.join(out, `${name}-${mode}.svg`), text);
   }
