@@ -59,6 +59,7 @@
           el: ['Κάποιος το έφτιαξε αυτό για σένα.', 'Μια στιγμή, το στήνουμε σε πλαστελίνη.'],
           sv: ['Någon har gjort det här åt dig.', 'Vänta lite, vi gör det klart i lera.'],
           ar: ['أحدهم صنع هذا لك.', 'لحظة واحدة، نجهّزه بالصلصال.'],
+          bn: ['কেউ এটা তোমার জন্য বানিয়েছে।', 'একটু অপেক্ষা করো, মাটি দিয়ে সাজানো হচ্ছে।'],
         };
         const lang = navigator.language.slice(0, 2), rtl = /^(ar|he|fa|ur)$/.test(lang); window.gift = SAY[lang] ?? ['Somebody made this for you.', 'One moment. It is being set up in clay.'];
         document.documentElement.classList.add('gift'); const [h, p] = [document.querySelector('.say h1'), document.querySelector('#what')]; [h.textContent, p.textContent] = window.gift; if (SAY[lang]) { h.lang = p.lang = lang; if (rtl) h.parentElement.dir = 'rtl'; }
