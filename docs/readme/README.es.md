@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Dibuja el tuyo en el navegador</b></a><br>Sin instalar nada y sin subir nada. Funciona en el móvil, así que puedes dárselo a un niño. Ponle ojos, un sombrero o un bigote, mételo en un estanque, en una isla flotante o junto a tus propias palabras, y guarda la película o envíala con un enlace. Después <a href="https://github.com/fournarin/claymation/discussions/32">enséñanos lo que salió</a>, también los feos.</p>
 
+## Dale vida a un dibujo en papel
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Cuatro dibujos reales en papel, cada uno junto a la figura de plastilina en que se convirtió"></a></p>
+
+Haz una foto de un dibujo en papel y se levanta convertido en plastilina, con sus propios colores y trazos. La foto se lee en tu navegador y no se envía a ningún sitio, y ninguna IA la mira. Después puedes guardar una película que empieza con el dibujo. <a href="https://fournarin.github.io/claymation/">Prueba con uno de tu nevera</a> o con uno de los cuatro de la página.
+
+Los dibujos son de <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## Qué es
 
 claymation es un kit de plastilina para three.js, con una skill que le enseña a tu agente de programación a usarlo. Describes una escena y el agente la modela, la ilumina, la anima a doce poses por segundo y genera el vídeo. Todas las formas se hacen con código, sin descargar modelos y sin IA de vídeo. Va bien para bucles de lanzamiento, portadas web, felicitaciones, letras de título y juegos pequeños.

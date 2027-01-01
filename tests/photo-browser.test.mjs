@@ -20,7 +20,7 @@ async function page(width = 1280, height = 800, opt) {
 // A sheet with a face in green pen, or with nothing on it, handed over the way the file picker does.
 const pick = (face) => `(async () => {
   const c = Object.assign(document.createElement('canvas'), { width: 900, height: 1200 }), g = c.getContext('2d'); g.fillStyle = '#e9e6de'; g.fillRect(0, 0, 900, 1200); g.strokeStyle = '#1d8f45'; g.lineWidth = 12;
-  if (${face}) { const o = (x, y, r, a = 0, b = 7) => { g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); }; o(450, 500, 230); o(370, 440, 14); o(530, 440, 14); o(450, 540, 110, 0.5, 2.6); }
+  if (${face}) { const o = (x, y, r, a = 0, b = 7) => { g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); }; o(450, 500, 230); o(370, 440, 14); o(530, 440, 14); o(450, 540, 110, 0.5, 2.6); for (const x of [380, 520]) { g.beginPath(); g.moveTo(x, 710); g.lineTo(x, 900); g.stroke(); } }
   const file = new File([await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9))], 'drawing.jpg', { type: 'image/jpeg' }), all = new DataTransfer(); all.items.add(file);
   const input = document.querySelector('#photoFile'); input.files = all.files; input.dispatchEvent(new Event('change', { bubbles: true }));
 })()`;
@@ -31,6 +31,8 @@ test('a photo of a drawing gets up as clay, its film begins with the photo, and 
   assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0, 'it says it is done'); assert.equal(await t.js('draw.beings.length'), 1, 'one creature, and the guest has left'); assert.ok(await t.js(`draw.beings[0].ops[0].paint.sheet.length > 100 && draw.beings[0].d.eyes.length === 2`), 'painted as it was drawn, with its eyes');
   assert.ok((await t.until(`document.querySelector('#proof').dataset.state === 'kept' && !document.querySelector('.reading')`, 20000)) >= 0, 'the paper stays beside it');
   await t.click('#swap'); assert.ok((await t.until(`document.querySelector('#swap').dataset.how === 'figure' && !document.querySelector('#swap').hidden`, 60000)) >= 0, 'the whole picture can be had instead'); await t.click('#swap'); assert.ok((await t.until(`document.querySelector('#swap').dataset.how === 'whole' && !document.querySelector('#swap').hidden`, 60000)) >= 0);
+  const lying = () => t.js(`(({ width, height }) => width > height)(document.querySelector('#proof canvas'))`), kept = `document.querySelector('#proof').dataset.state === 'kept' && !document.querySelector('#turn').disabled`, was = await lying();
+  for (const now of [!was, was, !was, was]) { await t.click('#turn'); assert.ok((await t.until(kept, 60000)) >= 0); assert.equal(await lying(), now, 'a quarter turn'); } assert.equal(await t.js('draw.beings.length'), 1, 'still one creature');
   const files = srv.hits.length; await t.click('#keep'); assert.ok((await t.until(`document.querySelector('#shelf').dataset.state === 'ready'`, 120000)) >= 0);
   assert.deepEqual(await t.js(`(({ checked, parentElement }) => [checked, parentElement.hidden])(document.querySelector('#before input, input#before'))`), [true, false], 'it is offered, and on'); assert.ok(files > 0);
   // The film as it is handed over: its first frame is the paper, a later one is not. A busy Chrome says it has

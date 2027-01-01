@@ -522,7 +522,7 @@ const fromPhoto = async (file) => {
     // As wide as leaves the print its corner.
     half: () => { const [w, h] = [canvas.clientWidth, canvas.clientHeight]; return w < h ? half() * 0.84 : min(1.75, max(half() * 0.6, half() - 210 / unit())); },
     place([x0, y0, x1, y1]) { return [...toScreen(x0, y1), ...toScreen(x1, y0)]; },
-    reading(on) { table.classList.toggle('reading', on); }, busy(on) { reading = on; if (on) { swap.hidden = true; if (choosing) chooseFace(false); box.let(); } }, holds: () => Boolean(ofPhoto()), back: welcome, burst,
+    reading(on) { table.classList.toggle('reading', on); }, busy(on) { reading = on; $('#turn').disabled = on; if (on) { swap.hidden = true; if (choosing) chooseFace(false); box.let(); } }, holds: () => Boolean(ofPhoto()), back: welcome, burst,
     async ready([, , x1, y1], again) {
       $('#sketch')?.remove(); const old = beings.filter((b) => b.photo); if (again && old.length === beings.length) { history = history.filter((h) => !old.includes(h.b)); for (const b of old) leave(b); } else if (beings.length || sheet.length) clean(); const need = max(3.3, y1 / 0.68, tall * x1 / half()); if (Math.abs(need - tall) > 0.05) { tall = need; view(kit, stage.camera, canvas.clientWidth / canvas.clientHeight, tall); layPalette(); } refresh();
     },
@@ -537,7 +537,7 @@ const fromPhoto = async (file) => {
   (await photographer.catch(() => { photographer = null; note('That did not load. Try again.'); }))?.take(file);
 };
 if (picker) {
-  swap.onclick = async () => { if (reading) return; (await photographer)?.again(swap.dataset.how); };
+  swap.onclick = async () => { if (reading) return; (await photographer)?.again(swap.dataset.how); }; $('#turn').onclick = async () => { if (!reading) (await photographer)?.turn(); };
   for (const b of document.querySelectorAll('[data-photo]')) b.onclick = () => picker.click(); picker.onchange = () => { fromPhoto(picker.files[0]); picker.value = ''; };
   for (const b of document.querySelectorAll('[data-sample]')) b.onclick = async () => { const r = await fetch(`draw/samples/${b.dataset.sample}.jpg`).catch(() => null); if (!r?.ok) return note('That did not load. Try again.'); fromPhoto(await r.blob()); };
   setTimeout(() => import('./photo.js').catch(() => {}), 2500);                // so that it is here when the first one comes

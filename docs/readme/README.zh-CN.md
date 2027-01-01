@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>在浏览器里自己画一个</b></a><br>不用安装，不上传任何东西，手机上也能玩，可以直接递给孩子。给它贴上黏土眼睛、帽子或胡子，放进黏土池塘、浮空小岛或你写的字旁边，然后把影片存下来，或者用链接发给别人。做出来的东西欢迎<a href="https://github.com/fournarin/claymation/discussions/32">发给我们看看</a>，丑的也欢迎。</p>
 
+## 让纸上的画活过来
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="四幅真实的纸上画，每一幅旁边是它变成的黏土"></a></p>
+
+给纸上的画拍张照片，它就会带着自己的颜色和线条，变成黏土站起来。照片只在你的浏览器里读取，不会发送到任何地方，也没有 AI 看它。之后可以保存一段从这幅画开始的影片。<a href="https://fournarin.github.io/claymation/">拿冰箱上的那张画试试</a>，或者用页面上的四张示例。
+
+图中的画来自 <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## 这是什么
 
 claymation 是一个给 three.js 用的黏土工具包，附带一个教编程助手使用它的技能（skill）。你描述一个场景，助手负责捏形、打光、按每秒十二个姿势做动画，并渲染成视频。所有形状都由代码生成，不下载模型，也不用 AI 生成视频。适合循环开场动画、网页头图、祝福卡、标题字和小游戏。

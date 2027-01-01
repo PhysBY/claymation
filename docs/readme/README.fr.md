@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Dessine le tien dans le navigateur</b></a><br>Rien à installer, rien n'est envoyé, et ça marche sur téléphone : tu peux le mettre entre les mains d'un enfant. Ajoute des yeux, un chapeau ou une moustache en pâte à modeler, place ta créature dans une mare de pâte, sur une île flottante ou à côté de tes propres mots, puis garde le film ou envoie-le sous forme de lien. Ensuite <a href="https://github.com/fournarin/claymation/discussions/32">montre-nous ce que tu as obtenu</a>, même les ratés.</p>
 
+## Donner vie à un dessin sur papier
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Quatre vrais dessins sur papier, chacun à côté de ce qu’il est devenu en pâte à modeler"></a></p>
+
+Prenez en photo un dessin sur papier et il se lève en pâte à modeler, avec ses propres couleurs et ses propres traits. La photo est lue dans votre navigateur, elle n’est envoyée nulle part et aucune IA ne la regarde. Vous pouvez ensuite enregistrer un film qui commence par le dessin. <a href="https://fournarin.github.io/claymation/">Essayez avec un dessin de votre frigo</a> ou avec l’un des quatre de la page.
+
+Les dessins viennent de <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## C'est quoi
 
 claymation est un kit de pâte à modeler pour three.js, avec un skill qui apprend à ton agent de codage à l'utiliser. Décris une scène : l'agent la sculpte, l'éclaire, l'anime à douze poses par seconde et rend la vidéo. Chaque forme est créée en code, sans modèles téléchargés ni IA vidéo. Idéal pour les boucles de lancement, les héros de page, les cartes de vœux, les lettres de titre et les petits jeux.

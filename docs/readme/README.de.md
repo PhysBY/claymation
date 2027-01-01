@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Zeichne dein Eigenes im Browser</b></a><br>Nichts zu installieren, nichts wird hochgeladen, und es läuft auf dem Handy – du kannst es also einem Kind in die Hand drücken. Setz deiner Kreatur Knetaugen, einen Hut oder einen Schnurrbart auf, stell sie in einen Knet-Teich, auf eine schwebende Insel oder neben deine eigenen Worte und speichere den Film oder schick ihn als Link. Dann <a href="https://github.com/fournarin/claymation/discussions/32">zeig uns, was dabei herausgekommen ist</a>, auch die hässlichen Sachen.</p>
 
+## Eine Zeichnung auf Papier wird lebendig
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Vier echte Zeichnungen auf Papier, jede neben der Knetfigur, die daraus wurde"></a></p>
+
+Fotografiere eine Zeichnung auf Papier, und sie steht als Knetfigur auf, in ihren eigenen Farben und mit ihren eigenen Linien. Das Foto wird in deinem Browser gelesen und nirgendwohin geschickt, und keine KI sieht es an. Danach kannst du einen Film speichern, der mit der Zeichnung beginnt. <a href="https://fournarin.github.io/claymation/">Probier es mit einer von deinem Kühlschrank</a> oder mit einer der vier auf der Seite.
+
+Die Zeichnungen stammen aus <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## Was es ist
 
 claymation ist ein Knet-Set für three.js, mit einem Skill, der deinem Coding-Agenten zeigt, wie er es benutzt. Beschreibe eine Szene, und der Agent formt sie, beleuchtet sie, animiert sie mit zwölf Posen pro Sekunde und rendert das Video. Jede Form entsteht im Code – ohne heruntergeladene Modelle und ohne Video-KI. Gut für Launch-Loops, Webseiten-Heroes, Grußkarten, Titelbuchstaben und kleine Spiele.

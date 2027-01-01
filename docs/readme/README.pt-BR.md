@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Desenhe o seu no navegador</b></a><br>Nada para instalar, nada é enviado, e funciona no celular — dá para entregar para uma criança. Coloque olhos, um chapéu ou um bigode de massinha, ponha sua criatura numa lagoa de massinha, numa ilha flutuante ou ao lado das suas próprias palavras, e guarde o filme ou envie como link. Depois <a href="https://github.com/fournarin/claymation/discussions/32">mostre para a gente o que saiu</a>, inclusive os feios.</p>
 
+## Dê vida a um desenho no papel
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="Quatro desenhos reais no papel, cada um ao lado do que virou em massinha"></a></p>
+
+Tire uma foto de um desenho no papel e ele se levanta em massinha, com as próprias cores e os próprios traços. A foto é lida no seu navegador e não é enviada para lugar nenhum, e nenhuma IA olha para ela. Depois dá para salvar um filme que começa com o desenho. <a href="https://fournarin.github.io/claymation/">Experimente com um da sua geladeira</a> ou com um dos quatro da página.
+
+Os desenhos são do <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## O que é
 
 claymation é um kit de massinha para three.js, com uma skill que ensina seu agente de programação a usá-lo. Descreva uma cena, e o agente modela, ilumina, anima em doze poses por segundo e renderiza o vídeo. Cada forma é feita em código, sem modelos baixados e sem IA de vídeo. Bom para loops de lançamento, heróis de página, cartões comemorativos, letras de título e jogos pequenos.

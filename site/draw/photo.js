@@ -23,6 +23,10 @@ const dots = (img) => {
   return out;
 };
 
+// A quarter turn to the right, for whoever took the photo from the side.
+const turned = (c) => { const d = document.createElement('canvas'); d.width = c.height; d.height = c.width; const g = d.getContext('2d'); g.translate(d.width, 0); g.rotate(Math.PI / 2); g.drawImage(c, 0, 0); return d; };
+const turnedDots = ({ data, width: w, height: h }) => { const out = new ImageData(h, w), from = new Uint32Array(data.buffer), to = new Uint32Array(out.data.buffer); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) to[(h - 1 - y) + h * x] = from[x + w * y]; return out; };
+
 // Looking at a photo takes half a second here and more on a phone, so a worker does it. Where there is none, the page does.
 let reader = null;
 const look = ({ data, width, height }, how) => new Promise((done, no) => {
@@ -52,25 +56,28 @@ export function photos(table) {
   let busy = false, last = null, first = 0, shown = null; const print = printOn(table);
   // Where the whole photo lies while it is looked at: as large as the table has room for.
   const middle = (image) => { const [W, H] = table.size(), tall = W < H, high = H * (tall ? 0.42 : 0.6), k = Math.min(W * (tall ? 0.74 : 0.5) / image.width, high / image.height), w = image.width * k, h = image.height * k, y = H * (tall ? 0.43 : 0.44); return [W / 2 - w / 2, y - h / 2, W / 2 + w / 2, y + h / 2]; };
-  async function raise(how) {
+  // anew: another photo, and not the same one in another way.
+  async function raise(how, anew = false) {
     const { small, image, k } = last; print.show(image); const lies = middle(image); print.state('reading'); table.reading(true);
-    const big = print.over(lies); if (how === 'auto') { print.move(big, 420, `${big} translateY(-18%) rotate(7deg) scale(1.16)`); setTimeout(() => table.thud(), table.calm() ? 0 : 330); } else print.move(big, 420);
+    const big = print.over(lies); if (anew) { print.move(big, 420, `${big} translateY(-18%) rotate(7deg) scale(1.16)`); setTimeout(() => table.thud(), table.calm() ? 0 : 330); } else print.move(big, 420);
     const from = performance.now(), found = await look(small, how); if (found.empty || !found.who.length) { table.note('No drawing found in that picture. Try it from right above, in good light.'); return false; }
-    if (!table.calm()) await wait(Math.max(0, (how === 'auto' ? 1250 : 500) - performance.now() + from));          // long enough to see what it is
+    if (!table.calm()) await wait(Math.max(0, (anew ? 1250 : 500) - performance.now() + from));          // long enough to see what it is
     const { who, box: [x, y, w, h], rect } = toOps(found, { ...table.clay, half: table.half(), first: first++ }), cut = document.createElement('canvas'); cut.width = Math.max(1, Math.round(w * k)); cut.height = Math.max(1, Math.round(h * k)); cut.getContext('2d').drawImage(image, x * k, y * k, w * k, h * k, 0, 0, cut.width, cut.height);
-    await table.ready(rect, how !== 'auto'); const whole = Boolean(found.who[0].whole), z = (lies[2] - lies[0]) / small.width;
+    await table.ready(rect, !anew); const whole = Boolean(found.who[0].whole), z = (lies[2] - lies[0]) / small.width;
     // The rest of the paper falls away, and what was drawn goes where it will stand.
     print.state('cut'); print.show(shown = cut); await print.move(print.over(table.place(rect)), 420, print.over([lies[0] + x * z, lies[1] + y * z, lies[0] + (x + w) * z, lies[1] + (y + h) * z]));
     await table.raise(who, cut); table.burst(table.place(rect), who.flatMap((g) => g.ops[0].paint.colors)); print.state('kept'); table.reading(false); print.home();          // the page is theirs again while the paper flies to its corner
-    table.ways(whole ? 'whole' : 'figure', !(whole && how === 'auto' && found.facts && !found.solo)); table.note(whole ? 'Your picture, in clay. Poke it.' : who.length > 1 ? 'Your drawings, in clay. Poke one.' : 'Your drawing, in clay. Poke it.'); return true;
+    table.ways(whole ? 'whole' : 'figure', !(whole && how === 'auto' && found.facts && !found.solo)); last.how = how; table.note(whole ? 'Your picture, in clay. Poke it.' : who.length > 1 ? 'Your drawings, in clay. Poke one.' : 'Your drawing, in clay. Poke it.'); return true;
   }
+  const asWas = () => { if (!shown || !table.holds()) return false; print.show(shown); print.state('kept'); print.home(0); return true; };
   const safely = async (run) => { if (busy) return; busy = true; table.busy(true); try { await run(); } catch (e) { console.error(e); print.state('gone'); table.note('That did not work. Try another photo.'); } finally { busy = false; table.busy(false); table.reading(false); } };
   return {
     take: (file) => file && safely(async () => {
       table.note('The photo stays on this device.'); await painted();
       const img = await open(file).catch(() => null); if (!img) return table.note('That picture did not open. Try a JPEG or a PNG.');
-      const small = dots(img), image = sized(img, LARGE), was = last; last = { small, image, k: image.width / small.width }; if (!await raise('auto')) { last = was; if (shown && table.holds()) { print.show(shown); print.state('kept'); print.home(0); } else print.state('gone'); table.back(); }
+      const small = dots(img), image = sized(img, LARGE), was = last; last = { small, image, k: image.width / small.width }; if (!await raise('auto', true)) { last = was; if (!asWas()) print.state('gone'); table.back(); }
     }),
-    again: (how) => last && safely(() => raise(how)),
+    again: (how) => last && safely(async () => { if (!await raise(how)) asWas(); }),
+    turn: () => last && safely(async () => { const was = last; last = { ...was, small: turnedDots(was.small), image: turned(was.image) }; last.k = last.image.width / last.small.width; if (!await raise(was.how)) { last = was; asWas(); } }),
   };
 }

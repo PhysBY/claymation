@@ -18,7 +18,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/paper.webp" width="960" alt="Four real drawings on paper, one after another, each beside what it became in clay: a blue monster with big teeth on a floating island, a brown cat hopping across a pond, a green creature waving in front of the word hello, and a girl beside a scribbled tree as one thick slab of clay"></a></p>
 
-Take a photo of a drawing, or choose one you have, and it gets up as clay in its own colours, with its own lines pressed in. A creature drawn alone is cut out and comes alive. A page with a house, a sun and the family on it gets up as one thick slab. A button switches between the two. **Make a film** saves a film that starts with the drawing and pulls the paper away.
+Take a photo of a drawing, or choose one you have, and it gets up as clay in its own colours, with its own lines pressed in. A creature drawn alone is cut out and comes alive. A page with a house, a sun and the family on it gets up as one thick slab. A button switches between the two, and a round arrow turns a photo taken from the side. **Make a film** saves a film that starts with the drawing and pulls the paper away.
 
 [Try it with one from your fridge](https://fournarin.github.io/claymation/), or with one of the four on the page. The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a couple of hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes.
 
