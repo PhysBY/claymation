@@ -88,6 +88,24 @@ test('?t= holds one frame and ?fps= changes the frame rate', async () => {
   const eight = await mount(page2, 'fps=8');
   assert.equal(eight.meta.fps, 8);
   eight.dispose();
+  const page3 = fakePage();
+  const zeroT = await mount(page3, 't=0');
+  const f0 = zeroT.clock.frame; page3.run(800);
+  assert.equal(zeroT.clock.frame, f0);
+  assert.equal(zeroT.clock.t, 0);
+  zeroT.dispose();
+});
+
+test('non-numeric ?t= and non-positive ?fps= are ignored so the scene still plays', async () => {
+  for (const query of ['fps=abc', 'fps=0', 'fps=-3', 't=abc']) {
+    const page = fakePage();
+    const stage = await mount(page, query);
+    assert.equal(stage.meta.fps, 12, query);
+    const f = stage.clock.frame; page.run(500);
+    assert.ok(stage.clock.frame > f, `${query} should still play`);
+    assert.ok(Number.isFinite(stage.clock.t), `${query} clock.t should be finite`);
+    stage.dispose();
+  }
 });
 
 test('a canvas rests while it is off screen, and carries on unless it was paused', async () => {
