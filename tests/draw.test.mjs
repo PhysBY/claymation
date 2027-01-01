@@ -369,6 +369,8 @@ test('a gift card says every step of making the film in its own language', async
   assert.match(page, /\bsv: \['Någon/, 'the shared-film greeting has Swedish words');
   assert.ok(GIFT.ar, 'the gift card has Arabic words');
   assert.match(page, /\bar: \['أحدهم/, 'the shared-film greeting has Arabic words');
+  assert.ok(GIFT.bn, 'the gift card has Bengali words');
+  assert.match(page, /\bbn: \['কেউ/, 'the shared-film greeting has Bengali words');
   assert.match(page, /dir\s*=\s*'rtl'/, 'the shared-film greeting sets dir="rtl" for RTL languages');
   const keepSrc = fs.readFileSync(path.join(out, 'draw/keep.js'), 'utf8');
   assert.match(keepSrc, /shelf\.dir\s*=\s*'rtl'/, 'the gift card sets dir="rtl" for RTL languages');
