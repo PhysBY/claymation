@@ -121,13 +121,13 @@ function birth(ops, { seed = anySeed(), quick = false, lines, made } = {}) {
 // The cat that was here first makes room for a drawing of yours.
 function* goHome(b) {
   if (b.gone) return;                                       // two landings at once may both have sent it
-  beings.splice(beings.indexOf(b), 1); b.gone = true; b.script = null; const way = b.d.origin[0] < 0 ? -1 : 1, end = half() + b.d.width;
+  beings.splice(beings.indexOf(b), 1); b.gone = nearer = true; b.script = null; const way = b.d.origin[0] < 0 ? -1 : 1, end = half() + b.d.width;
   for (let i = 1; Math.abs(b.d.origin[0]) < end && i < 60; i++) { b.d.origin[0] += way * 0.24; b.life.freeze({ look: [way, 0], bend: way * 0.12 }); b.life.at[1] = 0.14 * Math.abs(Math.sin(i * 0.9)); b.life.step(); yield; }
   b.d.dispose();
 }
 // Nothing on the table moves by itself while somebody is still drawing: the next line would land beside its place.
 const rested = () => !hand && !sheet.length && performance.now() - lifted > (pace > 1200 ? 7000 : 4200);
-function leave(b) { b.gone = true; dry(); b.d.dispose(); beings.splice(beings.indexOf(b), 1); }
+function leave(b) { b.gone = nearer = true; dry(); b.d.dispose(); beings.splice(beings.indexOf(b), 1); }
 
 // Somebody who draws slowly is not finished yet. A creature that is just getting up holds still for a line begun close
 // by, and if the line belongs to it, it goes back on the paper as the drawing it was and the line goes on with it.
@@ -240,9 +240,10 @@ function stand(made, drawnAs) {
 // Nobody stands inside anybody else: whoever is in the way of a new shape hops along, and the camera steps back if the
 // table has filled up.
 const extent = (b) => [b.d.origin[0] + b.d.left, b.d.origin[0] + b.d.right];
+const shift = (b, dx, dy = 0) => { b.ops[0] = { ...b.ops[0], stroke: b.ops[0].stroke.map(([x, y]) => [x + dx, y + dy]) }; };
 function* shuffle(b, dx) {
-  const from = b.d.origin[0], stroke = b.ops[0].stroke; b.ops[0] = { ...b.ops[0], stroke: stroke.map(([x, y]) => [x + dx, y]) };
-  const n = calm.matches ? 1 : min(8, 3 + round(Math.abs(dx) * 4)); for (let i = 1; i <= n; i++) { b.d.origin[0] = from + dx * i / n; b.life.at[1] = b.up + (i < n && !b.up ? 0.12 * Math.abs(Math.sin(i / n * Math.PI * 2)) : 0); yield; }
+  const from = b.d.origin[0], end = (b.goes ?? from) + dx; shift(b, dx); b.goes = end;
+  const n = calm.matches ? 1 : min(8, 3 + round(Math.abs(dx) * 4)); for (let i = 1; i <= n; i++) { if (b.gone || b.goes !== end) return; if (i === n) b.goes = null; b.d.origin[0] = from + (end - from) * i / n; b.life.at[1] = b.up + (i < n && !b.up ? 0.12 * Math.abs(Math.sin(i / n * Math.PI * 2)) : 0); yield; }
 }
 function makeRoom(who, [x0, x1]) {
   if (who.up) { crowded = true; return; }                                                    // there is room for everybody under a sun
@@ -255,7 +256,10 @@ function makeRoom(who, [x0, x1]) {
 const half = () => { const box = canvas.getBoundingClientRect(); return -onSheet({ clientX: box.left, clientY: box.top + box.height / 2 })[0]; };
 function* dolly(to) { const from = tall, n = calm.matches ? 1 : 6; for (let i = 1; i <= n; i++) { while (!rested() && !calm.matches) yield; tall = from + (to - from) * (1 - (1 - i / n) ** 2); view(kit, stage.camera, canvas.clientWidth / canvas.clientHeight, tall); yield; } }
 const headroom = () => max(0, ...beings.map((b) => (b.up ? (b.up + b.d.height) / 0.92 : b.d.height / 0.68)));                      // the tallest one's head stays under the page's header
-function stepBack(need) { const to = min(9, max(3.3, headroom(), tall * need / half())); if (Math.abs(to - tall) > 0.12) moves.push(dolly(to)); }
+// It steps back whenever somebody does not fit, and comes closer again only when somebody has left: a picture that moves
+// by itself while it is being poked feels broken.
+let nearer = false;
+function stepBack(need) { const to = min(9, max(3.3, headroom(), tall * need / half())), closer = nearer; nearer = false; if (to < tall && !closer) return; if (Math.abs(to - tall) > 0.12) moves.push(dolly(to)); }
 
 // A second leg ends where the first one does, so that nobody is left standing on one.
 const level = (path, d, foot = d.foot) => {
@@ -316,7 +320,7 @@ function smooth(b, { r, path: [{ p }] }) {
 const facer = $('#faces'); let choosing = false;
 const wearers = () => beings.filter((b) => !b.guest && b.ops.length < MOST_OPS && b.d.seats().length > 1);
 function chooseFace(on) {
-  choosing = on; facer.setAttribute('aria-pressed', String(on)); facer.lastElementChild.textContent = on ? 'Done' : 'Face'; canvas.classList.toggle('choosing', on);
+  choosing = on; facer.setAttribute('aria-pressed', String(on)); facer.lastElementChild.textContent = on ? 'Done' : 'Face'; canvas.classList.toggle('choosing', on); if (on) carry(false);
   for (const b of beings) if (!moving(b)) { if (on) b.life.freeze({ sway: 0, squash: 1 }); else b.life.hold = null; }      // they hold still for it
   if (on) { box.let(); note('Tap the piece that should have the face.'); } else hush();
 }
@@ -331,6 +335,47 @@ if (facer) {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], b = wearers().at(-1); if (!step || !b || document.activeElement !== facer) return;
     // Without a finger to point with, the arrows go round the pieces of whoever was drawn last.
     e.preventDefault(); const all = b.d.seats(), p = all[(all.indexOf(b.d.head ?? b.d.body) + step + all.length) % all.length], at = b.d.middleOf(p); wearFace(b, ...at); chooseFace(true);
+  });
+}
+// The hand: while its button is down, a finger picks a creature up and puts it somewhere else instead of drawing.
+const mover = $('#move'); let carrying = false;
+function carry(on) {
+  if (!mover || on === carrying) return; carrying = on; mover.setAttribute('aria-pressed', String(on)); mover.lastElementChild.textContent = on ? 'Done' : 'Move'; canvas.classList.toggle('carrying', on);
+  if (on) { if (choosing) chooseFace(false); box.let(); if (sheet.length) rise(); note('Drag somebody to another place.'); } else hush();
+}
+// A finger is thick and some creatures are thin: near one is as good as on it.
+const nearby = ([x, y]) => beings.filter((b) => b.d.group.visible && x > extent(b)[0] - 0.15 && x < extent(b)[1] + 0.15 && y > b.life.at[1] - 0.15 && y < b.life.at[1] + b.d.height + 0.15).sort((p, q) => Math.abs(p.d.origin[0] - x) - Math.abs(q.d.origin[0] - x))[0];
+function pickUp(e) {
+  const at = onSheet(e), b = touched(e)?.b ?? nearby(at); if (!b?.d.group.visible) return;
+  if (b.goes != null) { b.d.origin[0] = b.goes; b.goes = null; } b.guest = false; b.fresh = null; b.script = null; b.hangs = false;
+  hand = { kind: 'carry', id: e.pointerId, b, at, x: b.d.origin[0], y: b.life.at[1], was: { op: b.ops[0], x: b.d.origin[0], up: b.up }, seen: b.d.origin[0], loose: 0 };
+  b.life.freeze({ squash: 1.06, sway: 0, look: [0, -0.6], mouth: 'oh' }); squeak(); navigator.vibrate?.(9); b.life.step(); refresh();
+}
+let following = 0;
+function carryTo(e) {
+  const { b, at, x, y } = hand, [px, py] = onSheet(e), edge = half() - 0.1, r = canvas.getBoundingClientRect(), top = onSheet({ clientX: r.left, clientY: r.top + 70 })[1] - b.d.height, lo = -edge - b.d.left, hi = edge - b.d.right;
+  hand.moved ||= hypot(px - at[0], py - at[1]) > 0.06; if (!hand.moved) return;
+  b.d.origin[0] = lo < hi ? min(hi, max(lo, x + px - at[0])) : x; b.life.at[1] = max(0, min(max(top, y), y + py - at[1]));
+  following ||= requestAnimationFrame(() => { following = 0; if (hand?.b === b && hand.kind === 'carry') { b.life.step(); refresh(); } });
+}
+function putDown({ b, was, moved }) {
+  if (!moved) { b.life.hold = null; b.life.at[1] = b.up; b.life.play('giggle'); return store(); }
+  const from = b.life.at[1]; shift(b, b.d.origin[0] - was.x, was.up ? from - was.up : 0); b.up = was.up ? aloft(b.ops, b.d) : 0;             // a sun that is hung lower is still a sun, until it is too low
+  history.push({ b, back() { b.ops[0] = was.op; b.goes = null; b.d.origin[0] = was.x; b.up = was.up; b.script = null; b.life.hold = null; b.life.at[1] = b.up; b.life.play('look'); makeRoom(b, extent(b)); } });
+  b.script = comeDown(b, from); makeRoom(b, extent(b)); store(); say('Moved.'); if (calm.matches) refresh();
+}
+function* comeDown(b, from) {
+  if (!calm.matches && from - b.up > 0.02) for (const y of fall(from - b.up)) { b.life.at[1] = b.up + y; yield; }
+  b.life.at[1] = b.up; b.life.hold = null; if (!b.up) thup(0.7); b.life.play(b.up ? 'look' : 'drop'); yield* until(b);
+}
+if (mover) {
+  mover.onclick = () => { if (reading) return; begin(); carry(!carrying); };
+  addEventListener('keydown', (e) => {
+    if (!carrying || open) return; if (e.key === 'Escape') { carry(false); return mover.focus(); }
+    // Without a finger the arrows carry whoever came last.
+    const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key], b = history.findLast((h) => beings.includes(h.b))?.b ?? beings.at(-1); if (!way || !b || hand || document.activeElement !== mover) return;
+    e.preventDefault(); if (b.goes != null) return; const was = { op: b.ops[0], x: b.d.origin[0], up: b.up }, edge = half() - 0.1, x = min(edge - b.d.right, max(-edge - b.d.left, was.x + way * 0.25)); if (Math.abs(x - was.x) < 0.01) return;
+    b.guest = false; b.fresh = null; b.d.origin[0] = x; putDown({ b, was, moved: true });
   });
 }
 function poke(e, h) {
@@ -367,6 +412,7 @@ function* ease(b, mark, to) { for (let i = 0; i < 9 && !b.gone; i++) { mark.dept
 // Once per pose while a hand is on the clay: work the clay itself, which costs too much to do for every move.
 const work = () => {
   if (!hand || hand.kind === 'draw') return; if (hand.kind === 'sticker') return box.work(hand);
+  if (hand.kind === 'carry') { const x = hand.b.d.origin[0]; hand.b.life.hold.bend = max(-0.16, min(0.16, (hand.seen - x) * 0.7)); hand.seen = x; return; }               // it trails after the hand
   const { b, mark } = hand;
   if (hand.kind === 'press') { 
     hand.age++; const d = min(mark.most, mark.r * (0.32 + hand.age * 0.03)); if (d !== mark.depth || hand.dirty) { mark.depth = d; b.d.remark(); }
@@ -381,7 +427,7 @@ const work = () => {
 let held = false;
 const moving = (b) => b.script && !b.hangs;
 const letGo = () => { if (held) { held = false; run(); } };
-const step = live.update; live.update = (...a) => { sculptOn(40); box.follow(); if (crowded && !moves.length && (rested() || calm.matches)) seeAll(); work(); for (const b of beings) if (b.up && !b.script && !calm.matches) b.life.at[1] = bob(b.up, floats++ / beings.length); dry(); look(); company(); step(...a); if (hand?.kind === 'draw' && !moves.length && !beings.some(moving)) { held = true; stage.pause(); } };
+const step = live.update; live.update = (...a) => { sculptOn(40); box.follow(); if (crowded && !reading && !moves.length && (rested() || calm.matches)) seeAll(); work(); for (const b of beings) if (b.up && !b.script && !calm.matches) b.life.at[1] = bob(b.up, floats++ / beings.length); dry(); look(); company(); step(...a); if (hand?.kind === 'draw' && !moves.length && !beings.some(moving)) { held = true; stage.pause(); } };
 
 // Left alone together they do things to each other: one starts, and the other answers a beat later.
 let quiet = 40, turn = 0, floats = 0;
@@ -411,6 +457,7 @@ canvas.addEventListener('pointerdown', (e) => {
     const t = touched(e); if (!t || t.b.guest) return chooseFace(false);
     if (t.piece?.trace && !t.stuck) wearFace(t.b, ...atRest(t).p.slice(0, 2)); return;                                                       // a tap on the face it has changes nothing
   }
+  if (carrying) return pickUp(e);
   const held = sheet.length ? null : waiting(onSheet(e)), h = sheet.length || held ? null : touched(e);                                   // a drawing that is not finished goes on, whoever is behind it
   busyDrawing(); if (h) h.b.guest = false; box.let(); if (h?.stuck) { hand = box.grab(e, h); return; }
   const eye = h && !h.piece && h.b.ops.length < MOST_OPS ? h.b : null;                  // a tap on an eye is a poke in it, a line from there is a drawing
@@ -428,6 +475,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (hand.kind === 'press') return press(e, moves);
   if (hand.kind === 'pull') return pull(moves);
   if (hand.kind === 'sticker') return box.move(hand, e);
+  if (hand.kind === 'carry') return carryTo(e);
   for (const m of moves) { const p = onSheet(m), l = hand.points.at(-1); if (hypot(p[0] - l[0], p[1] - l[1]) > 0.012) hand.points.push([p[0], max(-0.35, p[1])]); }
   paint();
 });
@@ -435,6 +483,7 @@ const onSomebody = (points) => Boolean(ownerOf(points));
 function let_go(e) {
   if (!hand || e.pointerId !== hand.id) return;
   const h = hand; hand = null; letGo(); lifted = performance.now(); const free = () => { for (const b of beings) if (!moving(b)) b.life.hold = null; };
+  if (h.kind === 'carry') return putDown(h);
   if (h.kind === 'draw') {
     inked.delete(h);
     const l = h.points.reduce((s, p, i) => s + (i ? hypot(p[0] - h.points[i - 1][0], p[1] - h.points[i - 1][1]) : 0), 0);
@@ -462,7 +511,7 @@ function look() {
 
 // ---- the tools
 const say = (t) => { $('#say').textContent = t; };
-function choose(name, quietly) { color = name; if (!quietly) { box.tint(name); chosen = picked = true; lifted = performance.now(); if (sheet.length) rest(); plop(); say(`${name} clay`); } for (const b of lumps.children) { b.setAttribute('aria-checked', String(b.dataset.color === name)); b.tabIndex = b.dataset.color === name ? 0 : -1; } doc.style.setProperty('--now', css(name)); layPalette(); refresh(); }
+function choose(name, quietly) { color = name; if (!quietly) { carry(false); box.tint(name); chosen = picked = true; lifted = performance.now(); if (sheet.length) rest(); plop(); say(`${name} clay`); } for (const b of lumps.children) { b.setAttribute('aria-checked', String(b.dataset.color === name)); b.tabIndex = b.dataset.color === name ? 0 : -1; } doc.style.setProperty('--now', css(name)); layPalette(); refresh(); }
 for (const [i, name] of Object.keys(COLORS).entries()) { const b = document.createElement('button'); b.type = 'button'; b.dataset.color = name; b.title = `${name} (${i + 1})`; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name); b.onclick = () => { begin(); choose(name); }; lumps.append(b); }
 lumps.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = [...lumps.children], b = all[(all.findIndex((q) => q.dataset.color === color) + d + all.length) % all.length]; b.focus(); b.click(); });
 $('#undo').onclick = undo;
@@ -477,7 +526,7 @@ if (thickness) {
   setThick(10); thickness.oninput = () => { begin(); setThick(thickness.value); };
   // The slider is put away behind a button, which opens and shuts it as the sticker box's does.
   if (lines) {
-    const panel = $('#thickness'); pad(lines, panel, { beside: true }); lines.onclick = () => { const open = panel.hidden; panel.hidden = !open; lines.setAttribute('aria-expanded', String(open)); lines.lastElementChild.textContent = open ? 'Done' : 'Lines'; begin(); };
+    const panel = $('#thickness'); pad(lines, panel, { beside: true }); lines.onclick = () => { carry(false); const open = panel.hidden; panel.hidden = !open; lines.setAttribute('aria-expanded', String(open)); lines.lastElementChild.textContent = open ? 'Done' : 'Lines'; begin(); };
     addEventListener('keydown', (e) => { if (e.key !== 'Escape' || panel.hidden || !$('#tray').hidden || document.querySelector('dialog[open]')) return; lines.click(); lines.focus(); });
   }
   addEventListener('keydown', (e) => { if (!open && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('textarea, dialog, input:not(#thick)') && '[]'.includes(e.key)) { begin(); setThick(+thickness.value + (e.key === '[' ? -3 : 3)); say(`Lines ${thick} thick`); } });
@@ -487,7 +536,7 @@ soundButton.onclick = () => { setSound(!soundOn()); nameSound(); }; nameSound();
 
 const recipe = () => beings.map(({ seed, ops }) => ({ seed, ops }));
 let keeper = null;                                   // keep.js, once it is here
-const store = () => { const who = recipe(); keeper?.drawnOn(); history.length = min(history.length, 200); window.history.replaceState(null, '', who.length ? '#' + encode(who) : location.pathname + location.search); storeSet('mine', location.hash); $('#keep').disabled = !who.length; $('#clear').disabled = !who.length; $('#undo').disabled = !history.length; if (proof && !reading && !ofPhoto()) proof.hidden = true; if (facer) { facer.hidden = !wearers().length; if (facer.hidden && choosing) chooseFace(false); } tell(); };
+const store = () => { const who = recipe(); keeper?.drawnOn(); history.length = min(history.length, 200); window.history.replaceState(null, '', who.length ? '#' + encode(who) : location.pathname + location.search); storeSet('mine', location.hash); $('#keep').disabled = !who.length; $('#clear').disabled = !who.length; $('#undo').disabled = !history.length; if (mover) { mover.hidden = !who.length; if (mover.hidden) carry(false); } if (proof && !reading && !ofPhoto()) proof.hidden = true; if (facer) { facer.hidden = !wearers().length; if (facer.hidden && choosing) chooseFace(false); } tell(); };
 const HINTS = ['Your turn. Draw anything.', 'Pull its head. Poke its tummy.', 'Give it legs, or draw it a friend.', ''];
 let noting = 0; const note = (t) => { clearTimeout(noting); $('#hint').textContent = t; say(t); noting = setTimeout(() => { noting = 0; tell(); }, 6000); };
 // Who leads the film: the last one drawn, unless it is a small thing beside somebody big. A link keeps the order it was sent with.
@@ -512,20 +561,32 @@ const box = stickerBox({
   finish() { busyDrawing(); if (sheet.length) rise(); sculptOn(); }, settle(b, piece, from) { b.script = settle(b, piece, from); },
 });
 
-// A photo of a drawing on paper (photo.js, which arrives when somebody has one). It gets a clean sheet: Undo brings back who was there.
+// A photo of a drawing on paper (photo.js, which arrives when somebody has one). What is made of it stands at the right of
+// whoever is here already, and the row moves up to make room. Returns how far to the right, and whether the table was so
+// full that it had to be cleared first, which Undo takes back. The cat that was here first does not count: it leaves.
+const NORMAL = 3.3, WIDEST = 3.9;                    // a link keeps places up to 4 from the middle
+async function seat([x0, , x1, y1], again, many) {
+  $('#sketch')?.remove(); sculptOn(); if (again) { const old = beings.filter((b) => lastPrint?.who.has(b)); history = history.filter((h) => !old.includes(h.b)); for (const b of old) leave(b); }
+  const see = (need) => { if (Math.abs(need - tall) > 0.05) { tall = need; view(kit, stage.camera, canvas.clientWidth / canvas.clientHeight, tall); layPalette(); } refresh(); }, settled = async () => { for (let i = 0; i < 40 && (moves.length || beings.some((b) => b.script)); i++) await new Promise((r) => setTimeout(r, 50)); };
+  const gap = 0.15, high = (y1 + 0.06) / 0.68; let row = beings.filter((b) => !b.guest); if (row.length) await settled();
+  row = beings.filter((b) => !b.guest); const stand = row.filter((b) => !b.up), L = min(...stand.map((b) => extent(b)[0])), R = max(...stand.map((b) => extent(b)[1])), wide = stand.length ? R - L + gap + x1 - x0 : x1 - x0;
+  const need = max(NORMAL, headroom(), high, tall * (wide / 2 + 0.15) / half());
+  if (!row.length || row.length + many > MOST || wide / 2 > WIDEST || need > 9) { const full = row.length > 0; if (beings.length) clean(); see(max(NORMAL, high, tall * (x1 + 0.15) / half())); return { dx: 0, full }; }
+  for (const b of beings.filter((q) => q.guest)) moves.push(goHome(b));
+  const by = stand.length ? -wide / 2 - L : 0; if (Math.abs(by) > 0.01) for (const b of stand) moves.push(shuffle(b, by)); if (Math.abs(need - tall) > 0.05) moves.push(dolly(need)); await settled(); see(need);
+  return { dx: stand.length ? wide / 2 - x1 : 0, full: false };
+}
 const picker = $('#photoFile'), swap = $('#swap'), proof = $('#proof'); let photographer = null, lastPrint = null, reading = false;
 const ofPhoto = () => (lastPrint && beings.some((b) => lastPrint.who.has(b)) ? lastPrint.image : null);
 const fromPhoto = async (file) => {
   if (!file || reading || open) return; begin();
   photographer ??= import('./photo.js').then((m) => m.photos({
     note, card: proof, sheet: proof.querySelector('canvas'), calm: () => calm.matches, thud: () => thup(0.7), size: () => [canvas.clientWidth, canvas.clientHeight],
-    // As wide as leaves the print its corner.
-    half: () => { const [w, h] = [canvas.clientWidth, canvas.clientHeight]; return w < h ? half() * 0.84 : min(1.75, max(half() * 0.6, half() - 210 / unit())); },
+    // As wide as leaves the print its corner, and as large on a full table as on an empty one.
+    half: () => { const [w, h] = [canvas.clientWidth, canvas.clientHeight], k = NORMAL / tall; return w < h ? half() * 0.84 * k : min(1.75, k * max(half() * 0.6, half() - 210 / unit())); },
     place([x0, y0, x1, y1]) { return [...toScreen(x0, y1), ...toScreen(x1, y0)]; },
-    reading(on) { table.classList.toggle('reading', on); }, busy(on) { reading = on; $('#turn').disabled = on; if (on) { swap.hidden = true; if (choosing) chooseFace(false); box.let(); } }, holds: () => Boolean(ofPhoto()), back: welcome, burst,
-    async ready([, , x1, y1], again) {
-      $('#sketch')?.remove(); const old = beings.filter((b) => b.photo); if (again && old.length === beings.length) { history = history.filter((h) => !old.includes(h.b)); for (const b of old) leave(b); } else if (beings.length || sheet.length) clean(); const need = max(3.3, y1 / 0.68, tall * x1 / half()); if (Math.abs(need - tall) > 0.05) { tall = need; view(kit, stage.camera, canvas.clientWidth / canvas.clientHeight, tall); layPalette(); } refresh();
-    },
+    reading(on) { table.classList.toggle('reading', on); }, busy(on) { reading = on; $('#turn').disabled = on; if (on) { carry(false); lifted = -1e9; rise(); swap.hidden = true; if (choosing) chooseFace(false); box.let(); } }, holds: () => Boolean(ofPhoto()), back: welcome, burst,
+    ready: seat,
     clay: { pack: kit.packPaint, colors: COLORS, line: (p) => simplify(p, 0.004) },
     raise: (all, image) => new Promise((up) => {
       const who = new Set(); lastPrint = { image, who };
@@ -555,7 +616,7 @@ function burst([a, b, c, d], colors) {
 }
 
 // for scripts/draw-reel.mjs and the console
-window.draw = { stage, fromPhoto, box, beings, kit, birth, drawn, recipe, where: (b, [x, y]) => toScreen(x + b.d.origin[0], y - b.d.foot), get hand() { return hand; }, get sheet() { return sheet; } };
+window.draw = { get tall() { return tall; }, stage, fromPhoto, box, beings, kit, birth, drawn, recipe, where: (b, [x, y]) => toScreen(x + b.d.origin[0], y - b.d.foot), get hand() { return hand; }, get sheet() { return sheet; } };
 
 // ---- a drawing that makes itself, line by line: the first thing on the page, and "Draw one for me"
 let next = Math.floor(Math.random() * SKETCHES.length), drawingOne = false;
@@ -566,7 +627,7 @@ function room(w) {                                    // a gap that is wide enou
   const left = lo + h, right = h - hi; return left >= right ? max(lo - w / 2 - 0.15, min(lo - w / 2 - 0.15, -h + left / 2)) : min(hi + w / 2 + 0.15, max(hi + w / 2 + 0.15, h - right / 2));
 }
 $('#one').onclick = async () => {
-  if (drawingOne || reading) return; begin(); drawingOne = true; $('#one').setAttribute('aria-disabled', 'true');                  // looks pressed until the drawing is done
+  if (drawingOne || reading) return; begin(); carry(false); drawingOne = true; $('#one').setAttribute('aria-disabled', 'true');                  // looks pressed until the drawing is done
   const { name, lines } = SKETCHES[next++ % SKETCHES.length], names = Object.keys(COLORS), h = 1.35, x = room(h); say(`Drawing ${name}`); if (Math.abs(x) + h / 2 + 0.1 > half()) { stepBack(Math.abs(x) + h / 2 + 0.1); await new Promise((q) => setTimeout(q, calm.matches ? 50 : 620)); }
   const worn = beings.map((b) => b.ops[0].color); if (!chosen || worn.includes(color)) color = names.slice(0, 6).find((n) => !worn.includes(n)) ?? color;
   for (const [i, line] of lines.entries()) {
@@ -587,6 +648,13 @@ size(); choose(color, true);
 const [drawnBy, place, words] = location.hash.slice(1).split('.'), shared = decode(drawnBy), given = shared && place && { place, words: decodeURIComponent(words ?? '') };
 if (shared) { shared.forEach((w) => birth(w.ops, { seed: w.seed, quick: true })); fit(); begin(); store(); for (const b of beings) b.life.play('wave'); if (storeGet('mine') !== location.hash) note('Somebody made this for you. Draw one back.'); }
 else Promise.race([$('#sketch path').getAnimations?.()[0]?.finished.catch(() => {}), new Promise((r) => setTimeout(r, 1600))]).then(() => { if ($('#sketch') && !recipe().some((w) => w.seed === 46)) { birth([{ stroke: simplify(cat(), 0.004), color: 'tomato' }], { seed: 46 }).guest = true; $('#keep').disabled = false; if (!chosen) choose('sky', true); } });
+// What was drawn before all this was here (see index.html), and the line that is still under the hand.
+const early = window.early?.take();
+if (early?.now || early?.lines.length) {
+  const r = canvas.getBoundingClientRect(), laid = (line) => line.map(([x, y]) => onSheet({ clientX: x + r.left, clientY: y + r.top })).map(([x, y]) => [x, max(-0.35, y)]); begin(); choose('sky', true); lifted = performance.now();
+  for (const line of early.lines.map(laid)) if (sizeOf(line) > 0.04) drawn(line);
+  if (early.now) { busyDrawing(); began = performance.now(); hand = { kind: 'draw', id: early.now.id, points: laid(early.now.points), color, on: null, eye: null, held: null, loose: 0, width: thick }; inked.add(hand); } paint();
+}
 layPalette(); doc.classList.add('live'); storeDel('again'); tell(); if (calm.matches) { for (const b of beings) b.life.step(); refresh(); }
 addEventListener('hashchange', () => { sculptOn(); const w = decode(location.hash.slice(1).split('.')[0]); if (w) { [...beings].forEach(leave); w.forEach((q) => birth(q.ops, { seed: q.seed, quick: true })); refresh(); } });
 
