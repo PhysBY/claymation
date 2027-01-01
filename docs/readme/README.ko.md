@@ -1,6 +1,6 @@
 <h1 align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/title.webp" width="640" alt="claymation"></a></h1>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
 
 <p align="center"><b>three.js와 코딩 에이전트를 위한 클레이 키트.</b><br>그림을 그리면 살아 움직이고, 장면을 설명하면 영상이 됩니다.</p>
 
