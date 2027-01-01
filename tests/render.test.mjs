@@ -386,6 +386,44 @@ export function build({ THREE, scene, camera }) {
 `);
 const framePixels = (out, i) => PNG.sync.read(fs.readFileSync(path.join(`${out}-frames`, `f${String(i).padStart(4, '0')}.png`))).data;
 
+const swatchColors = [[230, 35, 95], [110, 45, 125], [20, 95, 105], [135, 145, 40]];
+const swatchScene = path.join(tmp, 'swatches.mjs');
+fs.writeFileSync(swatchScene, `
+export const meta = { seconds: 0.25, fps: 12, loop: true, lens: false };
+export function build({ THREE, scene, camera }) {
+  camera.position.set(0, 0, 9); camera.lookAt(0, 0, 0);
+  ${JSON.stringify(swatchColors)}.forEach((color, index) => {
+    const material = new THREE.MeshBasicMaterial({ color: 'rgb(' + color + ')', toneMapped: false, fog: false });
+    const swatch = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 4), material);
+    swatch.position.set((index - 1.5) * 1.2, 0, 4);
+    scene.add(swatch);
+  });
+  return {};
+}
+`);
+
+test('an mp4 plays in the colors that were drawn', (t) => {
+  try { for (const bin of ['ffmpeg', 'ffprobe']) execFileSync(bin, ['-version'], { stdio: 'ignore' }); } catch { t.skip('ffmpeg or ffprobe not installed'); return; }
+  const width = 320, height = 180;
+  const out = path.join(tmp, 'swatches');
+  render(swatchScene, '--size', `${width}x${height}`, '--mp4', '--out', out);
+
+  const probe = execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-of', 'json', `${out}.mp4`], { encoding: 'utf8' });
+  const [stream] = JSON.parse(probe).streams;
+  assert.deepEqual([stream.color_space, stream.color_primaries, stream.color_transfer, stream.color_range], ['bt709', 'bt709', 'bt709', 'tv']);
+
+  const readAsHd = 'scale=in_color_matrix=bt709:in_range=tv';
+  const pixels = execFileSync('ffmpeg', ['-v', 'error', '-i', `${out}.mp4`, '-vf', readAsHd, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { stdio: 'pipe' });
+  swatchColors.forEach((drawnColor, index) => {
+    const row = height / 4;
+    const column = (index + 0.5) * (width / swatchColors.length);
+    const offset = (row * width + column) * 3;
+    const playedColor = [...pixels.subarray(offset, offset + 3)];
+    const matches = drawnColor.every((value, channel) => Math.abs(value - playedColor[channel]) <= 4);
+    assert.ok(matches, `drawn as ${drawnColor}, plays as ${playedColor}`);
+  });
+});
+
 test('--mp4-fps 30 holds 12 and 15 fps poses as whole frames, the same with any --workers', (t) => {
   try { for (const bin of ['ffmpeg', 'ffprobe']) execFileSync(bin, ['-version'], { stdio: 'ignore' }); } catch { t.skip('ffmpeg or ffprobe not installed'); return; }
   const W = 160, H = 120;
