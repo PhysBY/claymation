@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### On the site
+- A drawing on paper gets up as clay. **Bring a paper drawing to life** takes a photo or opens one, and so does pasting a picture or dropping one on the page. It is read in the browser and never sent anywhere. **Keep it** can begin the film with the photo.
+
+### Tests
+- The photo reader is checked against light from one side, a dim room, a hand's shadow, ruled paper, a table round the sheet, and sheets with nothing on them.
+
 ## 1.9.0 (2027-01-01)
 
 ### Added

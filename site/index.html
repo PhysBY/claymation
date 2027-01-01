@@ -45,7 +45,9 @@
     <div class="say">
       <h1>Draw something. It comes alive <br>in clay.</h1>
       <p class="what" id="what">No video, no AI. Your browser sculpts it from code.</p>
+      <button type="button" class="paper" data-photo><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 17h10l4-6h12l4 6h10v27H7z"/><circle cx="27" cy="29" r="8"/></svg><span>Bring a paper drawing to life</span></button>
     </div>
+    <input type="file" id="photoFile" accept="image/*" hidden>
     <script>
       // A link to a film: say so from the first moment, and leave our cat out of it.
       if (location.hash.split('.')[1]) {
@@ -79,6 +81,7 @@
         <button type="button" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
         <button type="button" id="clear">Clear</button>
         <button type="button" id="one">Draw one<span class="wide"> for me</span></button>
+        <button type="button" id="photo" data-photo title="Bring a drawing on paper to life. The photo stays on this device.">Photo</button>
         <button type="button" id="keep" disabled>Keep it</button>
       </div>
     </div>
@@ -156,6 +159,7 @@
       <fieldset class="shapes"><legend class="sr">The shape of the film</legend>
         <label><input type="radio" name="shape" value="square" checked><span>Square</span></label><label><input type="radio" name="shape" value="tall"><span>Vertical 9:16</span></label>
       </fieldset>
+      <label class="before" id="before" hidden><input type="checkbox" checked><span>Begin with the photo</span></label>
       <button type="button" class="go" id="saveFilm">Save the film</button>
       <button type="button" id="savePicture">Save a picture</button>
       <button type="button" id="copyLink">Copy the link</button>

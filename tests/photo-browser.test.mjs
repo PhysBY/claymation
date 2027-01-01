@@ -1,0 +1,49 @@
+// A paper drawing on the front page, in a real Chrome: the photo is laid down, the clay gets up, the film begins with
+// the photo, and nothing of the photo leaves the page. Skipped where no Chrome is found.
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { serve, launch, findChrome, circle, undrawn, wait } from './chrome.mjs';
+
+const chrome = findChrome(), skip = chrome ? false : 'no Chrome here (set CHROME to its path)';
+const site = fs.mkdtempSync(path.join(os.tmpdir(), 'clay-photo-'));
+let srv, browser;
+after(() => { browser?.close(); srv?.close(); fs.rmSync(site, { recursive: true, force: true }); });
+async function page(width = 1280, height = 800, opt) {
+  if (!browser) { execFileSync(process.execPath, [path.join(import.meta.dirname, '../site/build.mjs'), site]); srv = await serve(site); browser = await launch({ chrome }); }
+  const t = await browser.open(); await t.size(width, height, opt); await t.send('Browser.setDownloadBehavior', { behavior: 'deny' }).catch(() => {});
+  await t.go(`http://127.0.0.1:${srv.address().port}/`, { init: undrawn }); assert.ok((await t.until(`!!document.querySelector('.live') && !!window.draw`, 30000)) >= 0, 'the clay came up'); return t;
+}
+// A sheet with a face in green pen, or with nothing on it, handed over the way the file picker does.
+const pick = (face) => `(async () => {
+  const c = Object.assign(document.createElement('canvas'), { width: 900, height: 1200 }), g = c.getContext('2d'); g.fillStyle = '#e9e6de'; g.fillRect(0, 0, 900, 1200); g.strokeStyle = '#1d8f45'; g.lineWidth = 12;
+  if (${face}) { const o = (x, y, r, a = 0, b = 7) => { g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); }; o(450, 500, 230); o(370, 440, 14); o(530, 440, 14); o(450, 540, 110, 0.5, 2.6); }
+  const file = new File([await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9))], 'drawing.jpg', { type: 'image/jpeg' }), all = new DataTransfer(); all.items.add(file);
+  const input = document.querySelector('#photoFile'); input.files = all.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+})()`;
+const note = `document.querySelector('.hint').textContent`, colors = `draw.beings.map((b) => b.ops[0].color).join()`;
+
+test('a photo of a drawing gets up as clay, its film begins with the photo, and the link knows nothing of it', { skip, timeout: 180000 }, async () => {
+  const t = await page(); await t.js(pick(true));
+  assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0, 'it says it is done'); assert.equal(await t.js(colors), 'leaf', 'one creature, in the colour of the pen, and the guest has left');
+  const files = srv.hits.length; await t.click('#keep'); assert.ok((await t.until(`document.querySelector('#shelf').dataset.state === 'ready'`, 120000)) >= 0);
+  assert.deepEqual(await t.js(`(({ checked, parentElement }) => [checked, parentElement.hidden])(document.querySelector('#before input, input#before'))`), [true, false], 'it is offered, and on'); assert.ok(files > 0);
+  // The film as it is handed over: its first frame is the paper, a later one is not.
+  await t.js(`{ const make = URL.createObjectURL; URL.createObjectURL = (b) => { if (/video/.test(b.type)) window.saved = b; return make.call(URL, b); }; }`); await t.click('#saveFilm');
+  assert.ok((await t.until('!!window.saved', 120000)) >= 0, 'the film was made');
+  const [first, later] = await t.js(`(async () => { const v = Object.assign(document.createElement('video'), { muted: true, src: URL.createObjectURL(saved) }), c = Object.assign(document.createElement('canvas'), { width: 9, height: 9 }), g = c.getContext('2d', { willReadFrequently: true }), at = (s) => new Promise((r) => { v.onseeked = () => { g.drawImage(v, 0, 0, 9, 9); r([...g.getImageData(4, 4, 1, 1).data].slice(0, 3)); }; v.currentTime = s; }); await new Promise((r) => { v.onloadeddata = r; }); return [await at(0.5), await at(3.5)]; })()`);
+  assert.ok(Math.min(...first) > 190, `paper first: ${first}`); assert.ok(Math.max(...later) < 120, `then the set, which is not drawn in this test: ${later}`);
+  await t.js(`Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s) => { window.copied = s; } } })`); await t.click('#copyLink'); await wait(100); assert.ok((await t.js('window.copied')).length < 1500, 'the link holds the lines only');
+  assert.deepEqual(t.logs, []); await t.close();
+});
+
+test('on a phone a sheet with nothing on it says so and leaves the table as it was, and Undo brings back what a photo replaced', { skip, timeout: 180000 }, async () => {
+  const t = await page(390, 760, { mobile: true }); await t.js(`document.querySelector('#clear').click()`); await t.touch(circle(150, 460, 70)); assert.ok((await t.until(`draw.beings.length === 1 && !draw.beings[0].script`, 60000)) >= 0);
+  const was = await t.js(colors); await t.js(pick(false)); assert.ok((await t.until(`/No drawing found/.test(${note})`, 60000)) >= 0); assert.equal(await t.js(colors), was);
+  await t.js(pick(true)); assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0); assert.equal(await t.js(colors), 'leaf');
+  assert.ok(await t.js('document.documentElement.scrollWidth <= innerWidth'), 'nothing sticks out of the page');
+  for (let i = 0; i < 9 && await t.js(colors) !== was; i++) await t.js(`document.querySelector('#undo').click()`); assert.equal(await t.js(colors), was); assert.deepEqual(t.logs, []); await t.close();
+});

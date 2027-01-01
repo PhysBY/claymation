@@ -22,7 +22,7 @@ export async function studio(scene, { width, height, label, safe }) {
     canvas, stage, still, pause,
     play() { pause(); let f = 0; const n = Math.round(stage.meta.seconds * stage.meta.fps); timer = setInterval(() => { if (!document.hidden) stage.shoot((f++ % n) / stage.meta.fps); }, 1000 / stage.meta.fps); },
     picture: () => { still(); return new Promise((r, no) => canvas.toBlob((b) => (b ? r(b) : no(new Error('The picture did not come out. Try again.'))), 'image/png')); },
-    film: (onProgress) => film(canvas, stage, onProgress, safe),
+    film: (photo, onProgress) => film(canvas, stage, onProgress, safe, photo),
     done() { pause(); stage.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
 }
@@ -51,14 +51,23 @@ function credit(pen, width, height, safe) {
   pen.beginPath(); pen.roundRect(width - w - 56 * k, height - 70 * k, w + 32 * k, 46 * k, 8 * k); pen.fill(); pen.fillStyle = '#fbf5ea'; pen.fillText(t, width - 40 * k, height - 38 * k);
 }
 
+// The drawing as it was on paper, before the clay: a print that lies there a moment and is then pulled away, on twos.
+const LEAD = 20, PULL = 6;                          // poses, at 12 a second
+function printOn(pen, photo, width, height, i, hold) {
+  const go = Math.max(0, i - (LEAD - PULL) * hold + 1) / (PULL * hold), k = Math.min(width * 0.84 / photo.width, height * 0.8 / photo.height), w = photo.width * k, h = photo.height * k, rim = Math.min(w, h) * 0.035;
+  pen.save(); if (go <= 0) { pen.fillStyle = '#f3ecdf'; pen.fillRect(0, 0, width, height); } pen.translate(width / 2, height / 2 - go ** 2 * height * 1.1); pen.rotate(-0.025 - go * 0.12);
+  pen.shadowColor = '#2b242277'; pen.shadowBlur = width * 0.03; pen.shadowOffsetY = width * 0.01; pen.fillStyle = '#fffdf8'; pen.fillRect(-w / 2 - rim, -h / 2 - rim, w + rim * 2, h + rim * 2); pen.shadowColor = 'transparent'; pen.drawImage(photo, -w / 2, -h / 2, w, h); pen.restore();
+}
+
 // Short loops are shot more than once, so that nobody is handed a three second film.
-async function film(shown, stage, onProgress, safe) {
+async function film(shown, stage, onProgress, safe, photo) {
   const canvas = document.createElement('canvas'), pen = canvas.getContext('2d'), { width, height } = shown; canvas.width = width; canvas.height = height;
   const LAPS = Math.max(1, Math.round(8 / stage.meta.seconds));
-  const poses = Math.round(stage.meta.seconds * stage.meta.fps), hold = FPS / stage.meta.fps, total = LAPS * poses, seconds = total / stage.meta.fps, steps = [], up = [];
+  const poses = Math.round(stage.meta.seconds * stage.meta.fps), hold = FPS / stage.meta.fps, lead = photo ? Math.round(LEAD * stage.meta.fps / 12) : 0, total = lead + LAPS * poses, seconds = total / stage.meta.fps, steps = [], up = [];
   const world = (o) => { let y = 0; for (; o; o = o.parent) y += o.position.y * (o.parent?.scale.y ?? 1); return y; };
   const shootAt = (i) => {
-    stage.shoot((i % poses) / stage.meta.fps); pen.drawImage(shown, 0, 0); if (i >= total - 24) credit(pen, width, height, safe);
+    if (i < lead) { if (!i) stage.shoot(0); pen.drawImage(shown, 0, 0); return printOn(pen, photo, width, height, i, lead / LEAD); }
+    stage.shoot(((i - lead) % poses) / stage.meta.fps); pen.drawImage(shown, 0, 0); if (i >= total - 24) credit(pen, width, height, safe);
     (stage.live.cast ?? []).forEach((c, k) => { const y = c.d.group.visible ? world(c.d.group) : 0, was = up[k] ?? [y, y]; if (y < was[1] - 0.06 && y <= was[0] + 0.03) { steps.push([i / stage.meta.fps, Math.min(1, 0.45 + (was[1] - y))]); up[k] = [y, y]; } else up[k] = [Math.min(was[0], y), Math.max(was[1], y)]; });
   };
   await document.fonts?.load('900 100px Archivo').catch(() => {});

@@ -12,9 +12,9 @@ const repo = `https://github.com/${owner}/${name}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const PAGES = [
-  { file: 'index.html', url: '', image: 'gallery/social-preview.jpg', badge: false,
+  { file: 'index.html', url: '', image: 'gallery/paper-card.jpg', badge: false,
     title: 'claymation: draw something and it comes alive in clay',
-    desc: 'Draw on the page and your drawing stands up in clay. Made with claymation, a free clay kit for three.js that your coding agent can film with.' },
+    desc: 'Draw on the page, or take a photo of a drawing on paper, and it stands up in clay. Made with claymation, a free clay kit for three.js that your coding agent can film with.' },
   { file: 'games/pad-hop/index.html', url: 'games/pad-hop/', image: 'gallery/pad-hop-card.jpg', badge: true,
     title: 'Pad Hop: a clay game you can play in your browser',
     desc: 'Hop a clay frog across a drifting lily pond. Made with claymation, an open-source three.js skill for coding agents.' },

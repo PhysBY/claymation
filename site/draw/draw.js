@@ -78,7 +78,12 @@ function grain(name) {
 }
 // Lines wait here, { points, color, upTo, fill }, until the clay has taken their place.
 const inked = new Set();
-function paint() { pen.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight); for (const l of inked) crayonLine(l); }
+let print = null;                                   // a photo on the paper, while it is being read: { image, rect, alpha }
+function layPrint({ image, rect: [x0, y0, x1, y1], alpha }) {
+  const [a, b] = toScreen(x0, y1), [c, d] = toScreen(x1, y0), rim = (c - a) * 0.025; pen.save(); pen.globalAlpha = alpha;
+  pen.shadowColor = '#2b242266'; pen.shadowBlur = 16; pen.shadowOffsetY = 5; pen.fillStyle = '#fffdf8'; pen.fillRect(a - rim, b - rim, c - a + rim * 2, d - b + rim * 2); pen.shadowColor = 'transparent'; pen.drawImage(image, a, b, c - a, d - b); pen.restore();
+}
+function paint() { pen.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight); if (print) layPrint(print); for (const l of inked) crayonLine(l); }
 function crayonLine({ points, color: name, upTo = points.length, fill = 0, width = 1 }) {
   if (points.length < 2) return;
   pen.strokeStyle = pen.fillStyle = grain(name); pen.lineWidth = unit() * crayonWidth(width); pen.lineCap = pen.lineJoin = 'round'; pen.beginPath();
@@ -508,8 +513,36 @@ const box = stickerBox({
   finish() { busyDrawing(); if (sheet.length) rise(); sculptOn(); }, settle(b, piece, from) { b.script = settle(b, piece, from); },
 });
 
+// A photo of a drawing on paper (photo.js, which arrives when somebody has one). It gets a clean sheet: Undo brings back who was there.
+const picker = $('#photoFile'); let photographer = null, lastPrint = null;
+const ofPhoto = () => (lastPrint && beings.some((b) => lastPrint.who.has(b)) ? lastPrint.image : null);
+const fromPhoto = async (file) => {
+  if (!file) return; begin(); if (open) return;
+  photographer ??= import('./photo.js').then((m) => m.photos({
+    note, half: () => min(half() * (canvas.clientWidth < canvas.clientHeight ? 0.84 : 1), 1.75), calm: () => calm.matches, lay(p) { print = p; table.classList.toggle('reading', Boolean(p)); paint(); },
+    async ready([, , x1, y1]) {
+      $('#sketch')?.remove(); for (const b of beings.filter((q) => q.guest)) leave(b); if (beings.length || sheet.length) $('#clear').click(); box.let(); const need = max(3.3, y1 / 0.68, tall * x1 / half()); if (Math.abs(need - tall) > 0.05) { tall = need; view(kit, stage.camera, canvas.clientWidth / canvas.clientHeight, tall); layPalette(); } refresh();
+    },
+    raise(all, p) {
+      const who = new Set(); lastPrint = { image: p.image, who };
+      for (const lines of all) {
+        const [x0, y0, x1] = spanOf(lines[0].points), o = [(x0 + x1) / 2, y0], seed = anySeed(), ops = lines.map((l, i) => asDrawn(simplify(i ? l.points.map(([x, y]) => [x - o[0], y - o[1]]) : l.points), l.color, l.width));
+        rising.push({ lines: [], ops, d: kit.doodle([], { seed, gpu: true }), i: 0, done() { const b = birth(ops, { seed, lines: [], made: this.d }); who.add(b); stand(b, null); } });
+      }
+      if (calm.matches) sculptOn();
+    },
+  }));
+  (await photographer.catch(() => { photographer = null; note('That did not load. Try again.'); }))?.take(file);
+};
+if (picker) {
+  for (const b of document.querySelectorAll('[data-photo]')) b.onclick = () => picker.click(); picker.onchange = () => { fromPhoto(picker.files[0]); picker.value = ''; };
+  const pictureIn = (list) => [...(list ?? [])].find((f) => f.type.startsWith('image/'));
+  addEventListener('paste', (e) => { const f = pictureIn(e.clipboardData?.files); if (f) { e.preventDefault(); fromPhoto(f); } });
+  table.addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); }); table.addEventListener('drop', (e) => { const f = pictureIn(e.dataTransfer?.files); if (f) { e.preventDefault(); fromPhoto(f); } });
+}
+
 // for scripts/draw-reel.mjs and the console
-window.draw = { stage, box, beings, kit, birth, drawn, recipe, where: (b, [x, y]) => toScreen(x + b.d.origin[0], y - b.d.foot), get hand() { return hand; }, get sheet() { return sheet; } };
+window.draw = { stage, fromPhoto, box, beings, kit, birth, drawn, recipe, where: (b, [x, y]) => toScreen(x + b.d.origin[0], y - b.d.foot), get hand() { return hand; }, get sheet() { return sheet; } };
 
 // ---- a drawing that makes itself, line by line: the first thing on the page, and "Draw one for me"
 let next = Math.floor(Math.random() * SKETCHES.length), drawingOne = false;
@@ -540,7 +573,7 @@ const cat = () => { const wide = canvas.clientWidth > canvas.clientHeight, x = w
 size(); choose(color, true);
 const [drawnBy, place, words] = location.hash.slice(1).split('.'), shared = decode(drawnBy), given = shared && place && { place, words: decodeURIComponent(words ?? '') };
 if (shared) { shared.forEach((w) => birth(w.ops, { seed: w.seed, quick: true })); fit(); begin(); store(); for (const b of beings) b.life.play('wave'); if (storeGet('mine') !== location.hash) note('Somebody made this for you. Draw one back.'); }
-else Promise.race([$('#sketch path').getAnimations?.()[0]?.finished, new Promise((r) => setTimeout(r, 1600))]).then(() => { if ($('#sketch') && !recipe().some((w) => w.seed === 46)) { birth([{ stroke: simplify(cat(), 0.004), color: 'tomato' }], { seed: 46 }).guest = true; $('#keep').disabled = false; if (!chosen) choose('sky', true); } });
+else Promise.race([$('#sketch path').getAnimations?.()[0]?.finished.catch(() => {}), new Promise((r) => setTimeout(r, 1600))]).then(() => { if ($('#sketch') && !recipe().some((w) => w.seed === 46)) { birth([{ stroke: simplify(cat(), 0.004), color: 'tomato' }], { seed: 46 }).guest = true; $('#keep').disabled = false; if (!chosen) choose('sky', true); } });
 layPalette(); doc.classList.add('live'); storeDel('again'); tell(); if (calm.matches) { for (const b of beings) b.life.step(); refresh(); }
 addEventListener('hashchange', () => { sculptOn(); const w = decode(location.hash.slice(1).split('.')[0]); if (w) { [...beings].forEach(leave); w.forEach((q) => birth(q.ops, { seed: q.seed, quick: true })); refresh(); } });
 
@@ -549,4 +582,4 @@ canvas.addEventListener('webglcontextlost', () => setTimeout(() => { if (stage.r
 let seen = true, open = false;
 const run = () => (seen && !open && !held ? stage.play() : stage.pause());
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(table); run();
-import('./keep.js').then((m) => { keeper = m.keep({ finish() { rise(); sculptOn(); }, recipe: () => { const mine = beings.filter((b) => !b.guest); return (mine.length ? cast(mine) : beings).map(({ seed, ops }) => ({ seed, ops })); }, encode, sceneCode, kit, given, still() { stage.redraw(); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = canvas.width; c.height = canvas.height; g.drawImage(canvas, 0, 0); g.drawImage(ink, 0, 0, c.width, c.height); return c; }, focus() { const mine = beings.filter((b) => !b.guest), all = mine.length ? mine : beings; if (!all.length) return null; const xs = all.flatMap(extent), [x, y] = toScreen((min(...xs) + max(...xs)) / 2, all.reduce((s, b) => s + b.d.origin[1] + b.d.foot + b.d.height / 2, 0) / all.length); return [x / canvas.clientWidth, y / canvas.clientHeight]; }, setOpen(v) { open = v; run(); } }); keeper.drawnOn(); });
+import('./keep.js').then((m) => { keeper = m.keep({ finish() { rise(); sculptOn(); }, recipe: () => { const mine = beings.filter((b) => !b.guest); return (mine.length ? cast(mine) : beings).map(({ seed, ops }) => ({ seed, ops })); }, encode, sceneCode, kit, given, photo: ofPhoto, still() { stage.redraw(); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = canvas.width; c.height = canvas.height; g.drawImage(canvas, 0, 0); g.drawImage(ink, 0, 0, c.width, c.height); return c; }, focus() { const mine = beings.filter((b) => !b.guest), all = mine.length ? mine : beings; if (!all.length) return null; const xs = all.flatMap(extent), [x, y] = toScreen((min(...xs) + max(...xs)) / 2, all.reduce((s, b) => s + b.d.origin[1] + b.d.foot + b.d.height / 2, 0) / all.length); return [x / canvas.clientWidth, y / canvas.clientHeight]; }, setOpen(v) { open = v; run(); } }); keeper.drawnOn(); });
