@@ -57,7 +57,7 @@ const length = (p) => p.reduce((s, [x, y], i) => s + (i ? Math.hypot(x - p[i - 1
 
 // Do one thing to a creature. Strokes after the first, limbs and marks are in the creature's own space.
 export function perform(d, op) {
-  if (op.stroke) return d.add({ points: op.stroke, color: colorOf(op.color), width: op.width, local: d.pieces.length > 0 });
+  if (op.stroke) return d.add({ points: op.stroke, color: colorOf(op.color), width: op.width, paint: op.paint, local: d.pieces.length > 0 });
   if (op.limb) return d.pull(op.limb, true);
   if (op.face) return d.faceAt(...op.face);
   if (op.sticker) return d.stick({ ...op, color: colorOf(op.color) });

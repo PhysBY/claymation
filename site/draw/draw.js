@@ -491,7 +491,7 @@ soundButton.onclick = () => { setSound(!soundOn()); nameSound(); }; nameSound();
 
 const recipe = () => beings.map(({ seed, ops }) => ({ seed, ops }));
 let keeper = null;                                   // keep.js, once it is here
-const store = () => { const who = recipe(); keeper?.drawnOn(); history.length = min(history.length, 200); window.history.replaceState(null, '', who.length ? '#' + encode(who) : location.pathname + location.search); storeSet('mine', location.hash); $('#keep').disabled = !who.length; $('#clear').disabled = !who.length; $('#undo').disabled = !history.length; if (facer) { facer.hidden = !wearers().length; if (facer.hidden && choosing) chooseFace(false); } tell(); };
+const store = () => { const who = recipe(); keeper?.drawnOn(); history.length = min(history.length, 200); window.history.replaceState(null, '', who.length ? '#' + encode(who) : location.pathname + location.search); storeSet('mine', location.hash); $('#keep').disabled = !who.length; $('#clear').disabled = !who.length; $('#undo').disabled = !history.length; if (swap && !ofPhoto()) swap.hidden = true; if (facer) { facer.hidden = !wearers().length; if (facer.hidden && choosing) chooseFace(false); } tell(); };
 const HINTS = ['Your turn. Draw anything.', 'Pull its head. Poke its tummy.', 'Give it legs, or draw it a friend.', ''];
 let noting = 0; const note = (t) => { clearTimeout(noting); $('#hint').textContent = t; say(t); noting = setTimeout(() => { noting = 0; tell(); }, 6000); };
 // Who leads the film: the last one drawn, unless it is a small thing beside somebody big. A link keeps the order it was sent with.
@@ -514,7 +514,7 @@ const box = stickerBox({
 });
 
 // A photo of a drawing on paper (photo.js, which arrives when somebody has one). It gets a clean sheet: Undo brings back who was there.
-const picker = $('#photoFile'); let photographer = null, lastPrint = null;
+const picker = $('#photoFile'), swap = $('#swap'); let photographer = null, lastPrint = null;
 const ofPhoto = () => (lastPrint && beings.some((b) => lastPrint.who.has(b)) ? lastPrint.image : null);
 const fromPhoto = async (file) => {
   if (!file) return; begin(); if (open) return;
@@ -523,18 +523,18 @@ const fromPhoto = async (file) => {
     async ready([, , x1, y1]) {
       $('#sketch')?.remove(); for (const b of beings.filter((q) => q.guest)) leave(b); if (beings.length || sheet.length) $('#clear').click(); box.let(); const need = max(3.3, y1 / 0.68, tall * x1 / half()); if (Math.abs(need - tall) > 0.05) { tall = need; view(kit, stage.camera, canvas.clientWidth / canvas.clientHeight, tall); layPalette(); } refresh();
     },
+    clay: { pack: kit.packPaint, colors: COLORS, line: (p) => simplify(p, 0.004) },
     raise(all, p) {
       const who = new Set(); lastPrint = { image: p.image, who };
-      for (const lines of all) {
-        const [x0, y0, x1] = spanOf(lines[0].points), o = [(x0 + x1) / 2, y0], seed = anySeed(), ops = lines.map((l, i) => asDrawn(simplify(i ? l.points.map(([x, y]) => [x - o[0], y - o[1]]) : l.points), l.color, l.width));
-        rising.push({ lines: [], ops, d: kit.doodle([], { seed, gpu: true }), i: 0, done() { const b = birth(ops, { seed, lines: [], made: this.d }); who.add(b); stand(b, null); } });
-      }
+      for (const { seed, ops } of all) rising.push({ lines: [], ops, d: kit.doodle([], { seed, gpu: true }), i: 0, done() { const b = birth(ops, { seed, lines: [], made: this.d }); who.add(b); stand(b, null); } });
       if (calm.matches) sculptOn();
     },
+    ways(how) { swap.dataset.how = how === 'whole' ? 'figure' : 'whole'; swap.textContent = how === 'whole' ? 'Only the figure' : 'The whole picture'; swap.hidden = false; },
   }));
   (await photographer.catch(() => { photographer = null; note('That did not load. Try again.'); }))?.take(file);
 };
 if (picker) {
+  swap.onclick = async () => { swap.hidden = true; (await photographer)?.again(swap.dataset.how); };
   for (const b of document.querySelectorAll('[data-photo]')) b.onclick = () => picker.click(); picker.onchange = () => { fromPhoto(picker.files[0]); picker.value = ''; };
   const pictureIn = (list) => [...(list ?? [])].find((f) => f.type.startsWith('image/'));
   addEventListener('paste', (e) => { const f = pictureIn(e.clipboardData?.files); if (f) { e.preventDefault(); fromPhoto(f); } });

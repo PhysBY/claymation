@@ -9,6 +9,11 @@ export type Letter = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' |
 /** Where a ready-made piece goes, in the creature's own space. size is how wide it is, turn is in radians. */
 export interface StickerPlace { at: Point; size: number; turn?: number; color?: number }
 export interface Stuck extends StickerPlace { sticker: StickerName; /** How far it has settled, 1 when it has. */ pop: number; [key: string]: unknown }
+/** A sheet of up to 8 clays that lies over a shape, for a drawing that was coloured in. */
+export interface Paint { /** Places across and down. */ size: [number, number]; /** Where the sheet lies, x0, y0, x1, y1, from the middle of the shape's foot. */ rect: [number, number, number, number]; colors: number[]; /** See packPaint(). */ sheet: string; /** Eyes that were drawn, [x, y, radius]: they become eyes that look about. */ eyes?: [number, number, number][] }
+/** Which of a sheet's colors lies at every place, row by row from the top left, as a short string. */
+export declare function packPaint(labels: ArrayLike<number>, width: number): string;
+export declare function unpackPaint(sheet: string, width: number, height: number): Uint8Array;
 export interface DoodlePose {
   /** Height against its own: 0.7 is squashed, 1.2 stretched. The clay keeps its volume. */
   squash: number; bend: number; twist: number; lean: number; turn: number; x: number; y: number;
@@ -28,7 +33,7 @@ export interface Doodle {
   origin: Point | null; foot: number; height: number; width: number; left: number; right: number;
   legs: unknown[]; arms: number;
   /** Stick another drawn line on. local: the points are in the creature's own space. */
-  add(stroke: { points: Point[]; color?: number; local?: boolean; /** How thick a line is, 1 for an ordinary one. */ width?: number }): PieceOfDoodle;
+  add(stroke: { points: Point[]; color?: number; local?: boolean; /** How thick a line is, 1 for an ordinary one. */ width?: number; paint?: Paint }): PieceOfDoodle;
   /** Pull a limb out of the body along a path. done melts it in. */
   pull(path: Point[], done?: boolean): void;
   mark(m: FingerMark): FingerMark;

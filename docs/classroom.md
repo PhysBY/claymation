@@ -19,7 +19,7 @@ Open **<https://fournarin.github.io/claymation/>**. A red cat is there to start 
 4. **Pick a place.** Press **Keep it**, then choose **In a pond**, **On a hill**, **With words** (type a word) or **On paper**. Making the set can take half a minute on a phone.
 5. **Save the film.** Press **Save the film**. Some phones and tablets then ask for one more tap and open their sharing menu, where the button reads **Send the film**. **Save a picture** works too.
 
-**Already have drawings on paper?** Press **Bring a paper drawing to life**, or **Photo** at the bottom, take the picture from right above in good light, and the drawing gets up as clay. It works best when the outline is closed and nothing else is on the sheet. The photo stays on the device. The saved film begins with it, unless you untick **Begin with the photo**, so leave names off the paper if the film will be shared.
+**Already have drawings on paper?** Press **Bring a paper drawing to life**, or **Photo** at the bottom, take the picture from right above in good light, and the drawing gets up as clay in its own colours. **The whole picture** and **Only the figure** switch between the page as one slab and the creature by itself. Felt pens and crayons come out best. The photo stays on the device, but the link and the film show the drawing. The saved film begins with it, unless you untick **Begin with the photo**, so leave names off the paper if the film will be shared.
 
 No idea what to draw? **Draw one for me** (on a phone, **Draw one**) shows how one is made.
 
