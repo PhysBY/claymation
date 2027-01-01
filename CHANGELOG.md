@@ -8,7 +8,7 @@
 - What a crayon filled in becomes one even patch of clay, and a pair of big drawn eyes becomes a pair of big clay eyes.
 - The buttons under the paper have pictures, **Keep it** is now **Make a film**, and Undo after the first drawing brings the first page back.
 - The film window goes on answering while its film plays, on a slow machine too: it used to draw pictures faster than such a machine could make them.
-- On small phones the red button is no longer half hidden, and the four drawings to try are there as well.
+- On laptops the words on the first page no longer stand on the lumps of clay. On small phones the red button is no longer half hidden, and the four drawings to try are there as well.
 
 ### Added
 - `doodle().add()` and the drawings in `claymation/doodle` take `paint`: a sheet of up to 8 clays laid over a shape. `packPaint()` makes one short enough for a link.
