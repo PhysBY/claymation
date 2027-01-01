@@ -3,12 +3,16 @@
 ## 1.9.0 (2027-01-01)
 
 ### Added
-- A shared film opens in Bengali. By AyushX1602 (#364).
+- A shared film opens in Bengali, by AyushX1602 (#364), and in Ukrainian (#365).
+- Two more prompts to copy in `docs/prompts.md`: pearly bubbles with nothing behind them, and a paper boat for a 4:5 post. By yadaklinus (#341), with a new boat (#365).
+- The README in Thai (#365).
 
 ### Fixed
+- `SKILL.md` names every scene that ships, so an agent hears about the giraffe and seven others too (#365).
 - The stage viewer leaves out a `?t=` or `?fps=` that makes no sense, such as `?fps=abc` or `?fps=0`, and plays the scene the way it was written. It used to stop without a word. `?t=0` still holds the first frame. By Sinchu-xD (#360).
 
 ### On the site
+- The playground buttons are big enough for a thumb on a phone, and the full screen button says when it is on. By qwist1233-cpu (#328), with the full screen button kept beside the clock (#365).
 - Every gallery and showcase picture was made again with the softer shadows from 1.8.1 (#361).
 
 ### Tests
