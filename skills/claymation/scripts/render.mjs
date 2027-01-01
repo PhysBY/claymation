@@ -1036,7 +1036,9 @@ if (still != null) {
   // soft clay gradients that a 256-colour GIF bands, at a fraction of the size: prefer it where it is shown.
   // The fps filter only repeats (or drops) whole frames, so a held pose stays one crisp picture. Not minterpolate or
   // framerate, which would draw in-betweens and lose the stop-motion.
-  if (wantMp4) startEncoder(`mp4 ${out}.mp4`, `${out}.mp4`, ['-vf', `fps=${mp4Fps}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-movflags', '+faststart', `${out}.mp4`]);
+  // H.264 takes even sizes only, so an odd one (1200x675) loses its last row or column.
+  const even = W % 2 || H % 2 ? ',crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0' : '';
+  if (wantMp4) startEncoder(`mp4 ${out}.mp4`, `${out}.mp4`, ['-vf', `fps=${mp4Fps}${even}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-movflags', '+faststart', `${out}.mp4`]);
   if (wantWebp) {
     const scale = `scale=${small}:-2:flags=lanczos`;
     const vf = clear ? (small === W ? 'null' : `premultiply=inplace=1,${scale},unpremultiply=inplace=1`) : scale;
