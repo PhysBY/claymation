@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>ブラウザで自分の絵を動かす</b></a><br>インストール不要で、何もアップロードされません。スマホでも動くので、子どもに渡して遊べます。粘土の目、帽子、ひげを付けたり、粘土の池や浮き島、好きな言葉の横に置いたりして、映像を保存するかリンクで送れます。できたものは<a href="https://github.com/fournarin/claymation/discussions/32">ぜひ見せてください</a>。変な形でも大歓迎です。</p>
 
+## 紙の絵を動かす
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="紙に描かれた本物の絵4枚と、それぞれが粘土になった姿"></a></p>
+
+紙に描いた絵を写真に撮ると、その絵の色と線のまま粘土になって起き上がります。写真はブラウザの中で読み取られ、どこにも送られません。AI が見ることもありません。絵から始まる映像として保存できます。<a href="https://fournarin.github.io/claymation/">冷蔵庫に貼ってある絵で試す</a>か、ページにある4枚の見本を使ってください。
+
+絵の出典： <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## これは何？
 
 claymation は three.js 用の粘土キットで、コーディングエージェントに使い方を教えるスキルも入っています。場面を説明すると、エージェントが形を作り、照明を当て、1秒12ポーズで動かして、動画に書き出します。形はすべてコードで作るので、モデルのダウンロードも動画生成 AI も使いません。ループ演出、ページのメイン画像、あいさつカード、タイトル文字、小さなゲームに向いています。

@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### On the site
+- A drawing on paper gets up as clay. **Bring a paper drawing to life** takes a photo or opens one, and so does pasting a picture or dropping one on the page. It keeps its own colours and lines: a creature drawn alone is cut out whole, and a page full of things gets up as one slab, with a button to switch. It is read in the browser and never sent anywhere. A link holds the clay, not the photo. The film can begin with the photo.
+- Four drawings to try it with, for whoever has none at hand. The creature jumps out of the paper, and the paper stays beside it.
+- A round arrow beside the paper turns a drawing that was photographed from the side.
+- What a crayon filled in becomes one even patch of clay, and a pair of big drawn eyes becomes a pair of big clay eyes.
+- Teeth, petals and whatever else was left white on purpose stay white, a drawing that runs off the edge of the photo keeps its shape, and the corner of a table in the photo stays out of the clay. A photo is read about twice as fast, and a small one as well as a large one.
+- The buttons under the paper have pictures, **Keep it** is now **Make a film**, and Undo after the first drawing brings the first page back.
+- The film window goes on answering while its film plays, on a slow machine too: it used to draw pictures faster than such a machine could make them.
+- The link to star the repo is a button in the film window, right where the film is saved.
+- On laptops the words on the first page no longer stand on the lumps of clay. On small phones the red button is no longer half hidden, and the four drawings to try are there as well.
+
+### Added
+- `doodle().add()` and the drawings in `claymation/doodle` take `paint`: a sheet of up to 8 clays laid over a shape. `packPaint()` makes one short enough for a link.
+
+### Tests
+- The photo reader is checked against light from one side, a dim room, a hand's shadow, ruled paper, a table round the sheet, sheets with nothing on them, a table's corner behind a hand, and white left inside what was coloured in.
+
 ## 1.9.0 (2027-01-01)
 
 ### Added

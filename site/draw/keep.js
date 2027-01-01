@@ -8,7 +8,7 @@ const SETS = { pond: 'lily-pond', hill: 'balloon-hill', hello: 'clay-letters' };
 const THREAD = 'https://github.com/fournarin/claymation/discussions/32';      // where people post what they drew
 const SCENES = { pond: 'on a lily pad in the rain', hill: 'on a floating island with a cottage and a balloon', hello: 'on a craft table in front of big clay letters', paper: 'on a sheet of paper on a desk, next to the crayons' };
 
-export function keep({ finish, recipe, encode, sceneCode, kit, given, still, focus, setOpen }) {
+export function keep({ finish, recipe, encode, sceneCode, kit, given, photo, still, focus, setOpen }) {
   const shelf = $('#shelf'), note = $('#note'), screen = $('#screen'), filmButton = $('#saveFilm'), pictureButton = $('#savePicture'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const heading = $('#shelfName'), READY = heading.textContent, making = $('#making'), makingSay = $('#makingSay'), makingCount = $('#makingCount'), makingSlow = $('#makingSlow'), retry = $('#retry'), filmState = $('#filmState');
   const save = (blob, file) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); };
@@ -26,7 +26,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
   const sorry = (e) => { if (!/^(Type|Syntax|Reference)Error$/.test(e.name)) return e.message; console.error(e); return tr('again', 'That did not work. Reload the page: your drawing will still be here.'); };
   const films = {};                                                         // the films shot of this drawing, by place and shape
   let who = [], place = 'pond', shape = 'square', asked = false, set = null, turn = 0, busy = false, lost = 0, building = false, pending = null, slow = 0;
-  const cut = () => `${place} ${shape}`;
+  const before = $('#before'), opening = () => (before && !before.hidden && before.querySelector('input').checked ? photo?.() : null), cut = () => `${place} ${shape}${opening() ? ' photo' : ''}`;
   const word = () => {
     const f = films[cut()], later = tr('later', 'Saves when it is ready');
     filmButton.textContent = pending === 'film' ? later : f && sharable(f.blob, `x.${f.ext}`) ? tr('send', 'Send the film') : tr('film', 'Save the film');
@@ -91,7 +91,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
   }
 
   // The last one drawn has the lead until somebody says otherwise. A green one starts on the table: in the pond it would be one more leaf.
-  const startOf = (who) => (who[0].ops[0].color === 'leaf' ? 'hello' : 'pond');
+  const startOf = (who) => (who[0].ops[0].paint && !who[0].ops[0].paint.eyes?.length ? 'hill' : who[0].ops[0].color === 'leaf' ? 'hello' : 'pond');
   const lead = () => { $('#recast').hidden = who.length < 2 || place === 'paper'; $('#spell').hidden = place !== 'hello'; if (place !== 'hello') $('#lost').textContent = ''; };
   const stand = (p) => { place = p; document.querySelector(`[name=place][value=${p}]`).checked = true; };
   $('#recast').onclick = () => { who = [...who.slice(1), who[0]]; for (const k of Object.keys(films)) delete films[k]; $('#code').textContent = sceneCode(who); build(); };
@@ -105,12 +105,12 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
   // Whoever posts a tall one wants to know what it sounds like: somebody's feet at most.
   const heard = (f) => (shape !== 'tall' || isGift() ? '' : f.sound ? ' You hear its steps and no music: add a song where you post it.' : ' It has no sound: add a song where you post it.');
   const fileName = () => `my-clay-${place === 'hello' ? words().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'words' : place}${shape === 'tall' ? '-vertical' : ''}`;
-  let typing = 0; $('#word').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { for (const s of Object.keys(SHAPES)) delete films[`hello ${s}`]; build(); }, 700); };
+  let typing = 0; $('#word').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { for (const s of Object.keys(SHAPES)) { delete films[`hello ${s}`]; delete films[`hello ${s} photo`]; }; build(); }, 700); };
   $('#word').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } };
 
   let key = '';
   const show = () => {
-    finish(); who = recipe(); if (!who.length) return; if (key !== encode(who)) { key = encode(who); for (const k of Object.keys(films)) delete films[k]; }
+    finish(); who = recipe(); if (!who.length) return; if (before) before.hidden = isGift() || !photo?.(); if (key !== encode(who)) { key = encode(who); for (const k of Object.keys(films)) delete films[k]; }
     setOpen(true); $('#code').textContent = sceneCode(who); shelf.showModal(); $('#shelfName').focus(); if (!asked) stand(startOf(who)); lead(); build();
   };
   $('#keep').onclick = show;
@@ -124,6 +124,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
     const [title, back] = [$('#shelfName'), $('#close')].map((el) => { const was = el.textContent; return (t) => { el.textContent = t ?? was; }; });
     title(window.gift?.[0]); heading.lang = document.querySelector('.say h1').lang; if (document.querySelector('.say')?.dir === 'rtl') shelf.dir = 'rtl'; back(tr('back', 'Draw one back')); shelf.addEventListener('close', () => { title(); heading.lang = ''; shelf.removeAttribute('dir'); back(); document.documentElement.classList.remove('gift'); word(); }, { once: true }); show();
   }
+  before?.addEventListener('change', word);
   for (const r of document.querySelectorAll('[name=shape]')) r.onchange = () => { shape = r.value; screen.classList.toggle('tall', shape === 'tall'); build(); };
   for (const r of document.querySelectorAll('[name=place]')) r.onchange = () => { place = r.value; asked = true; lead(); build(); };
   shelf.addEventListener('close', () => { turn++; clearTimeout(slow); pending = null; building = false; strike(); setOpen(false); if (!order || order.over) { worker?.terminate(); worker = null; } });
@@ -134,7 +135,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
     if (later('film') || busy || !set) return; const mine = turn, ready = films[cut()]; busy = true; filmButton.setAttribute('aria-disabled', 'true');
     try {
       set.pause(); say('');
-      const f = films[cut()] ??= await set.film((p) => { if (mine !== turn) throw new Error('stopped'); filmButton.style.setProperty('--done', `${p * 100}%`); filmButton.textContent = `${tr('shooting', 'Shooting')} ${Math.round(p * 100)}%`; });
+      const f = films[cut()] ??= await set.film(opening(), (p) => { if (mine !== turn) throw new Error('stopped'); filmButton.style.setProperty('--done', `${p * 100}%`); filmButton.textContent = `${tr('shooting', 'Shooting')} ${Math.round(p * 100)}%`; });
       say(!ready && sharable(f.blob, `x.${f.ext}`) ? tr('tap', 'It is ready. One more tap sends it.') : await handOver(f.blob, `${fileName()}.${f.ext}`) + heard(f), ' People put theirs in ', '.');   // the share sheet needs a fresh tap
     } catch (e) { if (mine === turn) say(sorry(e)); } finally { filmButton.style.setProperty('--done', '0%'); filmButton.removeAttribute('aria-disabled'); if (mine === turn) { busy = false; word(); if (!calm.matches) set?.play(); } }
   };

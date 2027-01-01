@@ -20,5 +20,8 @@ const vary = (v) => v * (0.88 + Math.random() * 0.24);
 export const thup = (level = 1) => burst({ from: 900, to: 140, time: 0.13, tone: vary(150), gain: 0.32 * level });
 export const plop = () => burst({ from: 300, to: 1700, time: 0.09, tone: vary(330), gain: 0.16 });
 
+// Something good came out: three plops, each higher than the one before.
+export const tada = () => [[196, 0], [262, 110], [392, 230]].forEach(([tone, at]) => setTimeout(() => burst({ from: 260, to: 1900, time: 0.17, tone, gain: 0.17 }), at));
+
 // clay being stretched: a short rising rub
 export const squeak = () => burst({ from: 500, to: 1300, time: 0.16, tone: vary(240), gain: 0.12 });

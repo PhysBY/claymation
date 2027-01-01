@@ -2,7 +2,7 @@
 
 <p align="center"><a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt-BR.md">Português</a> · <a href="docs/readme/README.th.md">ไทย</a></p>
 
-<p align="center"><b>A clay kit for three.js and your coding agent.</b><br>Draw something and it comes alive. Describe a scene and it becomes a film.</p>
+<p align="center"><b>A clay kit for three.js and your coding agent.</b><br>Draw something and it comes alive, on the screen or on paper. Describe a scene and it becomes a film.</p>
 
 <p align="center">Building <a href="https://github.com/fournarin/claymation/discussions/305"><b>v2.0</b> (9:16 vertical claymation clips)</a>: see <a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">good first issues</a> to jump in.</p>
 
@@ -13,6 +13,16 @@
 <p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/draw.webp" width="960" alt="A red clay cat stands on paper. A finger draws a blue circle beside it, which swells into clay and opens its eyes, then gets two legs and two arms pulled out of it. The pair turn up in a clay pond, on a floating island and beside HAPPY NEW YEAR in clay letters"></a></p>
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Draw your own in the browser</b></a><br>Nothing to install, nothing uploaded, and it works on a phone, so hand it to a child. Stick on clay eyes, a hat or a moustache, put your creature in a clay pond, on a floating island or beside your own words, and keep the film or send it as a link. Then <a href="https://github.com/fournarin/claymation/discussions/32">show us what came out</a>, the ugly ones too. With a class or children at home, there is a <a href="docs/classroom.md">one page activity</a>. On an iPad the page fits both ways round, but a real one is <a href="docs/classroom.md#on-an-ipad">still to be tried</a>.</p>
+
+## Bring a paper drawing to life
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="gallery/paper.webp" width="960" alt="Four real drawings on paper, one after another, each beside what it became in clay: a blue monster with big teeth on a floating island, a brown cat hopping across a pond, a green creature waving in front of the word hello, and a girl beside a scribbled tree as one thick slab of clay"></a></p>
+
+Take a photo of a drawing, or choose one you have, and it gets up as clay in its own colours, with its own lines pressed in. A creature drawn alone is cut out and comes alive. A page with a house, a sun and the family on it gets up as one thick slab. A button switches between the two, and a round arrow turns a photo taken from the side. **Make a film** saves a film that starts with the drawing and pulls the paper away.
+
+[Try it with one from your fridge](https://fournarin.github.io/claymation/), or with one of the four on the page. The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a couple of hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes.
+
+We tried it on hundreds of real drawings and fixed what broke most. Of the last 100, which it had never seen, about 80 came out well. Very pale crayon on ruled paper in shadow, grey filling and many small things on one page still go wrong, so good light and a photo from right above help. The four drawings here are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
 
 ## Look what people made
 

@@ -19,7 +19,7 @@ async function page() {
   if (!browser) { execFileSync(process.execPath, [path.join(import.meta.dirname, '../site/build.mjs'), site]); srv = await serve(site); browser = await launch({ chrome }); }
   const t = await browser.open(); await t.size(1280, 800); await t.send('Browser.setDownloadBehavior', { behavior: 'deny' }).catch(() => {});
   await t.go(`http://127.0.0.1:${srv.address().port}/`, { init: undrawn }); assert.ok((await t.until(`!!document.querySelector('.live')`, 30000)) >= 0, 'the clay came up');
-  await t.stroke(circle(380, 440, 90)); await wait(300); return t;
+  await t.stroke(circle(380, 440, 90)); assert.ok((await t.until(`!document.querySelector('#keep').disabled`, 30000)) >= 0, 'there is something to keep'); return t;      // a slow machine takes its time over the clay
 }
 
 test('the card says the film is being made, never that it is ready before it is, and then that it is', { skip, timeout: 180000 }, async () => {

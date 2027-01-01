@@ -1,11 +1,11 @@
 // Types for assets/scenes/doodle.js: drawings that swell into clay and come alive.
 import type * as THREE from 'three';
 import type { SceneModule, SceneMeta } from './claystage.js';
-import type { Doodle, Point, FingerMark, PieceOfDoodle, Stuck, StickerName } from './claydoodle.js';
+import type { Doodle, Point, FingerMark, Paint, PieceOfDoodle, Stuck, StickerName } from './claydoodle.js';
 
 export type ColorName = 'tomato' | 'mustard' | 'leaf' | 'sky' | 'plum' | 'pink' | 'bone' | 'liquorice';
 /** One thing done to a creature. The first stroke is its body; everything after it is in the creature's own space. */
-export type Op = { stroke: Point[]; color?: ColorName | number; /** How thick a line is, 1 for an ordinary one. */ width?: number } | { limb: Point[] } | { face: Point } | { mark: FingerMark } | { sticker: StickerName; at: Point; size: number; turn?: number; color?: ColorName | number };
+export type Op = { stroke: Point[]; color?: ColorName | number; /** How thick a line is, 1 for an ordinary one. */ width?: number; paint?: Paint } | { limb: Point[] } | { face: Point } | { mark: FingerMark } | { sticker: StickerName; at: Point; size: number; turn?: number; color?: ColorName | number };
 export declare const COLORS: Record<ColorName, number>;
 /** The ready-made pieces, in the order the page's links count them. */
 export declare const STICKER_NAMES: StickerName[];

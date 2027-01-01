@@ -8,6 +8,14 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>브라우저에서 직접 그려 보기</b></a><br>설치할 것도 업로드되는 것도 없고, 휴대폰에서도 돌아가니 아이에게 건네주세요. 점토 눈, 모자, 콧수염을 붙이고, 점토 연못이나 떠 있는 섬, 직접 쓴 글자 옆에 놓은 뒤 영상을 저장하거나 링크로 보낼 수 있어요. 만든 결과는 <a href="https://github.com/fournarin/claymation/discussions/32">꼭 보여 주세요</a>. 못생긴 것도 좋아요.</p>
 
+## 종이 그림에 생명을
+
+<p align="center"><a href="https://fournarin.github.io/claymation/"><img src="../../gallery/paper.webp" width="960" alt="종이에 그린 실제 그림 네 장과 각각이 점토가 된 모습"></a></p>
+
+종이에 그린 그림을 사진으로 찍으면, 그림의 색과 선 그대로 점토가 되어 일어납니다. 사진은 브라우저 안에서만 읽고 어디에도 보내지 않으며, AI가 보지도 않습니다. 그림에서 시작하는 영상으로 저장할 수 있습니다. <a href="https://fournarin.github.io/claymation/">냉장고에 붙은 그림으로 해 보거나</a> 페이지에 있는 그림 네 장으로 해 보세요.
+
+그림 출처: <a href="https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset">Amateur Drawings Dataset</a> (Meta, MIT)
+
 ## 무엇인가요
 
 claymation은 three.js용 클레이 키트이고, 코딩 에이전트에게 사용법을 가르치는 스킬이 함께 들어 있습니다. 장면을 설명하면 에이전트가 모양을 빚고, 조명을 비추고, 초당 열두 동작으로 움직인 뒤 영상으로 렌더링합니다. 모든 모양은 코드로 만들며, 모델을 내려받거나 영상 AI를 쓰지 않습니다. 반복 영상, 웹페이지 대표 이미지, 인사 카드, 제목 글자, 작은 게임에 잘 맞습니다.

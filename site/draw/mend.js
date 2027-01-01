@@ -3,7 +3,7 @@
 // off or shade in becomes a closed line of its own, a body, and what sticks out of it stays a line: an arm, a tail.
 const { min, max, abs, hypot, ceil, round } = Math;
 const spanOf = (pts) => pts.reduce((b, [x, y]) => [min(b[0], x), min(b[1], y), max(b[2], x), max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
-const lengthOf = (pts) => pts.reduce((s, p, i) => (i ? s + hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+export const lengthOf = (pts) => pts.reduce((s, p, i) => (i ? s + hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
 const sizeOf = (pts) => { const [a, b, c, d] = spanOf(pts); return max(c - a, d - b); };
 
 // How often a line runs over itself: a shape somebody drew hardly does, a scribble does all the time.
@@ -16,24 +16,25 @@ function crossings(p) {
 function spiral(p) { let sum = 0, all = 0; for (let i = 2; i < p.length; i++) { const a = [p[i - 1][0] - p[i - 2][0], p[i - 1][1] - p[i - 2][1]], b = [p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]], t = Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]); sum += t; all += abs(t); } return abs(sum) > 7 && abs(sum) > all * 0.7; }
 
 // Distance from every cell to the nearest cell of a set, in cells: twice over the sheet, good to a few hundredths.
-function distance(set, nx, ny) {
-  const d = new Float32Array(nx * ny); for (let q = 0; q < d.length; q++) d[q] = set[q] ? 0 : 1e6;
-  const see = (q, i, j, a, b, w) => { const x = i + a, y = j + b; if (x >= 0 && x < nx && y >= 0 && y < ny) d[q] = min(d[q], d[x + nx * y] + w); }, D = Math.SQRT2, K = Math.sqrt(5);
-  const around = (q, i, j, s) => { see(q, i, j, -s, 0, 1); see(q, i, j, 0, -s, 1); see(q, i, j, -s, -s, D); see(q, i, j, s, -s, D); see(q, i, j, -2 * s, -s, K); see(q, i, j, 2 * s, -s, K); see(q, i, j, -s, -2 * s, K); see(q, i, j, s, -2 * s, K); };
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) around(i + nx * j, i, j, 1);
-  for (let j = ny - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) around(i + nx * j, i, j, -1);
-  return d;
+export function distance(set, nx, ny) {
+  // Two empty cells all round, so that nobody has to ask whether a neighbour is still on the sheet.
+  const w = nx + 4, d = new Float32Array(w * (ny + 4)).fill(1e6), D = Math.SQRT2, K = Math.sqrt(5), ways = [[1, 1], [w, 1], [w + 1, D], [w - 1, D], [w + 2, K], [w - 2, K], [2 * w + 1, K], [2 * w - 1, K]], off = Int32Array.from(ways, (o) => o[0]), far = Float64Array.from(ways, (o) => o[1]);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (set[i + nx * j]) d[i + 2 + w * (j + 2)] = 0;
+  const pass = (q, s) => { let m = d[q]; if (m === 0) return; for (let k = 0; k < 8; k++) { const v = d[q - s * off[k]] + far[k]; if (v < m) m = v; } d[q] = m; };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) pass(i + 2 + w * (j + 2), 1);
+  for (let j = ny - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) pass(i + 2 + w * (j + 2), -1);
+  const out = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) out.set(d.subarray(2 + w * (j + 2), 2 + w * (j + 2) + nx), nx * j); return out;
 }
-function spread(from, open, nx) { const seen = new Uint8Array(open.length), todo = [from]; seen[from] = 1; while (todo.length) { const q = todo.pop(); for (const n of [q - 1, q + 1, q - nx, q + nx]) if (n >= 0 && n < open.length && !seen[n] && open[n]) { seen[n] = 1; todo.push(n); } } return seen; }
+export function spread(from, open, nx) { const seen = new Uint8Array(open.length), todo = [from]; seen[from] = 1; while (todo.length) { const q = todo.pop(); for (const n of [q - 1, q + 1, q - nx, q + nx]) if (n >= 0 && n < open.length && !seen[n] && open[n]) { seen[n] = 1; todo.push(n); } } return seen; }
 
 // Round the edge of a set of cells, as a line.
-function edge(set, nx) {
+export function edge(set, nx) {
   const start = set.indexOf(1), way = [1, 1 + nx, nx, nx - 1, -1, -1 - nx, -nx, 1 - nx], out = []; let q = start, dir = 0;
   do { out.push(q); let k = 0; dir = (dir + 6) % 8; while (k < 8 && !set[q + way[dir]]) { dir = (dir + 1) % 8; k++; } if (k === 8) break; q += way[dir]; } while (q !== start && out.length < 9000);
   return out;
 }
 
-const areaOf = (p) => abs(p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0)) / 2;
+export const areaOf = (p) => abs(p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0)) / 2;
 const holdsPoint = (poly, [x, y]) => { let odd = false; for (let i = 0, k = poly.length - 1; i < poly.length; k = i++) { const [ax, ay] = poly[i], [bx, by] = poly[k]; if (ay > y !== by > y && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) odd = !odd; } return odd; };
 const toLine = ([x, y], line) => line.reduce((d, [bx, by], i) => { if (!i) return d; const [ax, ay] = line[i - 1], ex = bx - ax, ey = by - ay, t = min(1, max(0, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1))); return min(d, hypot(x - ax - ex * t, y - ay - ey * t)); }, Infinity);
 // How much of a shape the crayon has gone over, 0 to 1.
