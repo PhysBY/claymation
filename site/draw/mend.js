@@ -17,12 +17,13 @@ function spiral(p) { let sum = 0, all = 0; for (let i = 2; i < p.length; i++) { 
 
 // Distance from every cell to the nearest cell of a set, in cells: twice over the sheet, good to a few hundredths.
 export function distance(set, nx, ny) {
-  const d = new Float32Array(nx * ny); for (let q = 0; q < d.length; q++) d[q] = set[q] ? 0 : 1e6;
-  const see = (q, i, j, a, b, w) => { const x = i + a, y = j + b; if (x >= 0 && x < nx && y >= 0 && y < ny) d[q] = min(d[q], d[x + nx * y] + w); }, D = Math.SQRT2, K = Math.sqrt(5);
-  const around = (q, i, j, s) => { see(q, i, j, -s, 0, 1); see(q, i, j, 0, -s, 1); see(q, i, j, -s, -s, D); see(q, i, j, s, -s, D); see(q, i, j, -2 * s, -s, K); see(q, i, j, 2 * s, -s, K); see(q, i, j, -s, -2 * s, K); see(q, i, j, s, -2 * s, K); };
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) around(i + nx * j, i, j, 1);
-  for (let j = ny - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) around(i + nx * j, i, j, -1);
-  return d;
+  // Two empty cells all round, so that nobody has to ask whether a neighbour is still on the sheet.
+  const w = nx + 4, d = new Float32Array(w * (ny + 4)).fill(1e6), D = Math.SQRT2, K = Math.sqrt(5), ways = [[1, 1], [w, 1], [w + 1, D], [w - 1, D], [w + 2, K], [w - 2, K], [2 * w + 1, K], [2 * w - 1, K]], off = Int32Array.from(ways, (o) => o[0]), far = Float64Array.from(ways, (o) => o[1]);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (set[i + nx * j]) d[i + 2 + w * (j + 2)] = 0;
+  const pass = (q, s) => { let m = d[q]; if (m === 0) return; for (let k = 0; k < 8; k++) { const v = d[q - s * off[k]] + far[k]; if (v < m) m = v; } d[q] = m; };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) pass(i + 2 + w * (j + 2), 1);
+  for (let j = ny - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) pass(i + 2 + w * (j + 2), -1);
+  const out = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) out.set(d.subarray(2 + w * (j + 2), 2 + w * (j + 2) + nx), nx * j); return out;
 }
 export function spread(from, open, nx) { const seen = new Uint8Array(open.length), todo = [from]; seen[from] = 1; while (todo.length) { const q = todo.pop(); for (const n of [q - 1, q + 1, q - nx, q + nx]) if (n >= 0 && n < open.length && !seen[n] && open[n]) { seen[n] = 1; todo.push(n); } } return seen; }
 

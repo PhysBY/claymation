@@ -12,7 +12,15 @@ async function open(file) {
 }
 const sized = (img, most, [x, y, w, h] = [0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height]) => {
   const k = Math.min(1, most / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
-  const g = c.getContext('2d', { willReadFrequently: most === SMALL }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(img, x, y, w, h, 0, 0, c.width, c.height); return c;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(img, x, y, w, h, 0, 0, c.width, c.height); return c;
+};
+// What it is read from is always as large, or a small picture would come out another way than a large one. Browsers do not
+// shrink a picture alike, and some skip dots: so each dot here is the mean of nine.
+const dots = (img) => {
+  const N = 3, W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, k = SMALL / Math.max(W, H), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k)), c = document.createElement('canvas'); c.width = w * N; c.height = h * N;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); const from = g.getImageData(0, 0, c.width, c.height).data, out = new ImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let j = 0; j < 4; j++) { let sum = 0; for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) sum += from[((y * N + b) * c.width + x * N + a) * 4 + j]; out.data[(y * w + x) * 4 + j] = sum / (N * N); }
+  return out;
 };
 
 // Looking at a photo takes half a second here and more on a phone, so a worker does it. Where there is none, the page does.
@@ -61,7 +69,7 @@ export function photos(table) {
     take: (file) => file && safely(async () => {
       table.note('The photo stays on this device.'); await painted();
       const img = await open(file).catch(() => null); if (!img) return table.note('That picture did not open. Try a JPEG or a PNG.');
-      const c = sized(img, SMALL), image = sized(img, LARGE), was = last; last = { small: c.getContext('2d').getImageData(0, 0, c.width, c.height), image, k: image.width / c.width }; if (!await raise('auto')) { last = was; if (shown && table.holds()) { print.show(shown); print.state('kept'); print.home(0); } else print.state('gone'); table.back(); }
+      const small = dots(img), image = sized(img, LARGE), was = last; last = { small, image, k: image.width / small.width }; if (!await raise('auto')) { last = was; if (shown && table.holds()) { print.show(shown); print.state('kept'); print.home(0); } else print.state('gone'); table.back(); }
     }),
     again: (how) => last && safely(() => raise(how)),
   };

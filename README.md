@@ -22,7 +22,7 @@ Take a photo of a drawing, or choose one you have, and it gets up as clay in its
 
 [Try it with one from your fridge](https://fournarin.github.io/claymation/), or with one of the four on the page. The photo is read in your browser and is never sent anywhere. No AI looks at it either: it is [a couple of hundred lines of JavaScript](site/draw/cutout.js) that find the paper, the ink and the eyes.
 
-We tried it on hundreds of real drawings and fixed what broke most. Of the last 50, which it had never seen, about 41 came out well. Pale grey pencil filling, drawings cut off by the edge of the photo and dark ruled lines still go wrong, so good light and a photo from right above help. The four drawings here are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
+We tried it on hundreds of real drawings and fixed what broke most. Of the last 100, which it had never seen, about 80 came out well. Very pale crayon on ruled paper in shadow, grey filling and many small things on one page still go wrong, so good light and a photo from right above help. The four drawings here are from Meta's [Amateur Drawings Dataset](https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset) (MIT).
 
 ## Look what people made
 

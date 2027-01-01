@@ -55,7 +55,9 @@ test('on a phone a sheet with nothing on it says so and leaves the table as it w
 test('a visitor without a drawing tries one of ours, a tap while it is read does no harm, and Undo brings the first page back', { skip, timeout: 180000 }, async () => {
   const t = await page(); assert.ok((await t.until(`draw.beings.length === 1`, 30000)) >= 0, 'the cat is there'); await t.click('[data-sample=monster]');
   assert.ok((await t.until(`!!document.querySelector('.reading')`, 30000)) >= 0); await t.js(`(() => { const c = document.querySelector('#set'), at = { bubbles: true, clientX: 640, clientY: 400, pointerId: 1, button: 0, buttons: 1 }; c.dispatchEvent(new PointerEvent('pointerdown', at)); document.querySelector('#undo').click(); })()`);
-  assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0, 'it gets up all the same'); assert.ok(await t.js(`draw.beings.length === 1 && !!draw.beings[0].photo && !document.querySelector('#proof').hidden`));
+  assert.ok((await t.until(`/in clay/.test(${note})`, 60000)) >= 0, 'it gets up all the same'); assert.ok(await t.js(`draw.beings.length === 1 && !!draw.beings[0].photo && !document.querySelector('#proof').hidden`)); assert.match(await t.js(`document.querySelector('#swap').textContent`), /whole picture/, 'cut out of its sheet, not a slab');
   await t.js(`document.querySelector('#undo').click()`); assert.ok(await t.js(`draw.beings.length === 1 && !!draw.beings[0].guest && document.querySelector('#proof').hidden && !document.documentElement.classList.contains('begun')`), 'the page is as it was');
+  await t.click('[data-sample=cat]'); assert.ok((await t.until(`draw.beings.some((b) => b.photo) && /in clay/.test(${note})`, 60000)) >= 0);
+  assert.deepEqual(await t.js(`(() => { const { eyes, rect } = draw.beings.find((b) => b.photo).ops[0].paint; return eyes.map((e) => (e[1] - rect[1]) / (rect[3] - rect[1]) > 0.7); })()`), [true, true], 'a small picture is read as well as a large one: the eyes are up in the head');
   assert.deepEqual(t.logs, []); await t.close();
 });

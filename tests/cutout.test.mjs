@@ -73,3 +73,20 @@ test('a pale crayon run to and fro colours the shape, and a strong line drawn al
   const pale = drawn([238, 150, 168], 1.8); assert.ok(pale.painted); assert.equal(of(pale).size, 1, 'one clay, the colour of the crayon');
   const strong = drawn([40, 80, 170], 1.8); assert.ok(of(strong).size > 1, 'the lines are still to be seen');
 });
+
+test('a hand drawn up to where the table shows keeps its figure, and the table is left behind', () => {
+  const p = photo([...face, ...legs, { line: [[100, 200], [10, 240]] }].map((s) => ({ ...s, color: [40, 84, 168], r: 5 })));
+  for (let y = 130; y < H; y++) for (let x = 0; x < (y - 130) * 0.12; x++) [150, 84, 58].forEach((v, k) => { p.data[(x + W * y) * 4 + k] = v; });
+  const { who } = read(p); assert.equal(who.length, 1); const [g] = who; assert.ok(!g.whole, 'cut out'); assert.ok(g.box[0] < 20, `the whole arm, ${g.box}`);
+  const at = (g.x < 0 ? 0 : g.x), low = [...Array(20).keys()].filter((x) => g.mask[(x + at - g.x) + g.w * Math.min(g.h - 1, 400 - g.y)]).length; assert.equal(low, 0, 'no table');
+  for (const c of g.palette) assert.ok(!((c >> 16) > (c & 255) + 40), `no clay the colour of the table, ${c.toString(16)}`);
+});
+
+test('a dark outline coloured in is coloured all over, and white left on purpose stays white', () => {
+  const body = ring(180, 200, 80), blue = [90, 150, 225], dark = [34, 32, 40], hatch = Array.from({ length: 24 }, (_, i) => [100 + i * 7, i % 2 ? 125 : 275]);
+  const inside = hatch.map(([x, y]) => { const r = Math.sqrt(Math.max(0, 74 ** 2 - (x - 180) ** 2)); return [x, y < 200 ? 200 - r : 200 + r]; }).filter(([x]) => Math.abs(x - 180) < 72);
+  const { who: [g] } = read(photo([{ line: inside, color: blue, r: 3 }, { line: ring(180, 225, 30, 18), fill: true, color: [233, 230, 222] }, { line: ring(180, 225, 30, 18), color: dark, r: 3 }, { line: body, color: dark, r: 4 }, ...legs.map((l) => ({ ...l, color: dark, r: 4 }))]));
+  const clay = (x, y) => { const c = g.palette[g.labels[(x - g.x) + g.w * (y - g.y)]]; return [c >> 16, (c >> 8) & 255, c & 255]; }, isBlue = ([r, , b]) => b > r + 50;
+  let n = 0, hit = 0; for (let y = 140; y < 195; y += 3) for (let x = 130; x < 230; x += 3) { n++; hit += isBlue(clay(x, y)); } assert.ok(hit > n * 0.95, `coloured all over, ${hit} of ${n}`);
+  const mouth = clay(180, 225); assert.ok(Math.min(...mouth) > 200, `the mouth is white, ${mouth}`);
+});
