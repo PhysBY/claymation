@@ -4,6 +4,10 @@
 
 ### On the site
 - A drawing on paper gets up as clay. **Bring a paper drawing to life** takes a photo or opens one, and so does pasting a picture or dropping one on the page. It keeps its own colours and lines: a creature drawn alone is cut out whole, and a page full of things gets up as one slab, with a button to switch. It is read in the browser and never sent anywhere. A link holds the clay, not the photo. The film can begin with the photo.
+- Another photo stands beside whoever is already on the table, and the row moves up to make room. It used to clear the table. Only a table that is full gets cleared, and Undo brings everybody back. Lines that were not clay yet stay too.
+- **Move**, the button with a hand: drag somebody to another place. The others make room, and Undo puts everybody back.
+- Lines drawn while the page is still loading are kept and become clay. They used to be lost.
+- Quick taps on the buttons no longer zoom the page on a phone, and the camera no longer comes closer by itself while somebody is being poked.
 - Four drawings to try it with, for whoever has none at hand. The creature jumps out of the paper, and the paper stays beside it.
 - A round arrow beside the paper turns a drawing that was photographed from the side.
 - What a crayon filled in becomes one even patch of clay, and a pair of big drawn eyes becomes a pair of big clay eyes.
