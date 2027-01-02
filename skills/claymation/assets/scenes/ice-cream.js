@@ -1,20 +1,19 @@
 // "A waffle cone stands in its paper cup while three scoops of ice cream land on it one by one, each squashing as the tower leans a little further, then a cherry plops on top before the whole stack tips away and the cone springs back ready for the next."
 // A vertical 9:16 loop built for phones: the cone and leaning stack sit clear of the top, bottom and right social-app
-// margins, and the stack tips off the open left side so the loop closes cleanly on the empty cone.
+// margins, and the stack hinges over the left rim and bounces off-screen cleanly in both 9:16 and 16:9.
 export const meta = {
   size: [1080, 1920], fps: 12, seconds: 6, loop: true, light: 'morning',
-  set: { backdrop: 0xcfeaf0, size: 7, back: 4, shadowSize: 3.6 },
+  set: { backdrop: 0xd2ebf0, size: 8, back: 4.5, shadowSize: 4.0 },
   lens: { focus: 0.6, band: 0.27, blur: 2.2 },
 };
 
 export function build({ THREE, kit, scene, camera, aspect }) {
   const { sd, op, piece } = kit;
-  const coneCol = 0xcf8e4d, rimCol = 0xdba061, cupCol = 0xf4e8d4, cupTrim = 0xe8b2a2;
+  const coneCol = 0xd6a26b, coneDark = 0xb9824c, rimCol = 0xe2b37d, cupCol = 0xf4e8d4, cupTrim = 0xe8b4a4;
   const vanillaCol = 0xf6ead2, strawCol = 0xed8ea1, mintCol = 0x8ec499, cherryCol = 0xc9303e, stemCol = 0x4f8a4c;
   const speckleDark = 0x5c3c28, seedCol = 0xf4d28b, chipCol = 0x462e23;
 
   // On 9:16 phones, TikTok/Reels/Shorts cover the top 288 px, bottom 672 px and right 192 px of 1080x1920.
-  // Keeping target slightly right and low frames the saucer, cone and cherry inside the uncovered window.
   const fit = (a) => kit.frame(camera, a, {
     target: a < 1 ? [0.26, 0.88, 0] : [0, 1.48, 0],
     dir: a < 1 ? [0.06, 0.16, 1] : [0.08, 0.2, 1],
@@ -24,7 +23,13 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   });
   fit(aspect);
 
-  // Scalloped cream saucer and a pastel mat keep the empty cone grounded at y = 0.
+  // Sculpted clay mat and scalloped cream saucer keep the empty cone grounded with real contact shadows.
+  const mat = piece(
+    sd.cylinder(0, 0.025, 0, 1.28, 0.025, 0.022),
+    [-1.36, -0.02, -1.36, 1.36, 0.09, 1.36],
+    0xf3d8c7,
+    { seed: 3, lumps: 0.4, dents: 1, detail: 34, floor: 0, material: { shine: 0.2, wax: 0.6 } },
+  );
   const saucer = piece(
     op.blend(0.06,
       sd.cylinder(0, 0.055, 0, 0.68, 0.055, 0.04),
@@ -34,22 +39,17 @@ export function build({ THREE, kit, scene, camera, aspect }) {
       })),
     [-0.86, -0.02, -0.86, 0.86, 0.22, 0.86],
     cupCol,
-    { seed: 2, lumps: 0.45, dents: 2, detail: 46 },
+    { seed: 2, lumps: 0.45, dents: 2, detail: 46, floor: 0 },
   );
-  const mat = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.26, 1.3, 0.036, 48),
-    kit.clay(0xf3d8c7, { scale: 3.5, detail: 0.6, shine: 0.22 }),
-  );
-  mat.position.set(0, 0.018, 0);
-  mat.receiveShadow = true;
+  saucer.position.y = 0.036;
   scene.add(mat, saucer);
 
   // Cone pivot at the saucer seat so the cone dips and recoils when scoops land or tip off.
   const conePivot = new THREE.Group();
-  conePivot.position.set(0, 0.06, 0);
+  conePivot.position.set(0, 0.09, 0);
   scene.add(conePivot);
 
-  // Waffle cone: inverted rounded cone carved with diagonal criss-cross grooves, a shallow bowl top and rolled rim.
+  // Waffle cone: inverted rounded cone with diagonal criss-cross grooves, shallow bowl top and rolled rim.
   const H = 1.08, rBot = 0.17, rTop = 0.44;
   const coneBase = sd.cone(0, 0, 0, rBot, rTop, H, 0.045);
   const grooves = [];
@@ -67,14 +67,14 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   }
   const hollow = sd.sphere(0, H + 0.24, 0, 0.43);
   const coneShape = op.carve(0.015, op.carve(0.012, coneBase, op.union(...grooves)), hollow);
+  const waffleDark = new THREE.Color(coneDark), waffleLight = new THREE.Color(coneCol), waffleOut = new THREE.Color();
   const wafflePaint = (x, y) => {
     const u = Math.max(0, Math.min(1, y / H));
-    const dark = new THREE.Color(0xa66634), light = new THREE.Color(coneCol);
-    return dark.lerp(light, 0.35 + 0.65 * Math.sqrt(u));
+    return waffleOut.copy(waffleDark).lerp(waffleLight, 0.35 + 0.65 * Math.sqrt(u));
   };
   const coneMesh = piece(coneShape, [-0.54, -0.06, -0.54, 0.54, H + 0.08, 0.54], coneCol, {
     seed: 5, lumps: 0.65, dents: 3, detail: 56, floor: null, paint: wafflePaint,
-    material: { shine: 0.2, wax: 0.8 },
+    material: { shine: 0.2, wax: 0.75 },
   });
   const rimPts = Array.from({ length: 24 }, (_, i) => {
     const a = (i / 24) * Math.PI * 2;
@@ -107,32 +107,31 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   const scoopGeoFor = (seed, r) => {
     const lobes = Array.from({ length: 10 }, (_, i) => {
       const a = (i / 10) * Math.PI * 2 + 0.18 * Math.sin(i * 2.1 + seed);
-      const lr = r * (0.79 + 0.05 * Math.sin(i * 3.1));
-      return sd.ellipsoid(Math.cos(a) * lr, r * 0.17, Math.sin(a) * lr, r * 0.26, r * 0.18, r * 0.26);
+      const lr = r * (0.76 + 0.04 * Math.sin(i * 3.1));
+      return sd.ellipsoid(Math.cos(a) * lr, r * 0.17, Math.sin(a) * lr, r * 0.24, r * 0.17, r * 0.24);
     });
-    const dome = sd.ellipsoid(0, r * 0.58, 0, r * 0.94, r * 0.84, r * 0.94);
-    const body = op.noise(op.blend(r * 0.12, dome, ...lobes), 7.5, 0.018, seed);
+    const dome = sd.ellipsoid(0, r * 0.58, 0, r * 0.93, r * 0.84, r * 0.93);
+    const body = op.noise(op.blend(r * 0.12, dome, ...lobes), 7.5, 0.016, seed);
     const box = [-r * 1.24, -r * 0.14, -r * 1.24, r * 1.24, r * 1.54, r * 1.24];
     return { body, box };
   };
 
-  // Press flecks right onto the front and sides of each scoop so vanilla beans, seeds and choc chips read clearly.
+  // After lookAt(center), local z points radially along the normal, so flatten z to lay flecks flush on the clay.
   const makeSpecks = (count, r, color, seed, scale) => {
     const g = new THREE.Group();
     const beadGeo = new THREE.SphereGeometry(scale, 8, 6);
     const speckMat = kit.clay(color, { shine: 0.35, detail: 0.35 });
     for (let i = 0; i < count; i++) {
       const row = i % 3;
-      const phi = 0.45 + row * 0.28 + 0.06 * Math.sin(i * 2.7 + seed);
-      // Center distribution around +z (theta = pi/2) so flecks show across the camera-facing front.
-      const theta = Math.PI * 0.5 + ((i + 0.5) / count - 0.5) * Math.PI * 1.15 + 0.12 * Math.sin(i * 2.1 + seed);
+      const phi = 0.48 + row * 0.26 + 0.05 * Math.sin(i * 2.7 + seed);
+      const theta = Math.PI * 0.5 + ((i + 0.5) / count - 0.5) * Math.PI * 1.15 + 0.1 * Math.sin(i * 2.1 + seed);
       const m = new THREE.Mesh(beadGeo, speckMat);
       m.position.set(
-        Math.sin(phi) * Math.cos(theta) * r * 0.96,
-        r * 0.58 + Math.cos(phi) * r * 0.84,
-        Math.sin(phi) * Math.sin(theta) * r * 0.96,
+        Math.sin(phi) * Math.cos(theta) * r * 0.91,
+        r * 0.58 + Math.cos(phi) * r * 0.81,
+        Math.sin(phi) * Math.sin(theta) * r * 0.91,
       );
-      m.scale.set(1.1, 0.65, 1.1);
+      m.scale.set(1.05, 1.05, 0.45);
       m.lookAt(0, r * 0.58, 0);
       g.add(m);
     }
@@ -150,52 +149,61 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     return g;
   };
 
-  // Stack pivots: each scoop mounts inside the previous scoop's group so leaning accumulates up the tower.
+  // Hinge the stack at the left lip of the cone rim so tipping lifts vanilla clear of the cone wall instead of clipping.
+  const rimHingeX = -rTop + 0.03;
+  const tipPivot = new THREE.Group();
+  tipPivot.position.set(rimHingeX, H, 0);
+  conePivot.add(tipPivot);
+
   const stackRoot = new THREE.Group();
-  stackRoot.position.set(0, H - 0.11, 0);
-  conePivot.add(stackRoot);
+  stackRoot.position.set(-rimHingeX, -0.02, 0);
+  tipPivot.add(stackRoot);
 
   const s1Pivot = new THREE.Group();
-  const s1 = buildScoop(vanillaCol, 11, 0.43, speckleDark, 14, 0.019);
+  const s1 = buildScoop(vanillaCol, 11, 0.43, speckleDark, 14, 0.021);
   s1Pivot.add(s1);
   stackRoot.add(s1Pivot);
 
   const s2Pivot = new THREE.Group();
-  const s2 = buildScoop(strawCol, 17, 0.40, seedCol, 15, 0.022);
+  const s2 = buildScoop(strawCol, 17, 0.4, seedCol, 15, 0.024);
   s2Pivot.add(s2);
   s1Pivot.add(s2Pivot);
 
   const s3Pivot = new THREE.Group();
-  const s3 = buildScoop(mintCol, 23, 0.37, chipCol, 13, 0.028);
+  const s3 = buildScoop(mintCol, 23, 0.37, chipCol, 13, 0.029);
   s3Pivot.add(s3);
   s2Pivot.add(s3Pivot);
 
-  // Glossy cherry bead on top with a coiled green stem.
+  // Glossy cherry bead on top with a smooth curved green stem (enough points to avoid coil kinks).
   const cherryPivot = new THREE.Group();
   const cherry = new THREE.Mesh(new THREE.SphereGeometry(0.145, 22, 18), kit.bead(cherryCol, { gloss: 0.92 }));
   cherry.position.set(0, 0.115, 0);
   cherry.castShadow = true;
+  const stemPts = Array.from({ length: 10 }, (_, i) => {
+    const u = i / 9;
+    return [0.2 * u * u, 0.21 + 0.33 * Math.sin(u * Math.PI * 0.56), -0.03 * u];
+  });
   const stem = piece(
-    sd.coil([[0, 0.22, 0], [0.02, 0.36, 0.01], [0.1, 0.48, -0.02], [0.19, 0.52, -0.04]], 0.02, 0.014),
-    [-0.06, 0.18, -0.08, 0.25, 0.58, 0.08],
+    sd.coil(stemPts, 0.02, 0.013),
+    [-0.06, 0.17, -0.09, 0.26, 0.6, 0.06],
     stemCol,
-    { seed: 29, lumps: 0.3, dents: 0, detail: 90, floor: null },
+    { seed: 29, lumps: 0.25, dents: 0, detail: 90, floor: null },
   );
   cherryPivot.add(cherry, stem);
   s3Pivot.add(cherryPivot);
 
-  // Foreground sprinkles and a wafer cookie roll resting cleanly inside the mat.
-  const waferPos = { x: -0.68, z: 0.72 };
+  // Outer-ring sprinkles strictly clear of both the scalloped saucer (r <= 0.78) and the wafer cookie.
+  const waferPos = { x: -0.72, z: 0.78 };
   const sprinkleCols = [0xed8ea1, 0x8ec499, 0xf2c25b, 0x7ab4d8];
   const sprGeo = new THREE.CapsuleGeometry(0.024, 0.075, 4, 8);
   const sprMats = sprinkleCols.map((c) => kit.clay(c, { shine: 0.55, detail: 0.3 }));
   for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + 0.35;
-    const rad = 0.84 + (i % 3) * 0.14;
-    const sx = Math.cos(a) * rad, sz = Math.sin(a) * rad * 0.9 + 0.1;
-    if (Math.hypot(sx - waferPos.x, sz - waferPos.z) < 0.34) continue;
+    const a = (i / 14) * Math.PI * 2 + 0.25;
+    const rad = 0.96 + (i % 3) * 0.08;
+    const sx = Math.cos(a) * rad, sz = Math.sin(a) * rad * 0.94;
+    if (Math.hypot(sx, sz) < 0.89 || Math.hypot(sx - waferPos.x, sz - waferPos.z) < 0.36) continue;
     const s = new THREE.Mesh(sprGeo, sprMats[i % sprMats.length]);
-    s.position.set(sx, 0.04, sz);
+    s.position.set(sx, 0.074, sz);
     s.rotation.set(Math.PI / 2, 0, i * 1.37);
     s.castShadow = true;
     scene.add(s);
@@ -203,14 +211,34 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   const wafer = piece(
     sd.capsule([-0.22, 0, 0], [0.22, 0, 0], 0.075, 0.072),
     [-0.35, -0.11, -0.11, 0.35, 0.11, 0.11],
-    coneCol,
+    rimCol,
     { seed: 31, lumps: 0.7, dents: 2, detail: 60, floor: null },
   );
-  wafer.position.set(waferPos.x, 0.095, waferPos.z);
-  wafer.rotation.set(0, 0.42, 0);
+  wafer.position.set(waferPos.x, 0.12, waferPos.z);
+  wafer.rotation.set(0, 0.48, 0);
   scene.add(wafer);
 
-  // Soft blended clay clouds positioned clear of the cherry peak for vertical depth.
+  // Soft foreground props near the bottom of the 9:16 view so the lower strip feels grounded and out of focus.
+  const pebbleGeo = sd.ellipsoid(0, 0.06, 0, 0.22, 0.07, 0.16);
+  const fgLeft = piece(pebbleGeo, [-0.28, -0.02, -0.22, 0.28, 0.16, 0.22], 0xebd7cb, {
+    seed: 51, lumps: 0.5, dents: 1, detail: 40, floor: 0, material: { shine: 0.2, wax: 0.4, fast: true },
+  });
+  fgLeft.position.set(-1.05, 0, 1.95);
+  fgLeft.rotation.y = 0.55;
+  const fgRight = fgLeft.clone();
+  fgRight.position.set(1.1, 0, 1.75);
+  fgRight.scale.set(0.85, 0.9, 0.95);
+  fgRight.rotation.y = -0.4;
+  const fgCrumb = piece(sd.sphere(0, 0.055, 0, 0.07), [-0.11, -0.02, -0.11, 0.11, 0.15, 0.11], rimCol, {
+    seed: 52, lumps: 0.7, dents: 0, detail: 44, floor: 0, material: { shine: 0.2, fast: true },
+  });
+  fgCrumb.position.set(-0.25, 0, 2.15);
+  const fgCrumb2 = fgCrumb.clone();
+  fgCrumb2.position.set(0.45, 0, 1.9);
+  fgCrumb2.scale.setScalar(0.8);
+  scene.add(fgLeft, fgRight, fgCrumb, fgCrumb2);
+
+  // Soft blended clay clouds positioned inside the top safe zone and clear of the cherry stem.
   const cloudShape = op.noise(op.blend(0.11,
     sd.sphere(0, 0.04, 0, 0.44),
     sd.sphere(-0.4, -0.06, 0.02, 0.3),
@@ -223,15 +251,22 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   cloudBase.castShadow = false;
   cloudBase.receiveShadow = false;
   const cloud2 = cloudBase.clone();
-  cloudBase.position.set(-1.55, 3.25, -2.7);
-  cloudBase.scale.setScalar(0.84);
-  cloud2.position.set(1.05, 2.05, -3.0);
-  cloud2.scale.set(0.68, 0.64, 0.68);
+  cloudBase.position.set(-1.08, 2.72, -2.8);
+  cloudBase.scale.setScalar(0.66);
+  cloud2.position.set(1.08, 2.02, -3.0);
+  cloud2.scale.set(0.64, 0.6, 0.64);
   cloud2.rotation.y = Math.PI;
   scene.add(cloudBase, cloud2);
   const clouds = [cloudBase, cloud2];
 
-  // Animation helpers: pure functions of t so seeking and loop closing always match.
+  // Frame-aligned timing constants (12 fps = 1/12 s) so every landing hits its full squash pose on frame.
+  const F = 1 / 12, EPS = 0.001;
+  const START1 = 4 * F - EPS, LAND1 = 8 * F - EPS;
+  const START2 = 15 * F - EPS, LAND2 = 19 * F - EPS;
+  const START3 = 28 * F - EPS, LAND3 = 32 * F - EPS;
+  const STARTC = 40 * F - EPS, LANDC = 44 * F - EPS;
+  const ANT_START = 50 * F - EPS, TIP_START = 53 * F - EPS, TIP_END = 66 * F - EPS;
+
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const dropPose = (t, start, landT, dropH) => {
     if (t < start) return { visible: false, y: dropH, s: 1 };
@@ -255,7 +290,6 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     const dt = t - start;
     return dt <= 0 ? 0 : amp * Math.sin(dt * freq * Math.PI * 2) * Math.exp(-dt * decay);
   };
-  // Smooth ease to 0 over [t0, t1] so every sway returns cleanly to rest by loop end.
   const settle = (t, t0, t1) => 1 - kit.ease.inOut(clamp((t - t0) / (t1 - t0)));
 
   return {
@@ -263,64 +297,75 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     update(time) {
       const t = ((time % 6) + 6) % 6;
       const loopA = (t / 6) * Math.PI * 2;
-      clouds[0].position.x = -1.55 + 0.1 * Math.sin(loopA);
-      clouds[1].position.x = 1.05 + 0.08 * Math.sin(loopA + Math.PI);
+      clouds[0].position.x = -1.08 + 0.08 * Math.sin(loopA);
+      clouds[1].position.x = 1.08 + 0.08 * Math.sin(loopA + Math.PI);
 
-      // Landing times: scoop 1 (0.67), scoop 2 (1.58), scoop 3 (2.67), cherry (3.67).
-      const p1 = dropPose(t, 0.33, 0.67, 2.7);
-      const p2 = dropPose(t, 1.25, 1.58, 2.6);
-      const p3 = dropPose(t, 2.33, 2.67, 2.5);
-      const pc = dropPose(t, 3.33, 3.67, 2.2);
+      // Start heights keep every scoop and cherry strictly above the frame edge on its first drop frame in 9:16 and 16:9.
+      const p1 = dropPose(t, START1, LAND1, 4.4);
+      const p2 = dropPose(t, START2, LAND2, 3.8);
+      const p3 = dropPose(t, START3, LAND3, 3.3);
+      const pc = dropPose(t, STARTC, LANDC, 2.8);
 
-      // Tip-off phase: brief anticipation right at 4.2, then topple left off-frame over 4.45..5.25.
-      const tipStart = 4.45, tipEnd = 5.25;
-      const tipping = t >= tipStart;
-      const tipU = clamp((t - tipStart) / (tipEnd - tipStart));
-      const tipHide = t >= tipEnd;
+      const tipping = t >= TIP_START;
+      const tipHide = t >= TIP_END;
 
       // Cone recoil and subtle landing dips; fades smoothly back to exact 0 before t = 6.0.
       const coneDip =
-        damp(t, 0.67, -0.055, 2.4, 5.5) +
-        damp(t, 1.58, -0.04, 2.6, 5.5) +
-        damp(t, 2.67, -0.04, 2.8, 5.5);
-      const coneRecoil = t >= 4.45 ? damp(t, 4.45, -0.13, 1.8, 3.6) * settle(t, 5.45, 5.9) : 0;
-      const ant = t >= 4.2 && t < 4.45 ? -0.045 * Math.sin(((t - 4.2) / 0.25) * Math.PI) : 0;
+        damp(t, LAND1, -0.055, 2.4, 5.5) +
+        damp(t, LAND2, -0.04, 2.6, 5.5) +
+        damp(t, LAND3, -0.04, 2.8, 5.5);
+      const coneRecoil = tipping ? damp(t, TIP_START, -0.12, 1.8, 3.6) * settle(t, 5.45, 5.9) : 0;
+      const ant = t >= ANT_START && t < TIP_START ? -0.045 * Math.sin(((t - ANT_START) / (TIP_START - ANT_START)) * Math.PI) : 0;
       conePivot.rotation.z = (coneDip + coneRecoil + ant) * settle(t, 5.65, 5.92);
-      conePivot.position.y = 0.06 + 0.025 * (damp(t, 0.67, -1, 3, 9) + damp(t, 1.58, -0.7, 3, 9) + damp(t, 2.67, -0.7, 3, 9)) * settle(t, 5.5, 5.9);
+      conePivot.position.y = 0.09 + 0.025 * (damp(t, LAND1, -1, 3, 9) + damp(t, LAND2, -0.7, 3, 9) + damp(t, LAND3, -0.7, 3, 9)) * settle(t, 5.5, 5.9);
 
-      // Stack tips off the left edge (negative x, positive rotation.z) so it never touches the right social buttons.
-      stackRoot.visible = !tipHide;
+      // First hinge cleanly over the left rim edge (0..0.32), then roll/tumble off left staying above y = 0 in both aspects.
+      tipPivot.visible = !tipHide;
       if (tipping && !tipHide) {
-        stackRoot.position.set(-2.9 * tipU * tipU, H - 0.11 + 0.38 * Math.sin(tipU * Math.PI) - 2.6 * tipU * tipU, 0);
-        stackRoot.rotation.z = 1.65 * tipU * tipU;
+        const u = clamp((t - TIP_START) / (TIP_END - TIP_START));
+        if (u < 0.32) {
+          const p = u / 0.32;
+          tipPivot.position.set(rimHingeX - 0.18 * p * p, H + 0.14 * Math.sin(p * Math.PI), 0);
+          tipPivot.rotation.z = 1.15 * kit.ease.inOut(p);
+        } else {
+          // Slide & bounce left off-screen well past x = -7.0 on its side so every scoop stays above y = 0 in both aspects.
+          const p = (u - 0.32) / 0.68;
+          const x = rimHingeX - 0.18 - 7.4 * p * (0.45 + 0.55 * p);
+          const groundY = 0.58;
+          const arcY = p < 0.4
+            ? groundY + (H - groundY) * (1 - (p / 0.4) ** 2)
+            : groundY + 0.3 * Math.abs(Math.sin(((p - 0.4) / 0.6) * Math.PI * 1.5)) * (1 - p * 0.45);
+          tipPivot.position.set(x, arcY, 0);
+          tipPivot.rotation.z = 1.15 + 0.42 * kit.ease.out(p);
+        }
       } else {
-        stackRoot.position.set(0, H - 0.11, 0);
-        stackRoot.rotation.z = t >= 4.2 && t < 4.45 ? -0.055 * Math.sin(((t - 4.2) / 0.25) * Math.PI) : 0;
+        tipPivot.position.set(rimHingeX, H, 0);
+        tipPivot.rotation.z = t >= ANT_START && t < TIP_START ? -0.055 * Math.sin(((t - ANT_START) / (TIP_START - ANT_START)) * Math.PI) : 0;
       }
 
       // Accumulating lean left (+z rotation tilts top toward -x).
-      const lean1 = t >= 1.58 ? 0.05 * kit.ease.out(clamp((t - 1.58) / 0.25)) : 0;
-      const lean2 = t >= 2.67 ? 0.065 * kit.ease.out(clamp((t - 2.67) / 0.25)) : 0;
-      const teeter = t >= 3.67 && t < 4.45 ? damp(t, 3.67, 0.075, 2.6, 1.4) : 0;
+      const lean1 = t >= LAND2 ? 0.05 * kit.ease.out(clamp((t - LAND2) / 0.25)) : 0;
+      const lean2 = t >= LAND3 ? 0.065 * kit.ease.out(clamp((t - LAND3) / 0.25)) : 0;
+      const teeter = t >= LANDC && t < TIP_START ? damp(t, LANDC, 0.075, 2.6, 1.4) : 0;
 
       s1Pivot.visible = p1.visible && !tipHide;
       s1Pivot.position.set(0, p1.y, 0);
-      s1Pivot.rotation.z = lean1 + damp(t, 1.58, 0.06, 2.5, 4.5) + teeter * 0.4;
+      s1Pivot.rotation.z = lean1 + damp(t, LAND2, 0.06, 2.5, 4.5) + teeter * 0.4;
       kit.squash(s1, p1.s);
 
       s2Pivot.visible = p2.visible && !tipHide;
       s2Pivot.position.set(-0.07, 0.5 + p2.y, 0.02);
-      s2Pivot.rotation.z = lean2 + damp(t, 2.67, 0.085, 2.7, 4.2) + teeter * 0.65;
+      s2Pivot.rotation.z = lean2 + damp(t, LAND3, 0.085, 2.7, 4.2) + teeter * 0.65;
       kit.squash(s2, p2.s);
 
       s3Pivot.visible = p3.visible && !tipHide;
       s3Pivot.position.set(-0.085, 0.47 + p3.y, -0.015);
-      s3Pivot.rotation.z = (t >= 2.67 ? 0.075 : 0) + damp(t, 2.67, 0.1, 2.8, 3.8) + teeter * 0.9;
+      s3Pivot.rotation.z = (t >= LAND3 ? 0.075 : 0) + damp(t, LAND3, 0.1, 2.8, 3.8) + teeter * 0.9;
       kit.squash(s3, p3.s);
 
       cherryPivot.visible = pc.visible && !tipHide;
       cherryPivot.position.set(-0.02, 0.49 + pc.y, 0.01);
-      cherryPivot.rotation.z = damp(t, 3.67, 0.22, 3.0, 4.5);
+      cherryPivot.rotation.z = damp(t, LANDC, 0.22, 3.0, 4.5);
       kit.squash(cherry, pc.s);
     },
   };
