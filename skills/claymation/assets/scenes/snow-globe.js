@@ -15,10 +15,10 @@ export function build({ THREE, kit, scene, camera, aspect }) {
 
   // On 9:16 phones, TikTok/Reels/Shorts cover the top 288 px, bottom 672 px and right 192 px of 1080x1920.
   const fit = (a) => kit.frame(camera, a, {
-    target: a < 1 ? [0.22, 1.1, 0] : [0, 1.38, 0],
+    target: a < 1 ? [0.22, 0.82, 0] : [0, 1.38, 0],
     dir: a < 1 ? [0.06, 0.2, 1] : [0.08, 0.24, 1],
-    width: a < 1 ? 3.6 : 5.8,
-    height: a < 1 ? 6.2 : 3.9,
+    width: a < 1 ? 3.8 : 5.8,
+    height: a < 1 ? 6.6 : 3.9,
     fov: 30, tallFov: 30,
   });
   fit(aspect);
@@ -191,7 +191,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   });
   scarfPts.push(scarfPts[0]);
   const scarf = piece(
-    op.union(sd.coil(scarfPts, 0.044), sd.capsule([0.09, 0.35, 0.2], [0.13, 0.22, 0.23], 0.038, 0.03)),
+    op.union(sd.coil(scarfPts, 0.044), sd.capsule([0.11, 0.37, 0.21], [0.16, 0.23, 0.26], 0.04, 0.03)),
     [-0.31, 0.12, -0.3, 0.31, 0.48, 0.35],
     scarfCol,
     { seed: 25, lumps: 0.45, dents: 1, detail: 72, floor: null },
