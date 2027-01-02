@@ -17,7 +17,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   // bottom safe zone. safe: true keeps all key elements clear of app overlays.
   const fit = (a) => kit.frame(camera, a, {
     target: [0, 0.9, 0], dir: [0, 0.55, 1],
-    width: 2.6, height: 4.6, tallFov: 22, safe: true,
+    width: 2.6, height: 3.6, tallFov: 22, safe: true,
   });
   fit(aspect);
 
@@ -183,9 +183,9 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   }
 
   // Three bushes in a row behind the ride, in receding greens.
-  bush(0x7aae62, 0.70, -1.1, 0, -1.0, 1);
-  bush(0x8fbc72, 0.62, 0.0,  0, -1.1, 2);
-  bush(0x9eca80, 0.60, 1.1,  0, -1.0, 3);
+  bush(0x7aae62, 0.70, -1.5, 0, -2.0, 1);
+  bush(0x8fbc72, 0.62,  0.0, 0, -2.1, 2);
+  bush(0x9eca80, 0.60,  1.5, 0, -2.0, 3);
   // Two shorter ones in front-left and front-right to frame the base.
   bush(0x6da258, 0.44, -1.7, 0,  0.5, 4);
   bush(0x78ad62, 0.42,  1.7, 0,  0.6, 5);
