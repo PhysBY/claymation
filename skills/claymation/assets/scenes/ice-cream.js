@@ -1,6 +1,6 @@
 // "A waffle cone stands in its paper cup while three scoops of ice cream land on it one by one, each squashing as the tower leans a little further, then a cherry plops on top before the whole stack tips away and the cone springs back ready for the next."
 // A vertical 9:16 loop built for phones: the cone and leaning stack sit clear of the top, bottom and right social-app
-// margins, and the stack hinges over the left rim and bounces off-screen cleanly in both 9:16 and 16:9.
+// margins, and the stack lifts over the left rim and falls off-screen cleanly in both 9:16 and 16:9.
 export const meta = {
   size: [1080, 1920], fps: 12, seconds: 6, loop: true, light: 'morning',
   set: { backdrop: 0xd2ebf0, size: 8, back: 4.5, shadowSize: 4.0 },
@@ -112,7 +112,8 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     });
     const dome = sd.ellipsoid(0, r * 0.58, 0, r * 0.93, r * 0.84, r * 0.93);
     const body = op.noise(op.blend(r * 0.12, dome, ...lobes), 7.5, 0.016, seed);
-    const box = [-r * 1.24, -r * 0.14, -r * 1.24, r * 1.24, r * 1.54, r * 1.24];
+    // Dome bottom reaches -0.26r, so leave air below -0.36r to avoid slicing a flat disc off the base.
+    const box = [-r * 1.24, -r * 0.36, -r * 1.24, r * 1.24, r * 1.54, r * 1.24];
     return { body, box };
   };
 
@@ -149,14 +150,14 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     return g;
   };
 
-  // Hinge the stack at the left lip of the cone rim so tipping lifts vanilla clear of the cone wall instead of clipping.
+  // Pivot positioned at the left rim lip so tipping lifts vanilla clear of the cone wall before exiting left.
   const rimHingeX = -rTop + 0.03;
   const tipPivot = new THREE.Group();
   tipPivot.position.set(rimHingeX, H, 0);
   conePivot.add(tipPivot);
 
   const stackRoot = new THREE.Group();
-  stackRoot.position.set(-rimHingeX, -0.02, 0);
+  stackRoot.position.set(-rimHingeX, 0.02, 0);
   tipPivot.add(stackRoot);
 
   const s1Pivot = new THREE.Group();
@@ -218,27 +219,27 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   wafer.rotation.set(0, 0.48, 0);
   scene.add(wafer);
 
-  // Soft foreground props near the bottom of the 9:16 view so the lower strip feels grounded and out of focus.
-  const pebbleGeo = sd.ellipsoid(0, 0.06, 0, 0.22, 0.07, 0.16);
-  const fgLeft = piece(pebbleGeo, [-0.28, -0.02, -0.22, 0.28, 0.16, 0.22], 0xebd7cb, {
-    seed: 51, lumps: 0.5, dents: 1, detail: 40, floor: 0, material: { shine: 0.2, wax: 0.4, fast: true },
+  // Large soft foreground shapes tucked near the bottom edges of 9:16 so the lower strip feels framed and blurred.
+  // Hidden on wide 16:9 views where they would clip awkwardly at the bottom edge.
+  const fgGroup = new THREE.Group();
+  const fgShape = op.noise(op.blend(0.12,
+    sd.ellipsoid(-0.2, 0.08, 0, 0.55, 0.16, 0.36),
+    sd.ellipsoid(0.32, 0.07, 0.1, 0.42, 0.14, 0.3)), 5.5, 0.02, 51);
+  const fgLeft = piece(fgShape, [-0.88, -0.04, -0.5, 0.88, 0.32, 0.5], 0xebd7cb, {
+    seed: 51, lumps: 0.5, dents: 1, detail: 30, floor: 0, material: { shine: 0.18, wax: 0.4, fast: true },
   });
-  fgLeft.position.set(-1.05, 0, 1.95);
-  fgLeft.rotation.y = 0.55;
+  fgLeft.position.set(-1.18, 0, 3.05);
+  fgLeft.rotation.y = 0.35;
+  fgLeft.scale.set(1.25, 1.0, 1.25);
   const fgRight = fgLeft.clone();
-  fgRight.position.set(1.1, 0, 1.75);
-  fgRight.scale.set(0.85, 0.9, 0.95);
-  fgRight.rotation.y = -0.4;
-  const fgCrumb = piece(sd.sphere(0, 0.055, 0, 0.07), [-0.11, -0.02, -0.11, 0.11, 0.15, 0.11], rimCol, {
-    seed: 52, lumps: 0.7, dents: 0, detail: 44, floor: 0, material: { shine: 0.2, fast: true },
-  });
-  fgCrumb.position.set(-0.25, 0, 2.15);
-  const fgCrumb2 = fgCrumb.clone();
-  fgCrumb2.position.set(0.45, 0, 1.9);
-  fgCrumb2.scale.setScalar(0.8);
-  scene.add(fgLeft, fgRight, fgCrumb, fgCrumb2);
+  fgRight.position.set(1.12, 0, 3.25);
+  fgRight.rotation.y = -2.7;
+  fgRight.scale.set(1.1, 0.9, 1.15);
+  fgGroup.add(fgLeft, fgRight);
+  fgGroup.visible = aspect < 1;
+  scene.add(fgGroup);
 
-  // Soft blended clay clouds positioned inside the top safe zone and clear of the cherry stem.
+  // Soft blended clay clouds positioned inside the top safe zone and well clear of the cherry and scoops.
   const cloudShape = op.noise(op.blend(0.11,
     sd.sphere(0, 0.04, 0, 0.44),
     sd.sphere(-0.4, -0.06, 0.02, 0.3),
@@ -251,20 +252,20 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   cloudBase.castShadow = false;
   cloudBase.receiveShadow = false;
   const cloud2 = cloudBase.clone();
-  cloudBase.position.set(-1.08, 2.72, -2.8);
-  cloudBase.scale.setScalar(0.66);
-  cloud2.position.set(1.08, 2.02, -3.0);
-  cloud2.scale.set(0.64, 0.6, 0.64);
+  cloudBase.position.set(-1.45, 2.52, -2.8);
+  cloudBase.scale.setScalar(0.58);
+  cloud2.position.set(1.12, 2.02, -3.0);
+  cloud2.scale.set(0.62, 0.58, 0.62);
   cloud2.rotation.y = Math.PI;
   scene.add(cloudBase, cloud2);
   const clouds = [cloudBase, cloud2];
 
-  // Frame-aligned timing constants (12 fps = 1/12 s) so every landing hits its full squash pose on frame.
+  // Frame-aligned timing constants (12 fps = 1/12 s) with 6-7 frame falls so every drop reads clearly before squashing.
   const F = 1 / 12, EPS = 0.001;
-  const START1 = 4 * F - EPS, LAND1 = 8 * F - EPS;
-  const START2 = 15 * F - EPS, LAND2 = 19 * F - EPS;
-  const START3 = 28 * F - EPS, LAND3 = 32 * F - EPS;
-  const STARTC = 40 * F - EPS, LANDC = 44 * F - EPS;
+  const START1 = 2 * F - EPS, LAND1 = 8 * F - EPS;
+  const START2 = 13 * F - EPS, LAND2 = 19 * F - EPS;
+  const START3 = 26 * F - EPS, LAND3 = 32 * F - EPS;
+  const STARTC = 37 * F - EPS, LANDC = 44 * F - EPS;
   const ANT_START = 50 * F - EPS, TIP_START = 53 * F - EPS, TIP_END = 66 * F - EPS;
 
   const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -293,18 +294,18 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   const settle = (t, t0, t1) => 1 - kit.ease.inOut(clamp((t - t0) / (t1 - t0)));
 
   return {
-    resize: fit,
+    resize: (a) => { fit(a); fgGroup.visible = a < 1; },
     update(time) {
       const t = ((time % 6) + 6) % 6;
       const loopA = (t / 6) * Math.PI * 2;
-      clouds[0].position.x = -1.08 + 0.08 * Math.sin(loopA);
-      clouds[1].position.x = 1.08 + 0.08 * Math.sin(loopA + Math.PI);
+      clouds[0].position.x = -1.45 + 0.08 * Math.sin(loopA);
+      clouds[1].position.x = 1.12 + 0.08 * Math.sin(loopA + Math.PI);
 
-      // Start heights keep every scoop and cherry strictly above the frame edge on its first drop frame in 9:16 and 16:9.
-      const p1 = dropPose(t, START1, LAND1, 4.4);
-      const p2 = dropPose(t, START2, LAND2, 3.8);
-      const p3 = dropPose(t, START3, LAND3, 3.3);
-      const pc = dropPose(t, STARTC, LANDC, 2.8);
+      // Drop heights start strictly above both 9:16 and 16:9 frames with visible multi-frame falls.
+      const p1 = dropPose(t, START1, LAND1, 4.1);
+      const p2 = dropPose(t, START2, LAND2, 3.6);
+      const p3 = dropPose(t, START3, LAND3, 3.1);
+      const pc = dropPose(t, STARTC, LANDC, 2.6);
 
       const tipping = t >= TIP_START;
       const tipHide = t >= TIP_END;
@@ -319,22 +320,20 @@ export function build({ THREE, kit, scene, camera, aspect }) {
       conePivot.rotation.z = (coneDip + coneRecoil + ant) * settle(t, 5.65, 5.92);
       conePivot.position.y = 0.09 + 0.025 * (damp(t, LAND1, -1, 3, 9) + damp(t, LAND2, -0.7, 3, 9) + damp(t, LAND3, -0.7, 3, 9)) * settle(t, 5.5, 5.9);
 
-      // First hinge cleanly over the left rim edge (0..0.32), then roll/tumble off left staying above y = 0 in both aspects.
+      // First lift clear over the left rim (0..0.32), then fall left in one smooth downward arc past both frame edges.
       tipPivot.visible = !tipHide;
       if (tipping && !tipHide) {
         const u = clamp((t - TIP_START) / (TIP_END - TIP_START));
         if (u < 0.32) {
           const p = u / 0.32;
-          tipPivot.position.set(rimHingeX - 0.18 * p * p, H + 0.14 * Math.sin(p * Math.PI), 0);
+          tipPivot.position.set(rimHingeX - 0.18 * p * p, H + 0.12 * Math.sin(p * Math.PI), 0);
           tipPivot.rotation.z = 1.15 * kit.ease.inOut(p);
         } else {
-          // Slide & bounce left off-screen well past x = -7.0 on its side so every scoop stays above y = 0 in both aspects.
+          // Smooth monotonic fall off-left (no mid-air bounce), keeping the lowest scoop above y = 0 until off screen.
           const p = (u - 0.32) / 0.68;
-          const x = rimHingeX - 0.18 - 7.4 * p * (0.45 + 0.55 * p);
-          const groundY = 0.58;
-          const arcY = p < 0.4
-            ? groundY + (H - groundY) * (1 - (p / 0.4) ** 2)
-            : groundY + 0.3 * Math.abs(Math.sin(((p - 0.4) / 0.6) * Math.PI * 1.5)) * (1 - p * 0.45);
+          const x = rimHingeX - 0.18 - 7.6 * p * (0.45 + 0.55 * p);
+          const endY = 0.24;
+          const arcY = H - (H - endY) * p * p;
           tipPivot.position.set(x, arcY, 0);
           tipPivot.rotation.z = 1.15 + 0.42 * kit.ease.out(p);
         }
