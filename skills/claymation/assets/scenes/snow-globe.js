@@ -15,10 +15,10 @@ export function build({ THREE, kit, scene, camera, aspect }) {
 
   // On 9:16 phones, TikTok/Reels/Shorts cover the top 288 px, bottom 672 px and right 192 px of 1080x1920.
   const fit = (a) => kit.frame(camera, a, {
-    target: a < 1 ? [0.22, 0.82, 0] : [0, 1.38, 0],
+    target: a < 1 ? [0.22, 0.86, 0] : [0, 1.38, 0],
     dir: a < 1 ? [0.06, 0.2, 1] : [0.08, 0.24, 1],
-    width: a < 1 ? 3.8 : 5.8,
-    height: a < 1 ? 6.6 : 3.9,
+    width: a < 1 ? 3.85 : 6.2,
+    height: a < 1 ? 6.7 : 4.3,
     fov: 30, tallFov: 30,
   });
   fit(aspect);
@@ -51,7 +51,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   fgGroup.visible = aspect < 1;
   scene.add(fgGroup);
 
-  // Pale softly blurred background snowflakes/bokeh dots? No — keep it subtle with two tiny holly berries beside the base.
+  // Two glossy holly berries resting on the mat beside the wooden base.
   const berryMat = kit.bead(0xc83a3e, { gloss: 0.82 });
   const berryGeo = new THREE.SphereGeometry(0.085, 16, 12);
   [[-1.12, 0.085, 0.68], [-0.96, 0.072, 0.82]].forEach(([bx, by, bz], idx) => {
@@ -111,32 +111,32 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   });
   globe.add(mound);
 
-  // Little cozy cabin tucked behind right inside the globe, with a clearly visible warm glowing window.
+  // Little cozy cabin perched on top of the snow mound so the door and warm glowing window both show clearly.
   const cabin = new THREE.Group();
-  cabin.position.set(0.42, moundY + 0.11, -0.2);
+  cabin.position.set(0.42, moundY + 0.25, -0.2);
   cabin.rotation.y = -0.32;
-  const wallBox = piece(sd.box(0, 0.21, 0, 0.23, 0.21, 0.19, 0.035), [-0.3, -0.04, -0.26, 0.3, 0.46, 0.26], cabinCol, {
+  const wallBox = piece(sd.box(0, 0.21, 0, 0.24, 0.21, 0.19, 0.035), [-0.31, -0.04, -0.26, 0.31, 0.46, 0.26], cabinCol, {
     seed: 12, lumps: 0.4, dents: 1, detail: 56, floor: null,
   });
   const roofShape = op.intersect(
-    op.rotateZ(sd.box(0, 0, 0, 0.23, 0.23, 0.24, 0.04), Math.PI / 4),
-    sd.box(0, 0.12, 0, 0.38, 0.16, 0.3, 0.02),
+    op.rotateZ(sd.box(0, 0, 0, 0.24, 0.24, 0.24, 0.04), Math.PI / 4),
+    sd.box(0, 0.12, 0, 0.39, 0.16, 0.3, 0.02),
   );
-  const roof = piece(roofShape, [-0.42, -0.08, -0.32, 0.42, 0.34, 0.32], snowCol, {
+  const roof = piece(roofShape, [-0.43, -0.08, -0.32, 0.43, 0.34, 0.32], snowCol, {
     seed: 13, lumps: 0.55, dents: 1, detail: 56, floor: null, material: { shine: 0.18, wax: 0.9 },
   });
   roof.position.y = 0.37;
-  const door = piece(sd.box(0, 0.12, 0.18, 0.075, 0.12, 0.03, 0.015), [-0.12, -0.02, 0.12, 0.12, 0.27, 0.24], doorCol, {
+  const door = piece(sd.box(-0.08, 0.12, 0.185, 0.068, 0.12, 0.03, 0.015), [-0.19, -0.02, 0.12, 0.04, 0.27, 0.25], doorCol, {
     seed: 14, lumps: 0.2, dents: 0, detail: 70, floor: null,
   });
   const winGlow = new THREE.Mesh(
-    new THREE.SphereGeometry(0.062, 12, 10),
+    new THREE.SphereGeometry(0.052, 12, 10),
     new THREE.MeshBasicMaterial({ color: winCol, toneMapped: false }),
   );
   winGlow.scale.set(1.0, 1.0, 0.4);
-  winGlow.position.set(0.09, 0.25, 0.185);
+  winGlow.position.set(0.11, 0.25, 0.188);
   const cabinLight = new THREE.PointLight(0xffb454, 0.36, 1.6, 2);
-  cabinLight.position.set(0.08, 0.28, 0.36);
+  cabinLight.position.set(0.1, 0.28, 0.36);
   cabin.add(wallBox, roof, door, winGlow, cabinLight);
   globe.add(cabin);
 
@@ -170,9 +170,10 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   const pBody = piece(pTorso, [-0.34, -0.04, -0.32, 0.34, 0.74, 0.32], penguinCol, {
     seed: 21, lumps: 0.55, dents: 2, detail: 64, floor: null,
   });
+  // Keep the belly below the scarf line so the red band wraps unbroken across the chest.
   const pBelly = piece(
-    op.skin(pTorso, sd.ellipsoid(0, 0.27, 0.24, 0.18, 0.22, 0.2), 0.028, 0.025),
-    [-0.28, 0.02, 0.04, 0.28, 0.58, 0.34],
+    op.skin(pTorso, sd.ellipsoid(0, 0.21, 0.24, 0.18, 0.17, 0.2), 0.026, 0.022),
+    [-0.28, 0.02, 0.04, 0.28, 0.44, 0.34],
     bellyCol,
     { seed: 22, lumps: 0.35, dents: 0, detail: 68, floor: null },
   );
@@ -187,12 +188,12 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   });
   const scarfPts = Array.from({ length: 18 }, (_, i) => {
     const a = (i / 18) * Math.PI * 2;
-    return [Math.cos(a) * 0.23, 0.39 + 0.01 * Math.sin(a * 2), Math.sin(a) * 0.22];
+    return [Math.cos(a) * 0.258, 0.385 + 0.01 * Math.sin(a * 2), Math.sin(a) * 0.255];
   });
   scarfPts.push(scarfPts[0]);
   const scarf = piece(
-    op.union(sd.coil(scarfPts, 0.044), sd.capsule([0.11, 0.37, 0.21], [0.16, 0.23, 0.26], 0.04, 0.03)),
-    [-0.31, 0.12, -0.3, 0.31, 0.48, 0.35],
+    op.union(sd.coil(scarfPts, 0.044), sd.capsule([0.11, 0.38, 0.23], [0.16, 0.21, 0.27], 0.04, 0.03)),
+    [-0.33, 0.12, -0.33, 0.33, 0.48, 0.36],
     scarfCol,
     { seed: 25, lumps: 0.45, dents: 1, detail: 72, floor: null },
   );
@@ -264,26 +265,32 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   glass.renderOrder = 10;
   globe.add(glass);
 
-  // One rounded-end curved highlight ribbon on the upper-left glass face so it reads unmistakably as glass.
-  const hiPts = Array.from({ length: 12 }, (_, i) => {
-    const a = 0.52 + (i / 11) * 0.62;
+  // One tapered highlight ribbon mesh on the upper-left glass face (single transparent pass, no doubled cap discs).
+  const hiPts = Array.from({ length: 14 }, (_, i) => {
+    const a = 0.5 + (i / 13) * 0.66;
     const az = -0.58;
     const hr = R - 0.01;
     return new THREE.Vector3(Math.sin(az) * Math.sin(a) * hr, domeCenterY + Math.cos(a) * hr, Math.cos(az) * Math.sin(a) * hr);
   });
-  const hiR = 0.044;
-  const hiGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hiPts), 16, hiR, 8, false);
-  const hiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.64, depthWrite: false });
+  const hiCurve = new THREE.CatmullRomCurve3(hiPts);
+  const hiSegs = 24, hiRadSegs = 8, hiR = 0.048;
+  const hiGeo = new THREE.TubeGeometry(hiCurve, hiSegs, 1, hiRadSegs, false);
+  const posAttr = hiGeo.attributes.position, center = new THREE.Vector3();
+  for (let i = 0; i <= hiSegs; i++) {
+    const u = i / hiSegs;
+    const r = hiR * Math.sin(u * Math.PI) ** 0.55;
+    hiCurve.getPointAt(u, center);
+    for (let j = 0; j <= hiRadSegs; j++) {
+      const idx = i * (hiRadSegs + 1) + j;
+      const dx = posAttr.getX(idx) - center.x, dy = posAttr.getY(idx) - center.y, dz = posAttr.getZ(idx) - center.z;
+      posAttr.setXYZ(idx, center.x + dx * r, center.y + dy * r, center.z + dz * r);
+    }
+  }
+  hiGeo.computeVertexNormals();
+  const hiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.62, depthWrite: false });
   const highlight = new THREE.Mesh(hiGeo, hiMat);
   highlight.renderOrder = 11;
-  const capGeo = new THREE.SphereGeometry(hiR, 10, 8);
-  const hiCapA = new THREE.Mesh(capGeo, hiMat);
-  hiCapA.position.copy(hiPts[0]);
-  hiCapA.renderOrder = 11;
-  const hiCapB = new THREE.Mesh(capGeo, hiMat);
-  hiCapB.position.copy(hiPts[hiPts.length - 1]);
-  hiCapB.renderOrder = 11;
-  globe.add(highlight, hiCapA, hiCapB);
+  globe.add(highlight);
 
   // Helper to clamp any snowflake strictly inside the dome sphere (with safety margin).
   const safeR = R - 0.14;
@@ -304,17 +311,19 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     update(time) {
       const t = ((time % 6) + 6) % 6;
 
-      // Globe shake (0.5..1.5 s) with quick damped settle back onto exact rest before t = 2.0.
+      // Globe shake (0.5..1.5 s) lifted high enough that the tilted base edge stays strictly above the mat (y = 0.05).
       if (t >= SHAKE_START && t < SHAKE_END) {
         const u = (t - SHAKE_START) / (SHAKE_END - SHAKE_START);
         const env = Math.sin(u * Math.PI);
-        globe.rotation.z = 0.22 * env * Math.sin(u * Math.PI * 5);
-        globe.position.set(0.14 * env * Math.sin(u * Math.PI * 5), 0.04 + 0.18 * env, 0);
+        const rot = 0.22 * env * Math.sin(u * Math.PI * 5);
+        globe.rotation.z = rot;
+        globe.position.set(0.14 * env * Math.sin(u * Math.PI * 5), 0.04 + 0.26 * env + Math.abs(Math.sin(rot)) * 1.0, 0);
       } else if (t >= SHAKE_END && t < 2.0) {
         const dt = t - SHAKE_END;
         const decay = Math.exp(-dt * 8) * (1 - clamp((t - 1.82) / 0.18));
-        globe.rotation.z = 0.06 * Math.sin(dt * Math.PI * 6) * decay;
-        globe.position.set(0.03 * Math.sin(dt * Math.PI * 6) * decay, 0.04, 0);
+        const rot = 0.06 * Math.sin(dt * Math.PI * 6) * decay;
+        globe.rotation.z = rot;
+        globe.position.set(0.03 * Math.sin(dt * Math.PI * 6) * decay, 0.04 + Math.abs(Math.sin(rot)) * 1.0, 0);
       } else {
         globe.rotation.z = 0;
         globe.position.set(0, 0.04, 0);
@@ -341,7 +350,8 @@ export function build({ THREE, kit, scene, camera, aspect }) {
           const u = (t - SHAKE_START) / (SHAKE_END - SHAKE_START);
           const lift = kit.ease.out(u);
           const swirlA = f.ang + u * 2.8;
-          const sr = f.rad * (0.65 + 0.35 * Math.sin(u * Math.PI + f.seed));
+          // Envelope is 0 at u=0 and u=1 so flakes never jump across the shake start/end boundaries.
+          const sr = f.rad * (1 - 0.35 * Math.sin(u * Math.PI) * (0.5 + 0.5 * Math.sin(f.seed)));
           fx = Math.cos(swirlA) * sr;
           fz = Math.sin(swirlA) * sr;
           fy = f.restY + (f.maxSwirlY - f.restY) * lift;
@@ -350,7 +360,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
           const fallDur = 3.1 + f.delay * 0.4;
           const u = clamp((t - fallStart) / fallDur);
           const fall = kit.ease.inOut(u);
-          const wobble = (1 - fall) * 0.16;
+          const wobble = (1 - fall) * 0.16 * clamp((t - SHAKE_END) / 0.5);
           const swirlA = f.ang + 2.8 * (1 - fall);
           fx = Math.cos(swirlA) * f.rad + Math.sin(t * 2.2 + f.seed) * wobble;
           fz = Math.sin(swirlA) * f.rad + Math.cos(t * 1.9 + f.seed) * wobble;
