@@ -26,6 +26,26 @@ const render = (scene, ...args) => execFileSync(
   { encoding: 'utf8', stdio: 'pipe' },
 );
 const bunny = path.join(skill, 'assets/scenes/bunny.js');
+test('a file without build() and a directory both give one clear scene error', () => {
+  const noBuild = path.join(tmp, 'not-a-scene.mjs');
+  fs.writeFileSync(noBuild, 'export const meta = { seconds: 1 };\n');
+
+  for (const [target, expected] of [
+    [noBuild, `Not a claymation scene: ${noBuild}. A scene must export function build(ctx).`],
+    [tmp, `Scene path is a directory, not a scene file: ${tmp}. A scene must export function build(ctx).`],
+  ]) {
+    let err;
+    try {
+      render(target, '--still', '0', '--out', path.join(tmp, 'invalid-scene'));
+    } catch (e) {
+      err = e;
+    }
+    assert.ok(err, `expected ${target} to fail`);
+    assert.equal(err.status, 1);
+    assert.equal(err.stderr, `${expected}\n`);
+  }
+});
+
 
 test('--nolens renders tone-mapped sRGB brightness, not dark linear values', () => {
   const withLens = path.join(tmp, 'with-lens'), noLens = path.join(tmp, 'no-lens');
@@ -569,8 +589,11 @@ export function build({ kit, scene, camera, aspect }) {
     assert.notDeepEqual(fixedPx1, fixedPx2, '--serve reload reflects edited scene');
 
     // Invalid requests return ok:false without killing the server.
+    fs.writeFileSync(path.join(tmp, 'serve-no-build.mjs'), 'export const meta = {};\n');
     for (const badReq of [
       { scene: path.join(tmp, 'missing.js'), out: path.join(tmp, 'nope') },
+      { scene: tmp, out: path.join(tmp, 'nope') },
+      { scene: path.join(tmp, 'serve-no-build.mjs'), out: path.join(tmp, 'nope') },
       { scene: bunny, size: 'constructor', out: path.join(tmp, 'nope') },
       { scene: bunny, size: '100x200x300', out: path.join(tmp, 'nope') },
       { scene: bunny, grain: -1, out: path.join(tmp, 'nope') },
@@ -584,6 +607,11 @@ export function build({ kit, scene, camera, aspect }) {
     ]) {
       const rErr = await ask(badReq);
       assert.equal(rErr.ok, false);
+      if (badReq.scene === tmp) {
+        assert.equal(rErr.error, `Scene path is a directory, not a scene file: ${tmp}. A scene must export function build(ctx).`);
+      } else if (badReq.scene.endsWith('serve-no-build.mjs')) {
+        assert.equal(rErr.error, `Not a claymation scene: ${badReq.scene}. A scene must export function build(ctx).`);
+      }
     }
 
     // Resize dynamically and render clear PNG on the same warm context.
