@@ -2111,7 +2111,7 @@ function moving({ group, head, body, headAt, tailT, frame, plump: p, seeing, bod
       r.face(n + '3', Q.setFromEuler(E.set(0, yaws[n] ?? 0, -(paws[n] ?? 0))).clone());
     }
     if (tailT) for (let k = 0; k < 3; k++) b['tail' + k].quaternion.setFromEuler(E.set(frame ? 0 : wag * 0.12, wag * (frame ? 0.34 : 0.16), -tail * 0.3));
-    if (S && tailT) { const [up, lift] = offGround(y, pitch, tail); b.tail0.position.x += up * Math.sin(pitch); b.tail0.position.y += up * Math.cos(pitch); b.tail0.quaternion.premultiply(Q.setFromEuler(E.set(0, 0, lift))); }
+    if (S && tailT) { const ease = Math.min(1, sit * 4), [up, lift] = offGround(y, pitch, tail).map((v) => v * ease); b.tail0.position.x += up * Math.sin(pitch); b.tail0.position.y += up * Math.cos(pitch); b.tail0.quaternion.premultiply(Q.setFromEuler(E.set(0, 0, lift))); }
     for (const e of seeing) e.scale.y = blink ? 0.12 : 1;
     r.update();
   }

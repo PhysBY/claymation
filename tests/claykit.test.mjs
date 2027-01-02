@@ -153,6 +153,14 @@ test('a critter sits down and gets up again without moving a paw', () => {
     assert.ok(sat.neck.y - sat.rump.y > 0.06 + 0.15 * legs, `${what}: and the chest stays up`);
     assert.ok(look(0).rump.distanceTo(stand.rump) < 1e-6, `${what}: up again`);
   }
+  // A tail held low is lifted off the ground little by little, not at the first bit of sitting.
+  const low = critter({ legs: 0, plump: 1.3, tail: 'brush', detail: 40 }), q = low.body.geometry.attributes.position; let was = null, jump = 0;
+  for (let i = 0; i <= 50; i++) {
+    low.pose({ sit: i / 50, tail: -1 }); const now = Float32Array.from(q.array);
+    if (was) for (let k = 0; k < now.length; k++) jump = Math.max(jump, Math.abs(now[k] - was[k]));
+    was = now;
+  }
+  assert.ok(jump < 0.05, `the tail does not jump (${jump.toFixed(3)})`);
   assert.throws(() => critter({ pose: 'loaf', detail: 16 }).pose({ sit: 1 }), /can sit down/);
 });
 
