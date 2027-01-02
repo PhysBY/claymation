@@ -43,7 +43,7 @@ function mountPage({ demo = false, navigator = undefined } = {}) {
   assert.ok(scriptMatch, 'module script exists');
   const body = scriptMatch[1]
     .replace(/import\s+\{[^}]+\}\s+from\s+'[^']+';\s*/g, '')
-    .replace('stage = await mountStage({ scene: \'./scene.js\', params: q });', 'stage = __stage;');
+    .replace(/stage = await mountStage\([^;]*\);/, 'stage = __stage;');
   const context = {
     __stage: stage,
     createClaySounds: () => sound,
