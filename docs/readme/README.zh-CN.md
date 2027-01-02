@@ -52,7 +52,7 @@ npx claymation bunny.js --mp4      # --webp, --gif, --still 0.5 --size 4k, --glb
 
 完整的示例代码见<a href="../../README.md#without-an-agent">英文版</a>。想把它放进自己的网页，或者放进 React、Vue、Svelte 项目里，请看 <a href="../library.md">docs/library.md</a>（英文）；黏土字和标志、画和贴纸，以及导出，也都在里面讲到了。
 
-命令行加上 `--watch`，每次保存文件都会重新渲染静帧；`--glb` 可以导出给 Blender 使用。如果 npm 12 报错“Could not locate the bindings file”，通常是 `gl` 还没构建：先运行 `npm install-scripts approve gl`，再运行 `npm rebuild gl` 就行。
+`--watch` 要和 `--still` 一起用，例如 `npx claymation bunny.js --still 0.5 --watch`，每次保存文件都会重新渲染静帧；`--glb` 可以导出给 Blender 使用。如果 npm 12 报错“Could not locate the bindings file”，通常是 `gl` 还没构建：先运行 `npm install-scripts approve gl`，再运行 `npm rebuild gl` 就行。
 
 在网页里，同一套场景文件可以直接实时运行。拿英文版的气球小岛示例来说，连同 three.js 一起大约下载 240 KB。`clear` 会去掉纸张背景，让小岛浮在你选的任何颜色上；画布保持自己的尺寸，只在屏幕上可见时播放，也会照顾开启“减少动态效果”的读者，让画面保持静止。
 
