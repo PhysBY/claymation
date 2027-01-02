@@ -125,6 +125,33 @@ export default function Clay() {
 
 Then put `<Clay />` on any page, with `import Clay from './clay';` in `app/page.js`. `'use client'` lets the component use the browser, and the effect runs only there, so nothing is sculpted on the server. Import the scene in this file: a server page can't hand it over as a prop.
 
+In Astro, save this as `src/components/Clay.astro`:
+
+```astro
+<clay-stage style="display: block; aspect-ratio: 16 / 9"></clay-stage>
+
+<script>
+  import { mountStage } from 'claymation/mount';
+  import * as island from 'claymation/scenes/balloon-hill.js';
+
+  class ClayStage extends HTMLElement {
+    stage?: ReturnType<typeof mountStage>;
+    connectedCallback() {
+      const canvas = this.appendChild(document.createElement('canvas'));
+      canvas.style.cssText = 'display: block; width: 100%; height: 100%';
+      this.stage = mountStage({ scene: island, canvas, clear: true });
+    }
+    disconnectedCallback() {
+      this.replaceChildren();
+      this.stage?.then((s) => s.dispose());
+    }
+  }
+  customElements.define('clay-stage', ClayStage);
+</script>
+```
+
+Then put `<Clay />` on any page, with `import Clay from '../components/Clay.astro';` in its frontmatter (the path is relative to the page, so a page in `src/pages/blog/` needs `../../components/Clay.astro`). Astro runs the `<script>` only in the browser, so nothing is sculpted at build time. The stage lives in a custom element: it is mounted on a new canvas when `<clay-stage>` comes onto the page, and disposed when it leaves. With Astro's view transitions (`<ClientRouter />`) that happens on every navigation, so the island is there again after going to another page and back. Tried with Astro 7.5.8, three 0.188.0 and claymation 1.9.0.
+
 People, places, cuts and sound are in the kit as well: `claymation/scenes/pie.js` is a whole film in five shots. What each can do is in [characters.md](../skills/claymation/references/characters.md) and [film.md](../skills/claymation/references/film.md).
 
 The pieces are there on their own too, for a three.js app of your own: `piece()`, `clay()`, `claySet()` and the rest from `claymation/kit`, the lens from `claymation/post`, `createStage()` from `claymation/stage`, people from `claymation/folk`, places from `claymation/sets`, and `soundtrack()` from `claymation/sound`. Types are included (add `@types/three@0.162` for three's own).
