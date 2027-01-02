@@ -28,6 +28,8 @@
 - Three badges: [Trendshift](https://trendshift.io/repositories/435966), where claymation was the number one JavaScript repository of the day on 29 December 2026, and [Trendoday Rising](https://trendoday.com/github/rising/2026/12/28) and [Upstar](https://upstar.dev/r/fournarin/claymation), where it was number one on 28 December, among agent skills on Upstar.
 
 ### Added
+- Three scenes for the playground: a little steam train on its track, by 73anthonyL (#422), and two tall ones for a phone, an ice cream that gets one scoop too many (#425) and a snow globe that gets a shake (#427), by Saurav-kan.
+- "Draw one for me" knows a hedgehog. By Saurav-kan (#424).
 - The creatures can get the hiccups: three little jumps, a wait for a fourth that never comes, and relief. `life.play('hiccup')`. By mo0skoza (#416).
 - Comma and period step one frame back or forward in the stage viewer, and S and F save a picture and go full screen in the playground. By kami2k1 (#411, #413).
 - How to put a scene on a Next.js page, in `docs/library.md`. By morizhafi (#410).
