@@ -1050,9 +1050,11 @@ if (still != null) {
   // soft clay gradients that a 256-colour GIF bands, at a fraction of the size: prefer it where it is shown.
   // The fps filter only repeats (or drops) whole frames, so a held pose stays one crisp picture. Not minterpolate or
   // framerate, which would draw in-betweens and lose the stop-motion.
+  // H.264 takes even sizes only, so an odd one (1200x675) loses its last row or column.
+  const even = W % 2 || H % 2 ? ',crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0' : '';
   // ffmpeg converts RGB to BT.601 unless it is told otherwise, but players expect HD video to be BT.709.
   // Older versions take the metadata from the options and newer ones take it from the frames, so both are set.
-  const mp4Filters = `fps=${mp4Fps},scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709`;
+  const mp4Filters = `fps=${mp4Fps}${even},scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709`;
   const mp4ColorMetadata = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
   if (wantMp4) startEncoder(`mp4 ${out}.mp4`, `${out}.mp4`, ['-vf', mp4Filters, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', ...mp4ColorMetadata, '-crf', '17', '-movflags', '+faststart', `${out}.mp4`]);
   if (wantWebp) {

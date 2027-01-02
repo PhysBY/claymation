@@ -117,9 +117,17 @@ export async function mountStage({ scene, canvas, params = new URLSearchParams()
   if (button && params.get('ui') !== '0') { button.hidden = false; button.onclick = () => (playing ? pause() : play()); label(); }
 
   const onKey = (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, button, a, dialog, [contenteditable]')) return;
     if (e.code === 'Space') { e.preventDefault(); playing ? pause() : play(); }
+    if (e.key === ',' || e.key === '.') {
+      e.preventDefault();
+      pause();
+      const { seconds, fps } = stage.meta;
+      const count = Math.max(1, Math.round(seconds * fps));
+      const by = e.key === ',' ? -1 : 1;
+      stage.shoot(((Math.max(0, stage.clock.frame) + by + count) % count) / fps);
+    }
     if (e.key === 's') { stage.redraw(); canvas.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `clay-${stage.clock.frame}.png`; a.click(); }); }
   };
   if (keys) addEventListener('keydown', onKey);

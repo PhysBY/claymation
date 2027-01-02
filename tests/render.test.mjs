@@ -387,10 +387,20 @@ test('video ffmpeg pipeline writes valid mp4/webp/gif and propagates fatal encod
   assert.ok(webp.length > 200 && webp.subarray(0, 4).toString('ascii') === 'RIFF', 'valid webp output');
   assert.ok(gif.length > 200 && gif.subarray(0, 6).toString('ascii') === 'GIF89a', 'valid gif output');
 
-  // Odd dimensions fail libx264 yuv420p; render.mjs must exit non-zero and remove the partial mp4.
-  const badOut = path.join(tmp, 'odd-mp4');
-  assert.throws(() => render(bunny, '--size', '161x121', '--seconds', '0.25', '--fps', '8', '--mp4', '--out', badOut));
+  // One row of pixels leaves nothing once it is rounded to even; render.mjs must exit non-zero and remove the partial mp4.
+  const badOut = path.join(tmp, 'flat-mp4');
+  assert.throws(() => render(bunny, '--size', '160x1', '--seconds', '0.25', '--fps', '8', '--mp4', '--out', badOut));
   assert.ok(!fs.existsSync(`${badOut}.mp4`), 'partial mp4 cleaned up after fatal ffmpeg error');
+});
+
+test('--mp4 takes an odd --size and rounds it down to an even one', (t) => {
+  try { for (const bin of ['ffmpeg', 'ffprobe']) execFileSync(bin, ['-version'], { stdio: 'ignore' }); } catch { t.skip('ffmpeg or ffprobe not installed'); return; }
+  for (const [size, want] of [['161x121', '160,120'], ['160x121', '160,120'], ['161x120', '160,120']]) {
+    const out = path.join(tmp, `odd-${size}`);
+    render(bunny, '--size', size, '--seconds', '0.25', '--fps', '8', '--mp4', '--out', out);
+    const got = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', `${out}.mp4`], { encoding: 'utf8' });
+    assert.equal(got.trim(), want, size);
+  }
 });
 
 // A ball that jumps to a new place on every pose, so that a frame blended from two poses would match neither.
