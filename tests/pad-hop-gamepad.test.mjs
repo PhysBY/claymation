@@ -115,14 +115,29 @@ test('left stick hops once per push with deadzone hysteresis', async () => {
   page.frame();
   assert.deepEqual(page.calls.hops, ['up']);
 
-  // Return to neutral, then push right, then snap directly to down.
+  // Return to neutral, push right, then roll straight to down without centring: still one hop until released.
   pads = [makePad({ axes: [0, 0.1] })];
   page.frame();
   pads = [makePad({ axes: [0.85, 0.2] })];
   page.frame();
   pads = [makePad({ axes: [0.1, 0.9] })];
   page.frame();
-  assert.deepEqual(page.calls.hops, ['up', 'right', 'down']);
+  assert.deepEqual(page.calls.hops, ['up', 'right']);
+
+  // Noisy diagonal hold must hop only once across many frames.
+  pads = [makePad({ axes: [0, 0] })];
+  page.frame();
+  for (let i = 0; i < 60; i++) {
+    const jitter = i % 2 === 0 ? 0.01 : -0.01;
+    pads = [makePad({ axes: [0.7 + jitter, -0.7 + jitter] })];
+    page.frame();
+  }
+  assert.equal(page.calls.hops.length, 3, 'noisy diagonal hold fires only once');
+  pads = [makePad({ axes: [0, 0] })];
+  page.frame();
+  pads = [makePad({ axes: [0.1, 0.9] })];
+  page.frame();
+  assert.equal(page.calls.hops.at(-1), 'down');
 });
 
 test('A button hops forward and restarts after a splash; Start pauses like P', async () => {
@@ -154,9 +169,15 @@ test('A button hops forward and restarts after a splash; Start pauses like P', a
   pads = [makePad()];
   page.frame();
 
-  // After game over (past 0.6s grace), A restarts once.
+  // After game over, A is ignored within the 0.6s grace window, then restarts once past it.
   page.live.game.state = 'over';
   page.live.game.overAt = 1.0;
+  page.live.game.t = 1.3;
+  pads = [makePad({ buttons: { 0: true } })];
+  page.frame();
+  assert.equal(page.calls.restarts, 0);
+  pads = [makePad()];
+  page.frame();
   page.live.game.t = 2.0;
   pads = [makePad({ buttons: { 0: true } })];
   page.frame();

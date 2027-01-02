@@ -145,7 +145,7 @@
       const ax = axes?.[0] || 0, ay = axes?.[1] || 0;
       const mag = Math.max(Math.abs(ax), Math.abs(ay));
       if (mag < STICK_OFF) return '';
-      if (mag < STICK_ON) return last;
+      if (last || mag < STICK_ON) return last;
       return Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 'right' : 'left') : (ay > 0 ? 'down' : 'up');
     };
     const pollGamepads = () => {
