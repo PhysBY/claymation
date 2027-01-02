@@ -130,6 +130,7 @@ test('confetti flies up and comes down, the same way for the same seed', () => {
   assert.equal(new Set(one.children.map((m) => m.material)).size, 5); assert.equal(new Set(fx.confetti({ colors: ['#ffffff', 0x222222] }).children.map((m) => m.material)).size, 2);
   assert.ok(Math.abs(top(fx.confetti({ seed: 4, size: 2 }), 0.45) - 2 * top(one, 0.45)) < 1e-9);
   assert.throws(() => fx.confetti({ colour: 1 }), /colour/); assert.throws(() => fx.confetti({ colors: [] }), /colors/);
+  globalThis.CLAY_DRAFT = 0.5; try { assert.ok(fx.confetti().children.every((m) => m.geometry.index.count > 0), 'nothing is left of confetti in a --draft'); } finally { delete globalThis.CLAY_DRAFT; }
 });
 
 test('every sound can be heard, does not clip, and the instruments are in tune', () => {
