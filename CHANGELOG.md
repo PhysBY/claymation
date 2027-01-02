@@ -44,6 +44,7 @@
 - Pad Hop can be played with a game controller: the D-pad or stick hops, A hops or starts again, and Start pauses. By Saurav-kan (#426).
 - The creatures can get the hiccups: three little jumps, a wait for a fourth that never comes, and relief. `life.play('hiccup')`. By mo0skoza (#416).
 - Comma and period step one frame back or forward in the stage viewer, and S and F save a picture and go full screen in the playground. By kami2k1 (#411, #413).
+- How to put a scene on an Astro page, view transitions included, in `docs/library.md`. By Woligin.
 - How to put a scene on a Next.js page, in `docs/library.md`. By morizhafi (#410).
 - The creatures can fall asleep: `life.play('sleep')`, and they nod off by themselves when left alone. By lschiaffino (#402).
 - `doodle().takeOff()` takes one thing off a creature from anywhere in the pile and can put it back, and the drawings in `claymation/doodle` take any colour as `'#rrggbb'`.
