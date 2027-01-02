@@ -14,7 +14,7 @@ No install needed for these, the pencil button on GitHub is enough:
 - **A sentence in the docs** that confused you.
 - **A drawing that came out wrong.** Post it in [the drawings thread](https://github.com/fournarin/claymation/discussions/32) and say what it was meant to be. That is how the eyes and mouths got fixed.
 
-No idea yet? There are more under [good first issue](https://github.com/fournarin/claymation/labels/good%20first%20issue). Leave a comment on the one you want so two people don't do the same thing. If you won't get to it within a few days, drop a quick note so someone else can pick it up. On a first pull request, GitHub pauses the checks until a maintainer clicks approve.
+No idea yet? There are more under [good first issue](https://github.com/fournarin/claymation/labels/good%20first%20issue). Leave a comment on the one you want so two people don't do the same thing. Write "I'd like to work on this" or `/take` and it's yours right away, up to three at a time. A [bigger job](https://github.com/fournarin/claymation/labels/bigger%20job) needs a few lines about your plan first. If you won't get to it within a few days, drop a quick note so someone else can pick it up. On a first pull request, GitHub pauses the checks until a maintainer clicks approve.
 
 For **v2.0** work (9:16 vertical clips, multi-shot scenes, and MP4 export), read the [Roadmap to v2.0](https://github.com/fournarin/claymation/discussions/305) first. If you'd like to help triage issues or test PRs, say hello in [#294](https://github.com/fournarin/claymation/discussions/294).
 
