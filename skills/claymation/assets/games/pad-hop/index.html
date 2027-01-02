@@ -136,10 +136,51 @@
       press(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
     });
 
+    // Gamepad support (standard mapping): D-pad / left stick hop once per push, A hops or restarts, Start pauses.
+    // State is kept per pad so holding a button or stick across frames never repeats, and without getGamepads nothing runs.
+    const PAD_BUTTONS = [[0, 'up'], [12, 'up'], [13, 'down'], [14, 'left'], [15, 'right']];
+    const STICK_ON = 0.55, STICK_OFF = 0.3;
+    const prevPads = new Map();
+    const stickDirection = (axes, last) => {
+      const ax = axes?.[0] || 0, ay = axes?.[1] || 0;
+      const mag = Math.max(Math.abs(ax), Math.abs(ay));
+      if (mag < STICK_OFF) return '';
+      if (mag < STICK_ON) return last;
+      return Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 'right' : 'left') : (ay > 0 ? 'down' : 'up');
+    };
+    const pollGamepads = () => {
+      if (typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') return;
+      let pads;
+      try { pads = navigator.getGamepads(); } catch { return; }
+      const seen = new Set();
+      for (let i = 0; i < (pads?.length || 0); i++) {
+        const pad = pads[i];
+        if (!pad || pad.connected === false) continue;
+        const id = pad.index ?? i;
+        seen.add(id);
+        const prev = prevPads.get(id) || { buttons: {}, stick: '' };
+        const next = { buttons: {}, stick: stickDirection(pad.axes, prev.stick) };
+        const isDown = (idx) => Boolean(pad.buttons?.[idx]?.pressed);
+        // Update state even while paused or in demo so a button held during pause never fires a stale hop on resume.
+        const startDown = isDown(9);
+        next.buttons[9] = startDown;
+        for (const [idx] of PAD_BUTTONS) next.buttons[idx] = isDown(idx);
+        const toggled = startDown && !prev.buttons[9];
+        if (toggled) togglePause();
+        else {
+          for (const [idx, cmd] of PAD_BUTTONS) if (next.buttons[idx] && !prev.buttons[idx]) press(cmd);
+          if (next.stick && next.stick !== prev.stick) press(next.stick);
+        }
+        prevPads.set(id, next);
+      }
+      for (const id of prevPads.keys()) if (!seen.has(id)) prevPads.delete(id);
+    };
+
     // Score and the end card, checked once per screen refresh (cheap: only the text changes).
     let shown = -1, ended = false;
     const tick = () => {
       requestAnimationFrame(tick);
+      pollGamepads();
       const g = live.game;
       if (g.score !== shown) { shown = g.score; $('score').textContent = g.score; }
       if (g.state === 'over' && !ended) {
