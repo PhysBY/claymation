@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Zeichne dein Eigenes im Browser</b></a><br>Nichts zu installieren, nichts wird hochgeladen, und es läuft auf dem Handy – du kannst es also einem Kind in die Hand drücken. Setz deiner Kreatur Knetaugen, einen Hut oder einen Schnurrbart auf, stell sie in einen Knet-Teich, auf eine schwebende Insel oder neben deine eigenen Worte und speichere den Film oder schick ihn als Link. Dann <a href="https://github.com/fournarin/claymation/discussions/32">zeig uns, was dabei herausgekommen ist</a>, auch die hässlichen Sachen.</p>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <b>Deutsch</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <b>Deutsch</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## Eine Zeichnung auf Papier wird lebendig
 

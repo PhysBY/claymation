@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>ブラウザで自分の絵を動かす</b></a><br>インストール不要で、何もアップロードされません。スマホでも動くので、子どもに渡して遊べます。粘土の目、帽子、ひげを付けたり、粘土の池や浮き島、好きな言葉の横に置いたりして、映像を保存するかリンクで送れます。できたものは<a href="https://github.com/fournarin/claymation/discussions/32">ぜひ見せてください</a>。変な形でも大歓迎です。</p>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## 紙の絵を動かす
 

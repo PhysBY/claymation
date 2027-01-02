@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>在浏览器里自己画一个</b></a><br>不用安装，不上传任何东西，手机上也能玩，可以直接递给孩子。给它贴上黏土眼睛、帽子或胡子，放进黏土池塘、浮空小岛或你写的字旁边，然后把影片存下来，或者用链接发给别人。做出来的东西欢迎<a href="https://github.com/fournarin/claymation/discussions/32">发给我们看看</a>，丑的也欢迎。</p>
 
-<p align="center"><a href="../../README.md">English</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+<p align="center"><a href="../../README.md">English</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## 让纸上的画活过来
 
