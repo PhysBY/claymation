@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>브라우저에서 직접 그려 보기</b></a><br>설치할 것도 업로드되는 것도 없고, 휴대폰에서도 돌아가니 아이에게 건네주세요. 점토 눈, 모자, 콧수염을 붙이고, 점토 연못이나 떠 있는 섬, 직접 쓴 글자 옆에 놓은 뒤 영상을 저장하거나 링크로 보낼 수 있어요. 만든 결과는 <a href="https://github.com/fournarin/claymation/discussions/32">꼭 보여 주세요</a>. 못생긴 것도 좋아요.</p>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## 종이 그림에 생명을
 

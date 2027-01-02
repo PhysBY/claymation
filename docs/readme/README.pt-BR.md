@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>Desenhe o seu no navegador</b></a><br>Nada para instalar, nada é enviado, e funciona no celular — dá para entregar para uma criança. Coloque olhos, um chapéu ou um bigode de massinha, ponha sua criatura numa lagoa de massinha, numa ilha flutuante ou ao lado das suas próprias palavras, e guarde o filme ou envie como link. Depois <a href="https://github.com/fournarin/claymation/discussions/32">mostre para a gente o que saiu</a>, inclusive os feios.</p>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <b>Português</b> · <a href="README.th.md">ไทย</a></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <b>Português</b> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## Dê vida a um desenho no papel
 

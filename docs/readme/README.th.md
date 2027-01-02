@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://fournarin.github.io/claymation/"><b>วาดของคุณเองในเบราว์เซอร์</b></a><br>ไม่ต้องติดตั้ง ไม่มีอะไรถูกอัปโหลด และเล่นบนมือถือได้ ส่งให้เด็กๆ ลองเล่นได้เลย ติดตา หมวก หรือหนวดดินปั้น พาตัวละครไปอยู่ในบึง บนเกาะลอยฟ้า หรือข้างคำที่คุณเขียน แล้วเก็บเป็นหนังหรือส่งเป็นลิงก์ ได้อะไรออกมาก็<a href="https://github.com/fournarin/claymation/discussions/32">เอามาอวดกัน</a> ตัวที่เบี้ยวๆ ก็อยากเห็น</p>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <b>ไทย</b></p>
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português</a> · <b>ไทย</b> · <a href="README.tr.md">Türkçe</a></p>
 
 ## ปลุกภาพวาดบนกระดาษให้มีชีวิต
 
