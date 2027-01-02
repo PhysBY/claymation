@@ -90,19 +90,25 @@ test('the snail has a low closed body, a round shell and two feelers', () => {
   for (const [x, y] of snail.lines.flat()) assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100);
 });
 
-test('the elephant has a closed body, two ears, a trunk, two legs on the table and a tail', () => {
+test('the elephant has a closed body with feet on the table, two wide ears and a curving trunk', () => {
   const elephant = SKETCHES.find(({ name }) => name === 'an elephant');
   assert.ok(elephant, 'Draw one for me offers an elephant');
-  const [body, nearEar, farEar, trunk, backLeg, frontLeg, tail] = elephant.lines;
+  const [body, leftEar, rightEar, trunk] = elephant.lines;
+  assert.equal(elephant.lines.length, 4);
   assert.deepEqual(body[0], body.at(-1));
-  for (const part of [nearEar, farEar, trunk, backLeg, frontLeg, tail]) {
-    assert.ok(body.some(([x, y]) => x === part[0][0] && y === part[0][1]), 'each part starts on the body');
+  assert.ok(body.filter(([, y]) => y === 97).length >= 2, 'feet rest on the table');
+  for (const ear of [leftEar, rightEar]) {
+    assert.deepEqual(ear[0], ear.at(-1));
+    assert.ok(body.some(([x, y]) => x === ear[0][0] && y === ear[0][1]), 'each ear starts on the body');
   }
-  assert.deepEqual(nearEar[0], nearEar.at(-1));
-  assert.ok(Math.max(...trunk.map(([x]) => x)) > Math.max(...body.map(([x]) => x)), 'the trunk extends past the body');
-  assert.equal(backLeg.at(-1)[1], 97);
-  assert.equal(frontLeg.at(-1)[1], 97);
-  assert.ok(Math.min(...tail.map(([x]) => x)) < Math.min(...body.map(([x]) => x)), 'the tail sticks out behind');
+  assert.ok(Math.min(...leftEar.map(([x]) => x)) < 10, 'left ear flares wide');
+  assert.ok(Math.max(...rightEar.map(([x]) => x)) > 90, 'right ear flares wide');
+  assert.deepEqual(trunk[0], [50, 48]);
+  assert.notDeepEqual(trunk[0], trunk.at(-1));
+  const trunkW = Math.max(...trunk.map(([x]) => x)) - Math.min(...trunk.map(([x]) => x));
+  const trunkH = Math.max(...trunk.map(([, y]) => y)) - Math.min(...trunk.map(([, y]) => y));
+  assert.ok(trunkH > trunkW, 'trunk is taller than wide');
+  assert.ok(Math.max(...trunk.map(([, y]) => y)) > trunk[0][1], 'trunk curves downward');
   for (const [x, y] of elephant.lines.flat()) assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100);
 });
 
