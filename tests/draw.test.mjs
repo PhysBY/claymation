@@ -342,7 +342,10 @@ test('a worker can sculpt a film ahead of the page, which then builds the very s
   const [a, b, c, e] = await Promise.all(['claykit', 'claytext', 'claydoodle', 'clayalive'].map((f) => load(path.join(home, `lib/${f}.js`)))), kit = { ...a, ...b, ...c, alive: e.alive, ACTS: e.ACTS };
   const job = { place: 'pond', who: [{ seed: 7, ops: [{ stroke: ring(0.5), color: 'sky' }, { limb: [[0.2, 0.6], [0.3, 0.2], [0.3, -0.1]] }] }] }, from = structuredClone(await sculptAll(job, kit)), show = await PLACES.pond();
   const build = (work) => { const s = sceneOf(job, show, kit, work), scene = new THREE.Scene(); s.build({ THREE, kit, scene, camera: new THREE.PerspectiveCamera(30, 1, 0.25, 80), set: kit.claySet(scene, s.meta.set), aspect: 1, ...SHAPES.square, meta: s.meta }); const all = []; scene.traverse((o) => { if (o.isMesh) all.push(o.geometry.attributes.position); }); return all; };
-  const work = { from }, t = performance.now(), ahead = build(work), quick = performance.now() - t, t2 = performance.now(), alone = build({}), slow = performance.now() - t2;
+  const timed = (work) => { const t = performance.now(), all = build(work); return [performance.now() - t, all]; };
+  // The first build also warms the code up, so on a busy computer one look at the clock says little: the quickest of three counts, for both.
+  const best = (job) => Math.min(...[0, 1, 2].map(() => timed(job())[0]));
+  const work = { from }, [first, ahead] = timed(work), [, alone] = timed({}), quick = Math.min(first, best(() => ({ from: structuredClone(from) }))), slow = best(() => ({}));
   assert.ok(from.length > 20); assert.equal(work.from, from, 'every piece came off the list'); assert.equal(work.pieces.length, from.length); assert.ok(quick < slow / 2, `${quick} ms against ${slow}`);
   assert.equal(ahead.length, alone.length); ahead.forEach((p, i) => assert.deepEqual(p.array, alone[i].array));
   const other = { from: structuredClone(from.slice(3)) }; assert.deepEqual(build(other).map((p) => p.count), alone.map((p) => p.count)); assert.equal(other.from, null, 'a list of something else is put aside');
