@@ -90,6 +90,22 @@ test('the snail has a low closed body, a round shell and two feelers', () => {
   for (const [x, y] of snail.lines.flat()) assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100);
 });
 
+test('the elephant has a closed body, two ears, a trunk, two legs on the table and a tail', () => {
+  const elephant = SKETCHES.find(({ name }) => name === 'an elephant');
+  assert.ok(elephant, 'Draw one for me offers an elephant');
+  const [body, nearEar, farEar, trunk, backLeg, frontLeg, tail] = elephant.lines;
+  assert.deepEqual(body[0], body.at(-1));
+  for (const part of [nearEar, farEar, trunk, backLeg, frontLeg, tail]) {
+    assert.ok(body.some(([x, y]) => x === part[0][0] && y === part[0][1]), 'each part starts on the body');
+  }
+  assert.deepEqual(nearEar[0], nearEar.at(-1));
+  assert.ok(Math.max(...trunk.map(([x]) => x)) > Math.max(...body.map(([x]) => x)), 'the trunk extends past the body');
+  assert.equal(backLeg.at(-1)[1], 97);
+  assert.equal(frontLeg.at(-1)[1], 97);
+  assert.ok(Math.min(...tail.map(([x]) => x)) < Math.min(...body.map(([x]) => x)), 'the tail sticks out behind');
+  for (const [x, y] of elephant.lines.flat()) assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100);
+});
+
 test('the frog has two eye bumps on a closed body, folded back legs and two front feet', () => {
   const frog = SKETCHES.find(({ name }) => name === 'a frog');
   assert.ok(frog, 'Draw one for me offers a frog');
