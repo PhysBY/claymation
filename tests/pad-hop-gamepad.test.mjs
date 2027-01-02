@@ -203,3 +203,59 @@ test('controller disconnect clears held state and demo mode ignores inputs', asy
   assert.deepEqual(demo.calls.hops, []);
   assert.equal(demo.calls.pause, 0);
 });
+
+test('diagonal D-pad push hops once and latches until released', async () => {
+  let pads = [];
+  const page = await mountPage({ navigator: { getGamepads: () => pads } });
+
+  // Simultaneous up + right triggers only one hop and holds that direction.
+  pads = [makePad({ buttons: { 12: true, 15: true } })];
+  page.frame();
+  page.frame();
+  assert.deepEqual(page.calls.hops, ['up']);
+
+  // Releasing up while right stays down must not fire a second hop.
+  pads = [makePad({ buttons: { 15: true } })];
+  page.frame();
+  assert.deepEqual(page.calls.hops, ['up']);
+
+  // Releasing all D-pad buttons clears the latch, so the next press hops.
+  pads = [makePad()];
+  page.frame();
+  pads = [makePad({ buttons: { 15: true } })];
+  page.frame();
+  assert.deepEqual(page.calls.hops, ['up', 'right']);
+});
+
+test('Start on any controller toggles pause once and suppresses hops across all controllers', async () => {
+  let pads = [];
+  const page = await mountPage({ navigator: { getGamepads: () => pads } });
+
+  // Pause first.
+  pads = [makePad({ index: 0, buttons: { 9: true } }), makePad({ index: 1 })];
+  page.frame();
+  assert.equal(page.calls.pause, 1);
+  pads = [makePad({ index: 0 }), makePad({ index: 1 })];
+  page.frame();
+
+  // Start on pad 0 + A on pad 1 while paused: resumes once, no hop.
+  pads = [makePad({ index: 0, buttons: { 9: true } }), makePad({ index: 1, buttons: { 0: true } })];
+  page.frame();
+  assert.equal(page.calls.play, 2);
+  assert.deepEqual(page.calls.hops, []);
+  pads = [makePad({ index: 0 }), makePad({ index: 1 })];
+  page.frame();
+
+  // Both pads pressing Start on the same frame toggles pause only once.
+  pads = [makePad({ index: 0, buttons: { 9: true } }), makePad({ index: 1, buttons: { 9: true } })];
+  page.frame();
+  assert.equal(page.calls.pause, 2);
+  pads = [makePad({ index: 0 }), makePad({ index: 1 })];
+  page.frame();
+
+  // Reverse order: A on pad 0 + Start on pad 1 while paused: resumes once, no hop.
+  pads = [makePad({ index: 0, buttons: { 0: true } }), makePad({ index: 1, buttons: { 9: true } })];
+  page.frame();
+  assert.equal(page.calls.play, 3);
+  assert.deepEqual(page.calls.hops, []);
+});
