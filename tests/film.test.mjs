@@ -89,8 +89,25 @@ test('props stand on a ground that was moved', () => {
 });
 
 test('an effect shows only while it plays', () => {
-  for (const g of [fx.splash(), fx.puff(), fx.sparkle(), ...['heart', 'star', 'question', 'exclaim', 'note', 'z', 'drop'].map((k) => fx.sign(k))]) { g.play(-0.1); assert.equal(g.visible, false); g.play(0.3); assert.equal(g.visible, true); g.play(9); assert.equal(g.visible, false); }
+  for (const g of [fx.splash(), fx.puff(), fx.sparkle(), fx.confetti(), ...['heart', 'star', 'question', 'exclaim', 'note', 'z', 'drop'].map((k) => fx.sign(k))]) { g.play(-0.1); assert.equal(g.visible, false); g.play(0.3); assert.equal(g.visible, true); g.play(9); assert.equal(g.visible, false); }
   const long = fx.splash().play(1.5, 3); assert.ok(long.children.some((m) => m.visible)); assert.throws(() => fx.sign('skull'), /heart/);
+});
+
+test('confetti flies up and comes down, the same way for the same seed', () => {
+  const at = (g, s) => { g.play(s); return g.children.filter((m) => m.visible).map((m) => [...m.position.toArray(), ...m.rotation.toArray().slice(0, 3)]); }, top = (g, s) => Math.max(...at(g, s).map((p) => p[1]));
+  const one = fx.confetti({ seed: 4 }), same = fx.confetti({ seed: 4 }), other = fx.confetti({ seed: 5 });
+  assert.equal(one.children.length, 24); assert.equal(fx.confetti({ count: 9 }).children.length, 9);
+  for (const s of [0.1, 0.6, 1.2]) { assert.deepEqual(at(one, s), at(same, s)); assert.notDeepEqual(at(one, s), at(other, s)); }
+  // Up first, then down, and never under the ground it was thrown from.
+  assert.ok(top(one, 0.1) < top(one, 0.45)); assert.ok(top(one, 1.7) < top(one, 0.45));
+  for (let s = 0; s < 1.8; s += 0.05) for (const p of at(one, s)) assert.ok(p[1] >= 0 && p.every(Number.isFinite), `at ${s}`);
+  // They do not all land in one frame: there are fewer in the air near the end, and some until the end.
+  assert.ok(at(one, 1.4).length < at(one, 0.5).length); assert.ok(at(one, 1.75).length > 0);
+  // It turns over while it flies, in a few colours, and at the size it is given.
+  assert.notDeepEqual(at(one, 0.5)[0].slice(3), at(one, 0.6)[0].slice(3));
+  assert.equal(new Set(one.children.map((m) => m.material)).size, 5); assert.equal(new Set(fx.confetti({ colors: ['#ffffff', 0x222222] }).children.map((m) => m.material)).size, 2);
+  assert.ok(Math.abs(top(fx.confetti({ seed: 4, size: 2 }), 0.45) - 2 * top(one, 0.45)) < 1e-9);
+  assert.throws(() => fx.confetti({ colour: 1 }), /colour/); assert.throws(() => fx.confetti({ colors: [] }), /colors/);
 });
 
 test('every sound can be heard, does not clip, and the instruments are in tune', () => {

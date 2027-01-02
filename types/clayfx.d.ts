@@ -1,4 +1,4 @@
-// Types for clayfx.js: a splash, a glint, dust, signs over a head. Each plays once from the second you give it.
+// Types for clayfx.js: a splash, a glint, dust, confetti, signs over a head. Each plays once from the second you give it.
 import type * as THREE from 'three';
 import type { ColorLike } from './claykit.js';
 
@@ -7,4 +7,6 @@ interface EffectOptions { color?: ColorLike; size?: number; length?: number; see
 export declare function splash(options?: EffectOptions): Effect;
 export declare function sparkle(options?: EffectOptions & { count?: number }): Effect;
 export declare function puff(options?: EffectOptions & { count?: number }): Effect;
+/** Flat bits of clay in a few colours that fly up, turn over and fall: for the moment somebody wins. */
+export declare function confetti(options?: Omit<EffectOptions, 'color'> & { colors?: ColorLike[]; count?: number }): Effect;
 export declare function sign(kind?: 'heart' | 'star' | 'question' | 'exclaim' | 'note' | 'z' | 'drop', options?: Omit<EffectOptions, 'color'> & { color?: ColorLike | null; count?: number }): Effect;
