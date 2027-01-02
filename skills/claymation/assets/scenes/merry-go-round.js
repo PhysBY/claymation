@@ -43,7 +43,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
 
   // Striped cone canopy — 6 wedge stripes painted by angle, single sculpt.
   scene.add(piece(sd.cone(0, 1.82, 0, 1.28, 0.08, 0.72, 0.06), [-1.4, 1.74, -1.4, 1.4, 2.6, 1.4], 0xf5f0e8, {
-    seed: 4, lumps: 0.6, dents: 3,
+    seed: 4, lumps: 0.6, dents: 3, floor: null,
     paint: (x, _y, z) => {
       // Divide the cone into 6 wedges by horizontal angle; alternate cream and red.
       const angle = (Math.atan2(z, x) / (Math.PI * 2) + 1) % 1;
@@ -52,10 +52,10 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   }));
 
   // Brim ring under the canopy — hides the cone-pole join.
-  scene.add(piece(sd.cylinder(0, 1.78, 0, 1.3, 0.04, 0.06), [-1.4, 1.7, -1.4, 1.4, 1.88, 1.4], 0xe85c3a, { seed: 6, lumps: 0.5, dents: 2 }));
+  scene.add(piece(sd.cylinder(0, 1.78, 0, 1.3, 0.04, 0.06), [-1.4, 1.7, -1.4, 1.4, 1.88, 1.4], 0xe85c3a, { seed: 6, lumps: 0.5, dents: 2, floor: null }));
 
   // Gold ball finial on top of the pole.
-  scene.add(piece(sd.sphere(0, 2.52, 0, 0.14), [-0.18, 2.34, -0.18, 0.18, 2.72, 0.18], 0xf5c842, { seed: 5, dents: 0, lumps: 0.5 }));
+  scene.add(piece(sd.sphere(0, 2.52, 0, 0.14), [-0.18, 2.34, -0.18, 0.18, 2.72, 0.18], 0xf5c842, { seed: 5, dents: 0, lumps: 0.5, floor: null }));
 
   // ── Carousel (everything that rotates) ───────────────────────────────────────
   const N = 4;
@@ -73,7 +73,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     arms.add(piece(
       sd.coil([[0, 0, 0], [ex, 0, ez]], 0.04, 0.03),
       [Math.min(0, ex) - 0.05, -0.05, Math.min(0, ez) - 0.05, Math.max(0, ex) + 0.05, 0.05, Math.max(0, ez) + 0.05],
-      0xd4a84b, { seed: 10 + k, lumps: 0.3 }
+      0xd4a84b, { seed: 10 + k, lumps: 0.3, floor: null }
     ));
   }
 
@@ -82,7 +82,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     const a0 = (k / N) * Math.PI * 2;
     const ridePole = piece(
       sd.cylinder(0, 0.9, 0, 0.04, 0.9, 0.02),
-      [-0.07, -0.06, -0.07, 0.07, 1.86, 0.07], 0xd4a84b, { seed: 30 + k, lumps: 0.3, dents: 0 }
+      [-0.07, -0.06, -0.07, 0.07, 1.86, 0.07], 0xd4a84b, { seed: 30 + k, lumps: 0.3, dents: 0, floor: null }
     );
     ridePole.position.set(Math.cos(a0) * orbitR, 0.18, Math.sin(a0) * orbitR);
     carousel.add(ridePole);
@@ -91,9 +91,10 @@ export function build({ THREE, kit, scene, camera, aspect }) {
   // ── Bears ─────────────────────────────────────────────────────────────────────
   // One sculpt function, called 4 times with different seeds so the lumps differ per bear.
   // The bear's foot bottom sits at local y ≈ −0.23 (leg tip at −0.14, radius 0.09).
-  // BEAR_BASE is chosen so that even at maximum squash (factor 0.93) the feet clear the
-  // platform top (world y = 0.16):  0.40 − 0.23 × 0.93 ≈ 0.19 > 0.16  ✓
-  const BEAR_BASE = 0.40;
+  // BEAR_BASE is chosen so that even at the lowest point of the bob (BEAR_BASE − BOB_AMP)
+  // and maximum squash (factor 0.93), the feet clear the platform top (world y = 0.16):
+  //   (0.52 − 0.14) − 0.23 × 0.93 ≈ 0.38 − 0.214 = 0.166 > 0.16  ✓
+  const BEAR_BASE = 0.52;
 
   function makeBear(s) {
     const g = new THREE.Group();
@@ -105,12 +106,12 @@ export function build({ THREE, kit, scene, camera, aspect }) {
         sd.capsule([-0.14, 0.04, 0.12], [-0.16, -0.14, 0.18], 0.10, 0.09),  // left leg
         sd.capsule([ 0.14, 0.04, 0.12], [ 0.16, -0.14, 0.18], 0.10, 0.09), // right leg
       ),
-      [-0.55, -0.2, -0.35, 0.55, 0.62, 0.38], 0xc8855a, { seed: s, lumps: 0.7, dents: 3 }
+      [-0.55, -0.2, -0.35, 0.55, 0.62, 0.38], 0xc8855a, { seed: s, lumps: 0.7, dents: 3, floor: null }
     ));
     // Cream tummy pressed on with op.skin.
     g.add(piece(
       op.skin(bodyShape, sd.ellipsoid(0, 0.22, 0.18, 0.15, 0.17, 0.2), 0.03, 0.04),
-      [-0.2, 0.04, -0.04, 0.2, 0.42, 0.34], 0xf4dfc0, { seed: s + 1, lumps: 0.4, dents: 0 }
+      [-0.2, 0.04, -0.04, 0.2, 0.42, 0.34], 0xf4dfc0, { seed: s + 1, lumps: 0.4, dents: 0, floor: null }
     ));
 
     // Round head with two ear bumps. The blended shape is kept as a variable so the inner-ear
@@ -123,7 +124,7 @@ export function build({ THREE, kit, scene, camera, aspect }) {
     headGroup.position.set(0, 0.54, 0.06);
     headGroup.add(piece(
       headBlend,
-      [-0.38, -0.26, -0.28, 0.38, 0.32, 0.26], 0xc8855a, { seed: s + 2, lumps: 0.6, dents: 2 }
+      [-0.38, -0.26, -0.28, 0.38, 0.32, 0.26], 0xc8855a, { seed: s + 2, lumps: 0.6, dents: 2, floor: null }
     ));
 
     // Pink inner ears: skin pressed onto headBlend, region spheres placed at the front face
@@ -134,13 +135,13 @@ export function build({ THREE, kit, scene, camera, aspect }) {
         op.skin(headBlend, sd.sphere(-0.16, 0.18, 0.02, 0.06), 0.025, 0.035),
         op.skin(headBlend, sd.sphere( 0.16, 0.18, 0.02, 0.06), 0.025, 0.035),
       ),
-      [-0.30, 0.04, -0.10, 0.30, 0.32, 0.12], 0xf0a8a8, { seed: s + 3, lumps: 0.3, dents: 0 }
+      [-0.30, 0.04, -0.10, 0.30, 0.32, 0.12], 0xf0a8a8, { seed: s + 3, lumps: 0.3, dents: 0, floor: null }
     ));
 
     // Muzzle.
-    headGroup.add(piece(sd.ellipsoid(0, -0.06, 0.18, 0.12, 0.09, 0.10), [-0.16, -0.18, 0.06, 0.16, 0.06, 0.32], 0xf4dfc0, { seed: s + 4, lumps: 0.4, dents: 0 }));
+    headGroup.add(piece(sd.ellipsoid(0, -0.06, 0.18, 0.12, 0.09, 0.10), [-0.16, -0.18, 0.06, 0.16, 0.06, 0.32], 0xf4dfc0, { seed: s + 4, lumps: 0.4, dents: 0, floor: null }));
     // Nose.
-    headGroup.add(piece(sd.ellipsoid(0, -0.03, 0.27, 0.05, 0.04, 0.04), [-0.07, -0.09, 0.20, 0.07, 0.03, 0.34], 0x3a2820, { seed: s + 5, dents: 0, lumps: 0.2 }));
+    headGroup.add(piece(sd.ellipsoid(0, -0.03, 0.27, 0.05, 0.04, 0.04), [-0.07, -0.09, 0.20, 0.07, 0.03, 0.34], 0x3a2820, { seed: s + 5, dents: 0, lumps: 0.2, floor: null }));
     // Bead eyes.
     for (const side of [-1, 1]) {
       const e = eye(0.06, { pupilSize: 0.7 });
