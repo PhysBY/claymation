@@ -47,7 +47,7 @@ function fakePage({ width = 320, height = 180, reducedMotion = false } = {}) {
     let waits = Boolean(loading); const there = () => { waits = false; }; loading?.then(there, there);
     for (let i = 0, t0 = Date.now(); i < 5 || (waits && Date.now() - t0 < 20000); i++) { const cbs = frames.splice(0); cbs.forEach((cb) => cb(now)); await new Promise((r) => setTimeout(r, 0)); }
   };
-  const key = (k) => (listeners.keydown || []).forEach((fn) => fn({ key: k, code: k === ' ' ? 'Space' : 'Key' + k.toUpperCase(), target: {}, preventDefault() {} }));
+  const key = (k, options = {}) => (listeners.keydown || []).forEach((fn) => fn({ key: k, code: k === ' ' ? 'Space' : 'Key' + k.toUpperCase(), target: {}, preventDefault() {}, ...options }));
   // Run the waiting frames with a timestamp from before now, as a browser can after a long task.
   const stale = (ms) => { const cbs = frames.splice(0); cbs.forEach((cb) => cb(now - ms)); };
   const show = (on) => views.forEach((v) => v.cb([{ isIntersecting: on }]));      // scrolled into view, or away
@@ -79,6 +79,24 @@ test('space pauses and plays; a paused page does not move', async () => {
   assert.equal(stage.clock.frame, f);
   page.key(' '); page.run(500);
   assert.ok(stage.clock.frame > f);
+  stage.dispose();
+});
+
+test('comma and period pause and step once around the loop unless the key is already in use', async () => {
+  const page = fakePage();
+  const stage = await mount(page, 'fps=8');
+  stage.shoot(0);
+  const last = Math.round(stage.meta.seconds * 8) - 1;
+  page.key(',');
+  page.run(500);
+  assert.equal(stage.clock.frame, last);
+  page.key('.');
+  assert.equal(stage.clock.frame, 0);
+  page.key('.');
+  assert.equal(stage.clock.frame, 1);
+  page.key('.', { defaultPrevented: true }); // the playground already stepped
+  page.key(',', { target: { closest: (selector) => selector.includes('input') } });
+  assert.equal(stage.clock.frame, 1);
   stage.dispose();
 });
 
