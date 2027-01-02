@@ -41,6 +41,7 @@
 - `--mp4` takes an odd size such as 1200x675, and leaves out the last row or column. By patrick-immometrica (#415).
 - A canvas with no size in CSS keeps one size on a sharp screen. It used to grow with every resize. By patrick-immometrica (#414).
 - A typo in a scene's own `light` stops with the names it knows. By biggybird (#406).
+- A folder, or a file with no `build()`, gets one clear line instead of a stack trace. By biggybird (#408).
 - `--at` and `--scale` stop on a value that isn't a number, instead of writing a broken file, and `--gif-width` is named when it is the one that is wrong. By Krrishkumar125 (#401).
 
 ### Tests

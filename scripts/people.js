@@ -63,7 +63,7 @@ export const PEOPLE = {
   'patrick-immometrica': { color: 0xe0823c, ears: 'round', does: 'frames', thing: 0x3a3d4d, did: 'A canvas without CSS keeps its size, and films can have an odd size', pr: [414, 415] },
   kami2k1: { color: 0xb7a4e6, ears: 'frog', does: 'keys', thing: 0x4a4f63, did: 'S and F in the playground, comma and full stop in the stage viewer', pr: [411, 413] },
   morizhafi: { color: 0x2b8f8a, ears: 'cat', does: 'page', thing: 0xfff6e8, did: 'How to put the island on a Next.js page', pr: [410] },
-  biggybird: { color: 0xf2c14e, ears: 'round', does: 'light', thing: 0xffcf2e, did: 'A typo in a light of a scene names the lights there are', pr: [406] },
+  biggybird: { color: 0xf2c14e, ears: 'round', does: 'light', thing: 0xffcf2e, did: 'A typo in a light of a scene names the lights there are, and a file that is no scene says so', pr: [406, 408] },
   you: { color: 0xcfc3b4, ears: 'none', does: 'peek' },                                    // the lump that is still waiting for somebody
 };
 
