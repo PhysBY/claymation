@@ -1,0 +1,29 @@
+name: Claim
+
+# Somebody asks for an open issue in a comment, and gets it. scripts/claim.mjs decides, from main, never from a fork.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+# Two people who ask for the same issue at once take their turn.
+concurrency:
+  group: claim-${{ github.event.issue.number }}
+
+jobs:
+  claim:
+    if: ${{ !github.event.issue.pull_request && github.event.issue.state == 'open' && github.event.comment.user.type != 'Bot' && github.event.comment.author_association != 'OWNER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Give it to them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.id }}
+        run: node scripts/claim.mjs
